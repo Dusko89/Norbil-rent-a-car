@@ -1,7 +1,6 @@
 
 
 import styles from "./Faq.module.css"
-import cars from "../data/cars.json"
 
 const Faq = () => {
     return(

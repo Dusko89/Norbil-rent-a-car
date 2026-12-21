@@ -21,7 +21,7 @@ const Booking = () => {
     const [collectDate, setCollectDate] = useState("");
     const [returnDate, setReturnDate] = useState("");
     const [message, setMessage] = useState("");
-    const [searchParams, setSearchParams] = useSearchParams()
+    const [, setSearchParams] = useSearchParams()
 
     const minDateCollect = today();
     const minDateReturn = collectDate || minDateCollect;

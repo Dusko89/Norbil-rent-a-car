@@ -43,6 +43,7 @@ const Footer = () => {
                         <ul>
                             <li><a href="mailto:booking@norbil.me">booking@norbil.me</a></li>
                             <li><a href="tel:+38267961062">+382 67 961 062</a></li>
+                            <li><a href="tel:+4796806265">+47 968 06 265</a> (Norwegian)</li>
                             <li>ME · EN · NO</li>
                         </ul>
                     </div>

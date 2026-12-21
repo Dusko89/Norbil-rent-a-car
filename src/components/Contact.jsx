@@ -3,8 +3,11 @@ import {useState} from "react";
 import  styles from './Contact.module.css';
 
 
-const PHONE = "+4796806265";
-const WHATSAPP = "4796806265";
+// Main line: Montenegrin number, also used for WhatsApp, the footer and the schema.
+const PHONE = { href: "+38267961062", label: "+382 67 961 062" };
+// Second line for guests who prefer Norwegian.
+const PHONE_NO = { href: "+4796806265", label: "+47 968 06 265" };
+const WHATSAPP = "38267961062";
 const EMAIL = "booking@norbil.me";
 
 
@@ -20,9 +23,13 @@ const Contact = () => {
 
             { open && (
                 <div className={styles.panel}>
-                    <a className={styles.link} href={`tel:${PHONE}`}>
+                    <a className={styles.link} href={`tel:${PHONE.href}`}>
                         Call
-                        <span>{PHONE}</span>
+                        <span>{PHONE.label}</span>
+                    </a>
+                    <a className={styles.link} href={`tel:${PHONE_NO.href}`}>
+                        Call in Norwegian
+                        <span>{PHONE_NO.label}</span>
                     </a>
                     <a className={styles.link} href={`https://wa.me/${WHATSAPP}?text=${message}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <a className={styles.link} href={`mailto:${EMAIL}?subject=${bookingEnquiry}`}>Email</a>

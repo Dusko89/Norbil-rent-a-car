@@ -13,7 +13,7 @@ const Terms = () => {
             <div className="shell">
 
                 <h1 className={styles.title}>Website &amp; Reservation Terms</h1>
-                <p className={styles.updated}>Last updated: 10 September 2026</p>
+                <p className={styles.updated}>Last updated: 21 December 2026</p>
 
                 <p className={styles.lede}>
                     These Website &amp; Reservation Terms govern the use of the NORBIL website and the
@@ -149,8 +149,7 @@ const Terms = () => {
                     NORBIL will not charge an undisclosed security deposit or mandatory fee that has not
                     been communicated as part of the applicable reservation or rental terms.
                 </p>
-                <p>The standard security deposit is €200, held at pick-up and released at drop-off. Guests who take full coverage are not charged a deposit.</p>
-                <p>NORBIL will not charge an undisclosed security deposit or mandatory fee that has not been communicated as part of the applicable reservation or rental terms.</p>
+                <p>No security deposit is required for any vehicle.</p>
 
                 <h2 className={styles.h2}>9. Cancellation and No-Show Conditions</h2>
                 <p>

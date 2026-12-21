@@ -20,7 +20,7 @@ const Standard = () => {
 
                     <div className={styles.item}>
                         <h3>In writing before you pay</h3>
-                        <p>Deposit, excess and fuel policy arrive in the booking email, not at the counter.</p>
+                        <p>Excess, fuel policy and payment terms arrive in the booking email, not at the counter.</p>
                     </div>
 
                     <div className={styles.item}>

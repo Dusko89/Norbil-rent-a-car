@@ -12,6 +12,29 @@ dist
 dist-ssr
 *.local
 
+# Secrets and local environment (an example file without values may be committed)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Next.js and Cloudflare build output
+.next
+/out
+.open-next
+.wrangler
+*.tsbuildinfo
+
+# Test output
+coverage
+playwright-report
+test-results
+
+# Claude Code local files
+.claude/settings.local.json*
+.claude/launch.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -122,7 +122,14 @@ Other outbound links: `tel:`, `https://wa.me/`, `mailto:booking@norbil.me`.
 | `/does-not-exist` | **200**, empty page (soft 404) |
 | Response headers | `cache-control: public, max-age=0, must-revalidate`, `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`. No CSP, no HSTS header from the origin |
 
-The `www` and `http` redirects come from Cloudflare (Redirect Rules), not from this repository. They must keep working after the switch.
+Both redirects live in Cloudflare, not in this repository, and must keep working after the switch:
+
+- `www` to apex: one Redirect Rule, "Redirect from WWW to non-WWW", 301, matching `https://www.norbil.me/*` and keeping the path and query. It is the only Redirect Rule on the zone (checked 22 December 2026).
+- `http` to `https`: not a Redirect Rule, and "Always Use HTTPS" is **off** (checked 22 December 2026). It comes first (`http://www.norbil.me/...` goes to `https://www.norbil.me/...`, then the rule above applies). With both zone options ruled out, Cloudflare Pages most likely does it itself. That is an inference, not confirmed in the docs.
+
+Redirect Rules run at the zone, before the request reaches Pages or a Worker, so the `www` rule survives the switch. The `www` DNS record must stay proxied.
+
+**Launch risk:** if Pages is what sends `http` to `https`, a Worker will not, and `http://` would serve the site unencrypted. Before the switch, turn on "Always Use HTTPS" (SSL/TLS → Edge Certificates) and check `curl -I http://norbil.me/` returns 301 to `https://`. The new app must not add its own `http` redirect, or the two can loop.
 
 ### Lab baseline (PageSpeed Insights, Lighthouse 13.9, `https://norbil.me/`, 21 December 2026)
 

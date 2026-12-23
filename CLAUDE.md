@@ -42,19 +42,28 @@ This repository is public. Never put business notes, customer data or secrets in
 - A request is not a booking. The site never says a reservation is confirmed, and prices are estimates.
 - No deposit on any car. Excess is per car; paid full coverage reduces it to €0.
 - There are no electric cars yet. Never imply otherwise.
-- No invented reviews, numbers or claims. Tone: honest, practical, local, not premium.
+- No invented reviews, numbers or claims. Tone: a local family host, warm, honest and specific. Avoid "luxury", "exclusive" and "premium".
+- NORBIL Concierge is free and included with every rental. The family suggests and can book; the guest pays the restaurant, skipper or agency directly. Never promise a partner's service as our own.
+- Each car is shown as a model "or similar". The model year is not shown publicly.
+- Illustrations may show the offered models in any colour. What the guest actually gets (car, pick-up point, family) is shown in real photos once they exist.
 - Claude writes the Norwegian and Polish copy. It may go live before a native speaker reviews it, and is corrected after the review.
 - Terms and Privacy stay in English on every language version until a native speaker has reviewed the translation.
 - The minimum rental is 2 days. Prices can vary by season and by promotion; a promotion shows only a real earlier price.
 
-**Design**
-- `src/styles/tokens.css` is the source of truth. CSS Modules, no Tailwind.
-- `--gold` only for booking actions. `--pine` and `--sage` only in the electrification section. `--plate` only on the brand mark.
-- Typeface: IBM Plex Sans, Serif and Mono. Square corners are intentional.
+**Design** (the Next.js site; the live Vite site on `main` keeps its old design until launch)
+- Direction: "Scenic", approved by Dusko on 2026-12-23. Source files are in `handover.local/NORBIL-Runda-2/` (logo SVGs, `Scenic-tokeni.json`) and the PDFs next to it. The design is rebuilt as components, never copied as code.
+- `src/styles/tokens.css` is the source of truth once the tokens are moved there. CSS Modules, no Tailwind.
+- `--cta` only for the main booking action. `--action` for WhatsApp. `--spice` and `--sun` are decoration only, never for text.
+- The night palette applies only to the hero while the Durmitor scene is selected. Header, search, results and forms stay on the day palette.
+- Typefaces: Manrope for headings and prices, DM Sans for text, Caveat only for signatures and postcards. Self-hosted, with their licences.
+- Rounded corners from the tokens (search 14 px, cards and buttons 9 px, car photos 4 px).
+- Logo: the Scenic mark (two peaks, road, orange sun), from the SVG files. Never retyped.
+- The heading and the search are visible on first paint. Animate only the illustration and the brush stroke, and nothing under `prefers-reduced-motion`.
+- On a phone the first screen shows the heading, the search and the trust points without scrolling.
 
 **Data**
-- Cars, extras and distances live in data files. Store keys, not display strings, so translations stay separate.
-- Car ids are public URLs. Do not rename them.
+- Cars, extras and distances live in data files until the admin moves cars into the database. Store keys, not display strings, so translations stay separate.
+- Car ids are public URLs. Do not rename them. A car added later gets a new id once; a removed car returns 404 or redirects to a similar car.
 
 **Security and privacy**
 - Never read, print or commit `.env*` files. Secrets live only in the local env file and Cloudflare secrets.

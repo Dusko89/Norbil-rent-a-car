@@ -1,0 +1,58 @@
+.page {
+  padding-block: var(--section-y);
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.lede {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.cta,
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-button);
+  text-decoration: none;
+}
+
+.cta {
+  background: var(--cta);
+  color: var(--on-cta);
+  font-family: var(--font-heading);
+  font-weight: var(--w-heading);
+}
+
+.cta:hover {
+  background: var(--cta-hover);
+}
+
+.whatsapp {
+  background: var(--action);
+  color: var(--reverse);
+  font-weight: var(--w-nav);
+  border-radius: var(--r-pill);
+}
+
+.signature {
+  font-family: var(--font-script);
+  font-size: var(--t-script);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.night {
+  padding: var(--sp-6);
+  border-radius: var(--r-card);
+  background: var(--paper);
+  color: var(--text);
+}

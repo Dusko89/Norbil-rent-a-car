@@ -1,110 +1,132 @@
+/*
+  Design tokens for the Scenic direction (approved 23 December 2026).
+  Source: Scenic-tokeni.json from the design handoff. This file is the source of truth:
+  components use these variables, never raw colour values.
 
+  Colour roles
+  - --cta, --on-cta, --cta-hover: the main booking action only.
+  - --action, --reverse: WhatsApp only.
+  - --spice, --sun: decoration only (brush stroke, sun in the logo). Never for text.
+  - The night palette applies only to the hero while the Durmitor scene is selected
+    (an element with data-theme="night"). Header, search, results and forms stay on the day palette.
+*/
 
-:root{
+:root {
+  color-scheme: light;
 
-    /*  BOJE
-       PRAVILO 1: --gold se koristi za dugmad koja vode
-                  ka rezervaciji.
-                   --gold  Montenegrin flag border. Used ONLY on booking actions.
-                   Nigdje drugo. Nikad kao ukras.
-       PRAVILO 2: --pine se koristi u sekciji o
-                  elektrifikaciji. Zeleno na sajtu znači "električno".
+  /* Day palette */
+  --header: #fff2dc;
+  --paper: #fff8eb;
+  --surface: #fffdf6;
+  --title: #093934;
+  --text: #073835;
+  --muted: #415a52;
+  --accent: #a53c19;
+  --action: #083a36;
+  --reverse: #fff8eb;
+  --spice: #e95224;
+  --sun: #f25c2b;
+  --cta: #c43d16;
+  --on-cta: #fffaf0;
+  --cta-hover: #ad3111;
 
-                  --plate Registration plate red. Used ONLY on the brand mark.
-       */
+  /* Lines and states. Not in the handoff tokens: derived from --text and checked for contrast. */
+  --line: #07383530; /* decorative dividers only */
+  --line-strong: #0738358c; /* form field borders: 3.3:1 on --surface */
+  --focus: #093934;
+  --error: #a4342a;
 
-    /* tamne površine — Jadran i norveška zimska voda */
-    --ink:      #08252F;   /* glavna tamna pozadina, glavni tekst */
-    --ink-2:    #0E3441;   /* kartice i forme na tamnom */
-    --ink-3:    #17505E;   /* voda u ilustracijama */
-    --ink-deep: #061C25;   /* futer */
+  /* Typefaces. The --font-* variables are set by next/font in the root layout. */
+  --font-heading: var(--font-manrope), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
 
-    /* svijetle površine — krečnjak */
-    --stone:    #E7EAE3;   /* glavna svijetla pozadina */
-    --paper:    #F3F5EF;   /* alternativna sekcija, kartice */
-    --white:    #FFFFFF;
+  /* Weights */
+  --w-heading: 800;
+  --w-value: 750;
+  --w-body: 400;
+  --w-label: 500;
+  --w-nav: 600;
+  --w-strong: 700;
 
-    /* akcenti */
-    --sea:      #2E7C86;   /* nadnaslovi, linkovi, sitni akcenti */
-    --gold:     #C4922E;   /* SAMO dugmad za rezervaciju */
-    --gold-hi:  #DEAE4D;   /* hover zlatnog, nadnaslovi na tamnom */
-    --plate:    #C8102E;   /* za CG zastavu */
-    --pine:     #2F6B47;   /* SAMO sekcija o elektrifikaciji */
-    --sage:     #DEE7DA;   /* pozadina sekcije o elektrifikaciji */
+  /* Type scale. clamp() scales with the viewport between a phone and a wide screen. */
+  --t-h1: clamp(2.5rem, 7vw, 5.5rem);
+  --t-h2: clamp(2rem, 4.2vw, 3.5rem);
+  --t-h3: clamp(1.25rem, 1.7vw, 1.6rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.8125rem;
+  --t-script: 1.6rem;
 
-    /* tekst */
-    --on-ink:       #DCE5E1;  /* tekst na tamnoj pozadini */
-    --on-ink-mute:  #8CA6A9;  /* sporedni tekst na tamnoj */
-    --on-stone-mute: rgba(8,37,47,.72);  /* sporedni tekst na svijetloj */
+  --lh-tight: 1;
+  --lh-head: 1.08;
+  --lh-body: 1.6;
+  --ls-h1: -0.06em;
+  --ls-head: -0.05em;
 
-    /* linije — uvijek prozirne, da rade na svakoj pozadini */
-    --line:      rgba(8,37,47,.15);
-    --line-soft: rgba(8,37,47,.08);
-    --line-ink:  rgba(220,229,225,.16);
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-y: clamp(64px, 9vw, 116px);
+  --wrap: 1220px;
+  --gutter: clamp(20px, 4vw, 30px);
 
-    /* stanja */
-    --error:   #A4342A;
-    --success: #2F6B47;
+  /* Radius */
+  --r-search: 14px;
+  --r-button: 9px;
+  --r-card: 9px;
+  --r-photo: 4px;
+  --r-pill: 999px;
 
-    /*  TIPOGRAFIJA
-       IBM Plex je izabran jer pokriva latinicu, proširenu latinicu
-       (š č ć ž đ) I ćirilicu u sva tri stila. sajt ima četiri jezika.
-       */
-    --sans:  "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-    --serif: "IBM Plex Serif", Georgia, serif;
-    --mono:  "IBM Plex Mono", ui-monospace, monospace;
+  /* Shadows (day only) */
+  --shadow-search: drop-shadow(0 9px 8px #49220c12) drop-shadow(0 2px 2px #38150407);
+  --shadow-card: 0 0 0 1px #11373230, 0 3px 9px #40200608;
 
-    /* skala — clamp() znači da se sama prilagođava ekranu */
-    --t-hero:    clamp(2.5rem, 6.6vw, 4.7rem);   /* h1, sans 700 */
-    --t-h2:      clamp(1.85rem, 3.7vw, 2.85rem); /* sans 600 */
-    --t-h3:      1.0625rem;                       /* 17px sans 600 */
-    --t-lede:    1.125rem;                        /* 18px serif 300 */
-    --t-body:    1.0625rem;                       /* 17px serif 300 */
-    --t-small:   0.9375rem;                       /* 15px */
-    --t-label:   0.6875rem;                       /* 11px mono */
-    --t-micro:   0.59375rem;                      /* 9.5px mono */
+  /* Icons: 24 x 24 viewBox, 1.7 stroke, round caps and joins */
+  --icon-stroke: 1.7;
 
-    --lh-tight: .98;   /* naslovi */
-    --lh-head:  1.06;  /* h2 */
-    --lh-body:  1.6;   /* tekst */
-
-    --ls-hero:  -.04em;
-    --ls-head:  -.025em;
-    --ls-label: .2em;   /* mono verzali */
-
-    /*  RAZMACI */
-    --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
-    --sp-5: 24px;  --sp-6: 32px;  --sp-7: 48px;  --sp-8: 64px;
-    --sp-9: 96px;  --sp-10: 128px;
-
-    --section-y: clamp(76px, 9vw, 116px);  /* vertikalni razmak sekcije */
-    --wrap:      1220px;                   /* maksimalna širina sadržaja */
-    --gutter:    30px;                     /* bočni razmak, desktop */
-    --gutter-sm: 20px;                     /* bočni razmak, mobilni */
-
-    /* ── OSTALO  */
-    --radius: 0;              /* bez zaobljenja — namjerno */
-    --radius-sm: 3px;         /* samo sitni elementi, npr. MNE tablica */
-    --shadow: 0 20px 46px rgba(8,37,47,.22);
-    --shadow-card: 0 14px 30px rgba(8,37,47,.09);
-
-    --ease: cubic-bezier(.16,.84,.3,1);
-    --dur-fast: .2s;
-    --dur: .6s;
-    --dur-slow: 2.8s;         /* iscrtavanje serpentine */
+  /* Motion */
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.6s;
 }
 
-/* PRELOMNE TAČKE
-
-     640px   telefon
-     1000px  tablet
-     1220px  puna širina sadržaja
-    */
-
-@media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:.01ms !important;
-    }
+@media (max-width: 640px) {
+  :root {
+    --r-search: 12px;
+  }
 }
+
+/* Night palette: only inside the hero while the Durmitor scene is selected. */
+[data-theme='night'] {
+  color-scheme: dark;
+  --header: #041b30;
+  --paper: #071c32;
+  --surface: #102e41;
+  --title: #fff4d8;
+  --text: #fff4d8;
+  --muted: #c6d9d7;
+  --accent: #ffbe68;
+  --action: #ffbd5d;
+  --reverse: #071d30;
+  --spice: #ffd281;
+  --sun: #f25c2b;
+  --cta: #ffc254;
+  --on-cta: #10263b;
+  --cta-hover: #ffda8c;
+  --line: #fff4d830;
+  --line-strong: #fff4d88c;
+  --focus: #ffc254;
+}
+
+/*
+  Breakpoints (CSS variables cannot be used in media queries, so they are listed here):
+  640px phone, 1000px tablet, 1220px full content width.
+*/

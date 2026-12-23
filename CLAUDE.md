@@ -20,11 +20,16 @@ This repository is public. Never put business notes, customer data or secrets in
 - Languages: English at `/`, Norwegian at `/no`, Polish at `/pl`. Montenegrin and Russian come later.
 - Admin: part of the same Next.js app, served at `admin.norbil.me` behind Cloudflare Access, `noindex`, and checked on the server. It comes after the public launch.
 
-## Commands (current Vite app)
+## Commands
 
-- `npm run dev`
+On the migration branches (Next.js). `main` still uses the Vite commands until launch.
+
+- `npm run dev` (http://localhost:3000)
 - `npm run build`
 - `npm run lint`
+- `npm run typecheck`
+
+Set `NEXT_TELEMETRY_DISABLED=1` and keep Wrangler telemetry off.
 
 ## Working with Dusko
 

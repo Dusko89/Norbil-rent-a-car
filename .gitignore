@@ -25,6 +25,7 @@ dist-ssr
 .open-next
 .wrangler
 *.tsbuildinfo
+next-env.d.ts
 
 # Test output
 coverage

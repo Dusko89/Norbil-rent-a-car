@@ -28,6 +28,8 @@ On the migration branches (Next.js). `main` still uses the Vite commands until l
 - `npm run build`
 - `npm run lint`
 - `npm run typecheck`
+- `npm run cf:preview` (builds for Cloudflare Workers and runs it locally, http://localhost:8787)
+- `npm run cf:deploy` deploys the test Worker `norbil-next`. Only with Dusko's approval.
 
 Set `NEXT_TELEMETRY_DISABLED=1` and keep Wrangler telemetry off.
 

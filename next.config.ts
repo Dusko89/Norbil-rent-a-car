@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Only norbil.me may be indexed. Every other host (the workers.dev test address, localhost)
+  // gets "noindex", so a test copy can never compete with the live site in Google.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        missing: [{ type: 'host', value: 'norbil\\.me' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ]
+  },
   experimental: {
     // One 404 page for unmatched URLs, needed because the site has three root layouts.
     globalNotFound: true,

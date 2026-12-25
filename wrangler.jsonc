@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Test Worker for the Next.js migration. It does not serve norbil.me: the live site stays
+  // on Cloudflare Pages until launch day. The test address is on workers.dev and is noindex.
+  "name": "norbil-next",
+  "main": ".open-next/worker.js",
+  // Must not be later than the workerd runtime bundled with Wrangler.
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Self-reference used by OpenNext for internal requests. The name must match "name" above.
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "norbil-next"
+    }
+  ],
+  // Logs in the Cloudflare dashboard, without personal data (CLAUDE.md: no personal data in logs).
+  "observability": {
+    "enabled": true
+  }
+}

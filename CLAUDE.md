@@ -20,11 +20,18 @@ This repository is public. Never put business notes, customer data or secrets in
 - Languages: English at `/`, Norwegian at `/no`, Polish at `/pl`. Montenegrin and Russian come later.
 - Admin: part of the same Next.js app, served at `admin.norbil.me` behind Cloudflare Access, `noindex`, and checked on the server. It comes after the public launch.
 
-## Commands (current Vite app)
+## Commands
 
-- `npm run dev`
+On the migration branches (Next.js). `main` still uses the Vite commands until launch.
+
+- `npm run dev` (http://localhost:3000)
 - `npm run build`
 - `npm run lint`
+- `npm run typecheck`
+- `npm run cf:preview` (builds for Cloudflare Workers and runs it locally, http://localhost:8787)
+- `npm run cf:deploy` deploys the test Worker `norbil-next`. Only with Dusko's approval.
+
+Set `NEXT_TELEMETRY_DISABLED=1` and keep Wrangler telemetry off.
 
 ## Working with Dusko
 
@@ -58,6 +65,7 @@ This repository is public. Never put business notes, customer data or secrets in
 - Typefaces: Manrope for headings and prices, DM Sans for text, Caveat only for signatures and postcards. Self-hosted, with their licences.
 - Rounded corners from the tokens (search 14 px, cards and buttons 9 px, car photos 4 px).
 - Logo: the Scenic mark (two peaks, road, orange sun), from the SVG files. Never retyped.
+- Brand signature: "Montenegro roads. Nordic standards." next to the logo in the footer, emails and profiles, in English on every language version. The old slogan "Norsk bil. Crnogorski put." is retired. The hero heading ("Take the scenic route.") is the campaign line and is translated.
 - The heading and the search are visible on first paint. Animate only the illustration and the brush stroke, and nothing under `prefers-reduced-motion`.
 - On a phone the first screen shows the heading, the search and the trust points without scrolling.
 

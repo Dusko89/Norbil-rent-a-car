@@ -1,0 +1,74 @@
+import Image from 'next/image'
+
+import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
+import { company, contact } from '@/data/company'
+import type { Locale } from '@/i18n/locales'
+import { ui } from '@/i18n/ui'
+import styles from './Footer.module.css'
+
+// Company and contact details come from src/data/company.ts, so they are written in one place.
+export function Footer({ locale }: { locale: Locale }) {
+  const t = ui[locale]
+
+  return (
+    <footer id="contact" className={styles.footer}>
+      <div className={`wrap ${styles.grid}`}>
+        <div className={styles.brand}>
+          <Image src="/brand/norbil-dark.svg" alt="NORBIL" width={150} height={36} />
+          <p className={styles.signature} lang="en">
+            {company.signature}
+          </p>
+        </div>
+
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact" className={styles.heading}>
+            {t.footerContact}
+          </h2>
+          <ul className={styles.list}>
+            <li>
+              <PhoneIcon />
+              <a href={`tel:${contact.phone.e164}`}>{contact.phone.display}</a>
+            </li>
+            <li>
+              <PhoneIcon />
+              <a href={`tel:${contact.phoneNorwegian.e164}`}>{contact.phoneNorwegian.display}</a>
+              <span className={styles.note}>{t.phoneNorwegian}</span>
+            </li>
+            <li>
+              <ChatIcon />
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t.whatsapp}
+              </a>
+            </li>
+            <li>
+              <MailIcon />
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-company">
+          <h2 id="footer-company" className={styles.heading}>
+            {t.footerCompany}
+          </h2>
+          <address className={styles.address}>
+            {company.legalName}
+            <br />
+            {company.address.street}
+            <br />
+            {company.address.locality}, {t.country}
+          </address>
+          <p className={styles.legal}>
+            {t.taxId}: {company.taxId}
+            <br />
+            {t.registrationNumber}: {company.registrationNumber}
+          </p>
+        </section>
+      </div>
+    </footer>
+  )
+}

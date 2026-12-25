@@ -1,152 +1,92 @@
-
-
-.hdr {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--ink);
-    color: var(--on-ink);
+.header {
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
 }
 
-.hdr :global(.shell) {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    min-height: 70px;
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  min-height: 64px;
 }
 
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--r-button);
+}
 
+.logo img {
+  width: 132px;
+  height: auto;
+}
 
 .nav {
-    display: flex;
-    gap: 24px;
-    margin-left: auto;
+  display: flex;
+  gap: var(--sp-5);
+  margin-inline-start: auto;
+  font-weight: var(--w-nav);
 }
 
 .nav a {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--on-ink-mute);
-    transition: color .2s;
+  text-decoration: none;
+  padding-block: var(--sp-2);
 }
 
 .nav a:hover {
-    color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.langs {
-    display: flex;
-    gap: 2px;
-    border: 1px solid var(--line-ink);
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--reverse);
+  font-weight: var(--w-nav);
+  text-decoration: none;
 }
 
-.langs button {
-    background: none;
-    border: 0;
-    color: var(--on-ink-mute);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .1em;
-    padding: 7px 8px;
-    cursor: pointer;
-    transition: .2s;
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
 }
 
-.langs button:hover {
-    color: #fff;
-}
-
-.langs button[aria-pressed="true"] {
-    background: var(--on-ink);
-    color: var(--ink);
-}
-
-.menuBtn {
-    display: none;
-    background: none;
-    border: 1px solid var(--line-ink);
-    color: var(--on-ink);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    padding: 12px 12px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.menuBtn:hover {
-    color: #fff;
-    border-color: var(--on-ink-mute);
-}
-
-.panel {
-    display: none;
-}
-
-@media (max-width: 1000px) {
-    .menuBtn {
-        display: block;
-        margin-left: auto;
-    }
-
-    .panel {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--ink-2);
-        border-top: 1px solid var(--line-ink);
-        padding: 20px 30px 24px;
-    }
-
-    .panel a {
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        text-decoration: none;
-        color: var(--on-ink-mute);
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line-ink);
-    }
-
-    .panel a:hover {
-        color: #fff;
-    }
-
-    .panelLangs {
-        display: flex;
-        gap: 2px;
-        margin-top: 16px;
-        align-self: flex-start;
-        border: 1px solid var(--line-ink);
-    }
-
-    .panelLangs button {
-        background: none;
-        border: 0;
-        color: var(--on-ink-mute);
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: .1em;
-        padding: 8px 10px;
-        cursor: pointer;
-    }
-}
-
-@media (max-width: 1000px) {
-    .nav { display: none; }
-}
-
+/* Phone: the logo, the language switcher and a round WhatsApp button fit in one row. */
 @media (max-width: 640px) {
-    .langs { display: none; }
-    .hdr :global(.shell) { gap: 12px; }
-    .hdr :global(.gold-btn) { padding: 10px 14px; font-size: 10px; }
+  .bar {
+    gap: var(--sp-3);
+    min-height: 56px;
+  }
+
+  .logo img {
+    width: 112px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .languages {
+    margin-inline-start: auto;
+  }
+
+  .whatsapp {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .whatsappText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

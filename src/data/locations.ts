@@ -67,9 +67,13 @@ export type Distance = {
   readonly minutes: number
 }
 
+// The distance table has a Podgorica / Tivat switch. Podgorica is the default;
+// Tivat is highlighted for guests from Scandinavia, who usually fly into Tivat.
+export const DEFAULT_DISTANCE_FROM: PickUpPointId = 'podgorica'
+
 // Copied from the live site, which lists distances from Tivat airport only.
-// TODO(Dusko): distances from Podgorica airport are needed for its airport page (Phase 5).
-// They are taken from public maps and checked by Dusko before they go live.
+// TODO(Dusko): distances from Podgorica airport, taken from public maps and checked
+// by Dusko before they go live. Until then the switch shows Tivat only.
 export const distances = [
   { from: 'tivat', to: 'kotor', km: 20, minutes: 30 },
   { from: 'tivat', to: 'budva', km: 20, minutes: 25 },

@@ -37,7 +37,7 @@ export type Season = {
   readonly pricePerDay: Partial<Record<CarId, number>>
 }
 
-// TODO(Dusko): season dates and prices (plan item O5). Entered through the admin in R2.
+// Season dates and prices are entered through the admin in R2.
 export const seasons: readonly Season[] = []
 
 // --- Promotions -------------------------------------------------------------
@@ -45,12 +45,6 @@ export const seasons: readonly Season[] = []
 // At most one promotion per day; promotions are never added together.
 // A promotion only ever shows a real earlier price, never an invented "was €X".
 // Later: D1 tables `promotions` and `promotion_cars` (promotion_id, car_id).
-
-// TODO(Dusko): confirm which kinds of discount are wanted. The plan mentions
-// "a new price or a discount"; a fixed new price and a percentage are modelled here.
-export type PromotionDiscount =
-  | { readonly kind: 'newPricePerDay'; readonly pricePerDay: number }
-  | { readonly kind: 'percentOff'; readonly percent: number }
 
 export type Promotion = {
   readonly id: string
@@ -62,8 +56,9 @@ export type Promotion = {
   readonly startDate: IsoDate
   readonly endDate: IsoDate
   readonly carIds: readonly CarId[]
-  readonly discount: PromotionDiscount
+  // The promotional price in EUR per day. There are no percentage discounts.
+  readonly pricePerDay: number
 }
 
-// TODO(Dusko): promotions are entered through the admin in R2. None exist yet.
+// Promotions are entered through the admin in R2. None exist yet.
 export const promotions: readonly Promotion[] = []

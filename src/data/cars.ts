@@ -9,6 +9,9 @@
 
 // `as const` keeps each value as its own literal type, so the unions below are exact
 // and can be reused later for validation (for example z.enum(CAR_CLASSES)).
+// Replacement rule: a guest always gets the same or a higher class, never a lower one.
+// Confirmed order so far: city < compact < estate. Where family and van sit is not decided yet,
+// so this list is the display order, not a ranking.
 export const CAR_CLASSES = ['city', 'compact', 'estate', 'family', 'van'] as const
 export const BODY_TYPES = ['hatchback', 'wagon', 'mpv', 'van'] as const
 // There are no electric cars yet, so 'electric' is not a possible value.
@@ -148,7 +151,6 @@ const carRecords = {
     bodyType: 'van',
     fuel: 'diesel',
     transmission: 'automatic',
-    // TODO(Dusko): confirm 7 or 8 seats (plan item O4). 8 is the value on the live site.
     seats: 8,
     bags: 5,
     airConditioning: true,

@@ -65,6 +65,7 @@ Set `NEXT_TELEMETRY_DISABLED=1` and keep Wrangler telemetry off.
 - Typefaces: Manrope for headings and prices, DM Sans for text, Caveat only for signatures and postcards. Self-hosted, with their licences.
 - Rounded corners from the tokens (search 14 px, cards and buttons 9 px, car photos 4 px).
 - Logo: the Scenic mark (two peaks, road, orange sun), from the SVG files. Never retyped.
+- Brand signature: "Montenegro roads. Nordic standards." next to the logo in the footer, emails and profiles, in English on every language version. The old slogan "Norsk bil. Crnogorski put." is retired. The hero heading ("Take the scenic route.") is the campaign line and is translated.
 - The heading and the search are visible on first paint. Animate only the illustration and the brush stroke, and nothing under `prefers-reduced-motion`.
 - On a phone the first screen shows the heading, the search and the trust points without scrolling.
 

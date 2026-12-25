@@ -13,8 +13,9 @@ export const company = {
   legalName: 'NORBIL DOO',
   brandName: 'Norbil',
   url: 'https://norbil.me',
-  // Brand slogan in Norwegian and Montenegrin. It is not translated.
-  slogan: 'Norsk bil. Crnogorski put.',
+  // Brand signature, next to the logo in the footer, emails and profiles.
+  // The same English line on every language version: it is never translated.
+  signature: 'Montenegro roads. Nordic standards.',
   foundingDate: '2026-07-01',
   // PIB, the Montenegrin tax identification number.
   taxId: '04405463',

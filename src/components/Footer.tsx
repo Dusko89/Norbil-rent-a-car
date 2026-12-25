@@ -15,7 +15,9 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.brand}>
           <Image src="/brand/norbil-dark.svg" alt="NORBIL" width={150} height={36} />
-          <p className={styles.slogan}>{company.slogan}</p>
+          <p className={styles.signature} lang="en">
+            {company.signature}
+          </p>
         </div>
 
         <section aria-labelledby="footer-contact">

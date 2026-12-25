@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 48" role="img" aria-label="NORBIL">
+ <circle cx="43" cy="8" r="6.5" fill="#f25c2b"/>
+ <path d="M2 34 20 6l10 15L36.3 12 58 34H46.7L36 19l-5.9 9L19.7 13 6 34Z" fill="#093934"/>
+ <path d="M15 34 25 20l2.8 4.4-6 9.6z" fill="#093934"/>
+ <path d="M36 24c6 7-11 7-9.8 12.4.9 3.9 10.3 4.3 10.5 10.2H50c-2-9.4-17.3-8.2-17.6-11.4C32 32 45 30 36 24Z" fill="#093934"/>
+</svg>

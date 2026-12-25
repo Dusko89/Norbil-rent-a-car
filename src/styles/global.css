@@ -89,6 +89,27 @@ textarea {
   padding-inline: var(--gutter);
 }
 
+/* First link on every page: lets keyboard users jump past the header. Visible only on focus. */
+.skip-link {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-button);
+  background: var(--title);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 /* Hidden visually, still read by screen readers. */
 .visually-hidden {
   position: absolute;

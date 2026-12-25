@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  // The images are already resized WebP files. Serving them as they are keeps the Cloudflare
+  // deploy free of an image optimisation service; revisit when the real photos arrive.
+  images: {
+    unoptimized: true,
+  },
+  experimental: {
+    // One 404 page for unmatched URLs, needed because the site has three root layouts.
+    globalNotFound: true,
+  },
 }
 
 export default nextConfig

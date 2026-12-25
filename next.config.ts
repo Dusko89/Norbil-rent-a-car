@@ -23,6 +23,18 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // The old site's car pages were /vozila/<id>. Google knows them, so they move permanently
+  // to /cars/<id>. Next.js keeps the query string (?from=...&loc=...) on the redirect.
+  // 301 rather than Next's default 308, matching what the old URLs had before.
+  async redirects() {
+    return [
+      {
+        source: '/vozila/:id',
+        destination: '/cars/:id',
+        statusCode: 301,
+      },
+    ]
+  },
   experimental: {
     // One 404 page for unmatched URLs, needed because the site has three root layouts.
     globalNotFound: true,

@@ -70,6 +70,16 @@ export const no: Dictionary = {
     },
     result: (days, place) => `${days} dager fra ${place}. Velg en bil nedenfor.`,
   },
+  pricePanel: {
+    title: 'Anslått pris',
+    options: 'Forsikring og tillegg',
+    chooseDates: 'Velg datoer for å se anslått totalpris.',
+    rental: (days) => `Leie, ${days} dager`,
+    regularPrice: 'Ordinær pris',
+    total: 'Anslått totalpris',
+    excess: 'Egenandel',
+    nothingNow: 'Ingenting belastes nå.',
+  },
   carPage: {
     backToCars: 'Alle biler',
     includedTitle: 'Inkludert',

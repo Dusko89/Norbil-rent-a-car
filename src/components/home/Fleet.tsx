@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
+import { TripLink } from '@/components/search/TripLink'
 import { cars, type Car } from '@/data/cars'
 import { getDictionary } from '@/i18n'
 import { formatCarName, formatEuro } from '@/i18n/format'
@@ -8,7 +8,7 @@ import { localizedPath, type Locale } from '@/i18n/locales'
 import styles from './Fleet.module.css'
 
 // The whole fleet is server-rendered, so every car, its price and its note are in the raw HTML.
-// Carrying the chosen dates to the car page comes with the search form in step 3.4.
+// Each card carries the guest's search (dates and pick-up point) to the car page.
 export function Fleet({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
 
@@ -44,7 +44,7 @@ function CarCard({ locale, car }: { locale: Locale; car: Car }) {
   const t = getDictionary(locale)
 
   return (
-    <Link className={styles.card} href={localizedPath(locale, `/cars/${car.id}`)}>
+    <TripLink className={styles.card} href={localizedPath(locale, `/cars/${car.id}`)}>
       <Image className={styles.photo} src={car.images.card} alt="" width={760} height={340} />
       <div className={styles.body}>
         <p className={styles.tag}>{t.carClasses[car.carClass]}</p>
@@ -57,6 +57,6 @@ function CarCard({ locale, car }: { locale: Locale; car: Car }) {
         <p className={styles.note}>{t.carNotes[car.id]}</p>
         <p className={styles.price}>{t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}</p>
       </div>
-    </Link>
+    </TripLink>
   )
 }

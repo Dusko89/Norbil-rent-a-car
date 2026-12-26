@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
+import { PricePanel } from '@/components/car/PricePanel'
+import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
 import { extras } from '@/data/extras'
 import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
@@ -11,8 +13,8 @@ import styles from './CarDetail.module.css'
 
 // The car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
 // Everything here is server-rendered: the car, its terms and every price are in the raw HTML.
-// Choosing dates and extras, the estimated total (step 3.4) and the request form (Phase 4) are
-// added as small client parts next to this content, so they never push it out of the HTML.
+// The price panel (dates, extras, estimated total) is a small client part next to this content,
+// so it never pushes it out of the HTML. The request form joins the panel in Phase 4.
 
 // Every car id becomes a page at build time.
 export function carStaticParams(): { id: string }[] {
@@ -43,9 +45,9 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
   return (
     <article className={styles.page}>
       <div className={`wrap ${styles.top}`}>
-        <a className={styles.back} href={`${localizedPath(locale, '/')}#fleet`}>
+        <TripLink className={styles.back} href={localizedPath(locale, '/')} hash="#fleet">
           ← {page.backToCars}
-        </a>
+        </TripLink>
       </div>
 
       <div className={`wrap ${styles.grid}`}>
@@ -69,6 +71,7 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
           <p>{t.carNotes[car.id]}</p>
           <p className={styles.price}>{t.car.fromPerDay(euro(car.pricePerDay))}</p>
           <p className={styles.muted}>{t.car.priceIsEstimate}</p>
+          <PricePanel locale={locale} carId={car.id} />
         </div>
       </div>
 

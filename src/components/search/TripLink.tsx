@@ -1,0 +1,37 @@
+'use client'
+
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { Suspense, type ReactNode } from 'react'
+
+import { readTrip, tripQuery } from '@/lib/trip'
+
+// hash goes after the query (/no?from=…#fleet), so it is a separate prop.
+type Props = { href: string; hash?: string; className?: string; children: ReactNode }
+
+// A link that carries the guest's trip (dates and pick-up point) from the URL to the next page:
+//   /no?from=2027-06-01&to=2027-06-08&loc=tivat  ->  /no/leiebil/renault-clio?from=…&to=…&loc=tivat
+// The raw HTML has the plain link (the Suspense fallback), so crawlers see clean car URLs and the
+// card's content stays server-rendered; the browser then adds the trip to the address.
+export function TripLink(props: Props) {
+  return (
+    <Suspense
+      fallback={
+        <Link href={`${props.href}${props.hash ?? ''}`} className={props.className}>
+          {props.children}
+        </Link>
+      }
+    >
+      <LinkWithTrip {...props} />
+    </Suspense>
+  )
+}
+
+function LinkWithTrip({ href, hash, className, children }: Props) {
+  const query = tripQuery(readTrip(useSearchParams()))
+  return (
+    <Link href={`${href}${query}${hash ?? ''}`} className={className}>
+      {children}
+    </Link>
+  )
+}

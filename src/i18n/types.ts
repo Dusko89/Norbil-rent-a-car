@@ -84,6 +84,16 @@ export type Dictionary = {
     }
     readonly result: (days: number, place: string) => string
   }
+  readonly pricePanel: {
+    readonly title: string
+    readonly options: string
+    readonly chooseDates: string
+    readonly rental: (days: number) => string
+    readonly regularPrice: string
+    readonly total: string
+    readonly excess: string
+    readonly nothingNow: string
+  }
   readonly carPage: {
     readonly backToCars: string
     readonly includedTitle: string

@@ -69,6 +69,16 @@ export const en: Dictionary = {
     },
     result: (days, place) => `${days} days from ${place}. Choose a car below.`,
   },
+  pricePanel: {
+    title: 'Your estimated price',
+    options: 'Cover and extras',
+    chooseDates: 'Choose your dates to see the estimated total.',
+    rental: (days) => `Rental, ${days} days`,
+    regularPrice: 'Regular price',
+    total: 'Estimated total',
+    excess: 'Excess',
+    nothingNow: 'Nothing is charged now.',
+  },
   carPage: {
     backToCars: 'All cars',
     includedTitle: 'Included',

@@ -11,45 +11,6 @@
   filter: var(--shadow-search);
 }
 
-.field {
-  display: grid;
-  gap: var(--sp-1);
-  min-width: 0;
-}
-
-.field label {
-  font-size: var(--t-label);
-  font-weight: var(--w-label);
-  color: var(--muted);
-}
-
-.field select,
-.field input {
-  width: 100%;
-  /* Date fields have a wide built-in minimum; without this they push out of the card on phones. */
-  min-width: 0;
-  min-height: 48px;
-  padding: 0 var(--sp-3);
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-button);
-  font: inherit;
-  font-weight: var(--w-strong);
-}
-
-.field [aria-invalid='true'] {
-  border-color: var(--error);
-  box-shadow: 0 0 0 1px var(--error);
-}
-
-.error {
-  margin: 0;
-  color: var(--error);
-  font-size: var(--t-label);
-  font-weight: var(--w-strong);
-}
-
 .submit {
   align-self: end;
   min-height: 48px;
@@ -67,8 +28,8 @@
   background: var(--cta-hover);
 }
 
-/* Errors under a field push the button down; keep it level with the inputs instead. */
-.search:has(.error) .submit {
+/* Errors under a field push the inputs down; keep the button level with them. */
+.search:has([aria-invalid='true']) .submit {
   align-self: start;
   margin-top: calc(var(--t-label) * 1.5 + var(--sp-1));
 }
@@ -94,11 +55,7 @@
     grid-column: 1 / -1;
   }
 
-  .field input {
-    padding: 0 var(--sp-2);
-  }
-
-  .search:has(.error) .submit {
+  .search:has([aria-invalid='true']) .submit {
     margin-top: 0;
   }
 }

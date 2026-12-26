@@ -1,0 +1,135 @@
+.panel {
+  display: grid;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  background: var(--surface);
+  border-radius: var(--r-search);
+  filter: var(--shadow-search);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--t-h3);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+  align-items: start;
+}
+
+.place {
+  grid-column: 1 / -1;
+}
+
+.options {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  font-size: var(--t-label);
+  font-weight: var(--w-label);
+  color: var(--muted);
+}
+
+/* The whole row is the label, so the touch target is the full width (WCAG 2.5.8). */
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--sp-3);
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--title);
+}
+
+.optionPrice {
+  color: var(--muted);
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+.summary {
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.lines {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+}
+
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.lines dd {
+  margin: 0;
+  font-weight: var(--w-strong);
+  white-space: nowrap;
+}
+
+.lines .excess {
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.regular {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+/* The estimated total is the largest number on the panel (Scenic). */
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-4);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--w-heading);
+  color: var(--title);
+}
+
+.total strong {
+  font-size: var(--t-h2);
+  line-height: 1;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+/* On narrow phones two date fields side by side cut the date off; stack them instead. */
+@media (max-width: 420px) {
+  .panel {
+    padding: var(--sp-4);
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

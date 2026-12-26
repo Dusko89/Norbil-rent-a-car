@@ -78,6 +78,16 @@ export const pl: Dictionary = {
     },
     result: (days, place) => `${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}, odbiór: ${place}. Wybierz samochód poniżej.`,
   },
+  pricePanel: {
+    title: 'Szacunkowa cena',
+    options: 'Ubezpieczenie i dodatki',
+    chooseDates: 'Wybierz daty, aby zobaczyć szacunkową sumę.',
+    rental: (days) => `Wynajem, ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}`,
+    regularPrice: 'Cena regularna',
+    total: 'Szacunkowa suma',
+    excess: 'Udział własny',
+    nothingNow: 'Teraz nic nie płacisz.',
+  },
   carPage: {
     backToCars: 'Wszystkie samochody',
     includedTitle: 'W cenie',

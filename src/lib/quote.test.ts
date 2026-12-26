@@ -146,3 +146,25 @@ describe('promotions', () => {
     expect(result.regularRentalTotal).toBeUndefined()
   })
 })
+
+describe('quote with pick-up and return times', () => {
+  it('prices the extra day of a late return like any other day', () => {
+    const result = quote(
+      {
+        car: clio,
+        from: '2027-06-01',
+        to: '2027-06-08',
+        fromTime: '10:00',
+        toTime: '13:00',
+        extraIds: ['child-seat'],
+        fullCoverage: true,
+      },
+      noRules,
+    )
+    expect(result.days).toBe(8)
+    expect(result.rentalTotal).toBe(8 * 35)
+    expect(result.coverageTotal).toBe(8 * clio.fullCoveragePerDay)
+    expect(result.extras).toEqual([{ id: 'child-seat', total: 8 * 5 }])
+  })
+})
+

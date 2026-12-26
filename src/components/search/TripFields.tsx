@@ -21,10 +21,13 @@ type SearchText = Dictionary['search']
 export function dateErrors(s: SearchText, error: RentalDatesError): TripErrors {
   switch (error) {
     case 'invalid-from':
+    case 'invalid-from-time':
       return { from: s.errors.from }
     case 'from-in-past':
       return { from: s.errors.fromInPast }
+    // The search and the panel ask for no times; the request form maps these to its own fields.
     case 'invalid-to':
+    case 'invalid-to-time':
       return { to: s.errors.to }
     case 'return-before-pickup':
       return { to: s.errors.returnBeforePickup }

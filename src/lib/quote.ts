@@ -11,11 +11,13 @@ import {
   MIN_RENTAL_DAYS,
   promotions as currentPromotions,
   seasons as currentSeasons,
+  type ClockTime,
   type IsoDate,
   type Promotion,
   type Season,
 } from '@/data/pricing'
-import { addDays, daysBetween } from './dates'
+import { addDays } from './dates'
+import { rentalDays } from './rental'
 
 export type PricingRules = {
   readonly seasons: readonly Season[]
@@ -27,6 +29,9 @@ export type QuoteInput = {
   // Already checked with validateRentalDates.
   readonly from: IsoDate
   readonly to: IsoDate
+  // Optional; with both, a return more than two hours late adds a day (rentalDays).
+  readonly fromTime?: ClockTime
+  readonly toTime?: ClockTime
   readonly extraIds: readonly ExtraId[]
   readonly fullCoverage: boolean
 }
@@ -46,8 +51,9 @@ export type Quote = {
 const currentRules: PricingRules = { seasons: currentSeasons, promotions: currentPromotions }
 
 export function quote(input: QuoteInput, rules: PricingRules = currentRules): Quote {
-  const { car, from, to, fullCoverage } = input
-  const days = daysBetween(from, to)
+  const { car, from, to, fromTime, toTime, fullCoverage } = input
+  const times = fromTime && toTime ? { pickUp: fromTime, dropOff: toTime } : undefined
+  const days = rentalDays(from, to, times)
   // validateRentalDates catches this first; the check here makes a wrong total impossible.
   if (days < MIN_RENTAL_DAYS) {
     throw new RangeError(`A rental is at least ${MIN_RENTAL_DAYS} days; got ${days}`)

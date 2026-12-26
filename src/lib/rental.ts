@@ -1,33 +1,72 @@
-// Checks the rental dates a guest chose. The same function runs in the browser (to show an
-// error next to the field) and on the server (which never trusts the browser).
+// Checks the rental dates and times a guest chose. The same function runs in the browser (to show
+// an error next to the field) and on the server (which never trusts the browser).
 
-import { MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
-import { daysBetween, parseIsoDate } from './dates'
+import { MIN_RENTAL_DAYS, RETURN_GRACE_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
+import { daysBetween, minutesOfDay, parseClockTime, parseIsoDate } from './dates'
 
-export type RentalDatesError = 'invalid-from' | 'invalid-to' | 'from-in-past' | 'return-before-pickup' | 'too-short'
+export type RentalDatesError =
+  | 'invalid-from'
+  | 'invalid-to'
+  | 'invalid-from-time'
+  | 'invalid-to-time'
+  | 'from-in-past'
+  | 'return-before-pickup'
+  | 'too-short'
+
+export type RentalTimes = { readonly pickUp: ClockTime; readonly dropOff: ClockTime }
 
 export type RentalDatesResult =
-  | { readonly ok: true; readonly from: IsoDate; readonly to: IsoDate; readonly days: number }
+  | {
+      readonly ok: true
+      readonly from: IsoDate
+      readonly to: IsoDate
+      // Present only when the guest chose times.
+      readonly fromTime?: ClockTime
+      readonly toTime?: ClockTime
+      readonly days: number
+    }
   | { readonly ok: false; readonly error: RentalDatesError }
 
 type Input = {
   readonly from: unknown
   readonly to: unknown
+  // Optional: the search and the price panel ask only for dates; the request form adds times.
+  readonly fromTime?: unknown
+  readonly toTime?: unknown
   // Today in Montenegro (todayInMontenegro), passed in so tests and the server agree on it.
   readonly today: IsoDate
 }
 
 // A rental runs from the pick-up date to the return date; the number of days is the difference,
-// as on the live site (1 June to 8 June is 7 days).
-export function validateRentalDates({ from, to, today }: Input): RentalDatesResult {
+// as on the live site (1 June to 8 June is 7 days). With times, a return more than two hours
+// later than the pick-up time counts as one more day; an earlier return never takes a day off.
+export function rentalDays(from: IsoDate, to: IsoDate, times?: RentalTimes): number {
+  const days = daysBetween(from, to)
+  if (!times) return days
+  const lateBy = minutesOfDay(times.dropOff) - minutesOfDay(times.pickUp)
+  return lateBy > RETURN_GRACE_MINUTES ? days + 1 : days
+}
+
+export function validateRentalDates({ from, to, fromTime, toTime, today }: Input): RentalDatesResult {
   const pickUp = parseIsoDate(from)
   if (!pickUp) return { ok: false, error: 'invalid-from' }
   const dropOff = parseIsoDate(to)
   if (!dropOff) return { ok: false, error: 'invalid-to' }
-  if (daysBetween(today, pickUp) < 0) return { ok: false, error: 'from-in-past' }
 
-  const days = daysBetween(pickUp, dropOff)
-  if (days <= 0) return { ok: false, error: 'return-before-pickup' }
+  const withTimes = fromTime !== undefined || toTime !== undefined
+  const pickUpTime = parseClockTime(fromTime)
+  const dropOffTime = parseClockTime(toTime)
+  if (withTimes && !pickUpTime) return { ok: false, error: 'invalid-from-time' }
+  if (withTimes && !dropOffTime) return { ok: false, error: 'invalid-to-time' }
+
+  if (daysBetween(today, pickUp) < 0) return { ok: false, error: 'from-in-past' }
+  // A return on or before the pick-up date is wrong whatever the times (the old negative price).
+  if (daysBetween(pickUp, dropOff) <= 0) return { ok: false, error: 'return-before-pickup' }
+
+  const times = pickUpTime && dropOffTime ? { pickUp: pickUpTime, dropOff: dropOffTime } : undefined
+  const days = rentalDays(pickUp, dropOff, times)
   if (days < MIN_RENTAL_DAYS) return { ok: false, error: 'too-short' }
-  return { ok: true, from: pickUp, to: dropOff, days }
+  return times
+    ? { ok: true, from: pickUp, to: dropOff, fromTime: times.pickUp, toTime: times.dropOff, days }
+    : { ok: true, from: pickUp, to: dropOff, days }
 }

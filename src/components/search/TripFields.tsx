@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 import { pickUpPoints } from '@/data/locations'
-import { MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
+import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
 import type { Dictionary } from '@/i18n'
 import { addDays, parseIsoDate, todayInMontenegro } from '@/lib/dates'
 import type { RentalDatesError } from '@/lib/rental'
@@ -33,6 +33,8 @@ export function dateErrors(s: SearchText, error: RentalDatesError): TripErrors {
       return { to: s.errors.returnBeforePickup }
     case 'too-short':
       return { to: s.errors.tooShort(MIN_RENTAL_DAYS) }
+    case 'too-long':
+      return { to: s.errors.tooLong(MAX_RENTAL_DAYS) }
   }
 }
 

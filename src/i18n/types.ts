@@ -81,6 +81,7 @@ export type Dictionary = {
       readonly fromInPast: string
       readonly returnBeforePickup: string
       readonly tooShort: (days: number) => string
+      readonly tooLong: (days: number) => string
     }
     readonly result: (days: number, place: string) => string
   }

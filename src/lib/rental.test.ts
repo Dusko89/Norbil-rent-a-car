@@ -47,6 +47,14 @@ describe('validateRentalDates', () => {
   })
 })
 
+describe('the longest rental', () => {
+  it('accepts 365 days and rejects more, so a far-off year cannot stall the price loop', () => {
+    expect(validateRentalDates({ from: '2027-06-01', to: '2028-05-31', today })).toMatchObject({ ok: true, days: 365 })
+    expect(validateRentalDates({ from: '2027-06-01', to: '2028-06-01', today })).toEqual({ ok: false, error: 'too-long' })
+    expect(validateRentalDates({ from: '2027-06-01', to: '9999-12-31', today })).toEqual({ ok: false, error: 'too-long' })
+  })
+})
+
 describe('rentalDays and the two-hour grace period', () => {
   it('counts calendar days when no times are given, like the live site', () => {
     expect(rentalDays('2027-06-01', '2027-06-08')).toBe(7)

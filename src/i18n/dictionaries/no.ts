@@ -67,6 +67,7 @@ export const no: Dictionary = {
       fromInPast: 'Hentedatoen har allerede vært.',
       returnBeforePickup: 'Leveringsdatoen må være etter hentedatoen.',
       tooShort: (days) => `Korteste leieperiode er ${days} dager.`,
+      tooLong: (days) => `Ta kontakt med oss for leie i mer enn ${days} dager.`,
     },
     result: (days, place) => `${days} dager fra ${place}. Velg en bil nedenfor.`,
   },

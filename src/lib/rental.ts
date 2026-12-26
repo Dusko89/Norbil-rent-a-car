@@ -1,7 +1,7 @@
 // Checks the rental dates and times a guest chose. The same function runs in the browser (to show
 // an error next to the field) and on the server (which never trusts the browser).
 
-import { MIN_RENTAL_DAYS, RETURN_GRACE_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
+import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, RETURN_GRACE_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
 import { daysBetween, minutesOfDay, parseClockTime, parseIsoDate } from './dates'
 
 export type RentalDatesError =
@@ -12,6 +12,7 @@ export type RentalDatesError =
   | 'from-in-past'
   | 'return-before-pickup'
   | 'too-short'
+  | 'too-long'
 
 export type RentalTimes = { readonly pickUp: ClockTime; readonly dropOff: ClockTime }
 
@@ -66,6 +67,7 @@ export function validateRentalDates({ from, to, fromTime, toTime, today }: Input
   const times = pickUpTime && dropOffTime ? { pickUp: pickUpTime, dropOff: dropOffTime } : undefined
   const days = rentalDays(pickUp, dropOff, times)
   if (days < MIN_RENTAL_DAYS) return { ok: false, error: 'too-short' }
+  if (days > MAX_RENTAL_DAYS) return { ok: false, error: 'too-long' }
   return times
     ? { ok: true, from: pickUp, to: dropOff, fromTime: times.pickUp, toTime: times.dropOff, days }
     : { ok: true, from: pickUp, to: dropOff, days }

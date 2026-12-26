@@ -13,6 +13,10 @@ export const CURRENCY = 'EUR'
 // The shortest rental. Checked by the form and again on the server.
 export const MIN_RENTAL_DAYS = 2
 
+// A technical limit, not a business rule: the price is added up day by day, so a mistyped or
+// hostile year (9999) must not keep the server or the page busy.
+export const MAX_RENTAL_DAYS = 365
+
 // A return up to this much later than the pick-up time does not count as a new day
 // (decided 26 December 2026). Pick-up and return times are chosen in half hours.
 export const RETURN_GRACE_MINUTES = 120

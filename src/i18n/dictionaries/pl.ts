@@ -75,6 +75,7 @@ export const pl: Dictionary = {
       fromInPast: 'Data odbioru już minęła.',
       returnBeforePickup: 'Data zwrotu musi być późniejsza niż data odbioru.',
       tooShort: (days) => `Najkrótszy wynajem to ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}.`,
+      tooLong: (days) => `W sprawie wynajmu dłuższego niż ${days} dni prosimy o kontakt.`,
     },
     result: (days, place) => `${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}, odbiór: ${place}. Wybierz samochód poniżej.`,
   },

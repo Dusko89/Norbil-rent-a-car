@@ -66,6 +66,7 @@ export const en: Dictionary = {
       fromInPast: 'The pick-up date has already passed.',
       returnBeforePickup: 'The return date must be after the pick-up date.',
       tooShort: (days) => `The shortest rental is ${days} days.`,
+      tooLong: (days) => `For a rental longer than ${days} days, please contact us.`,
     },
     result: (days, place) => `${days} days from ${place}. Choose a car below.`,
   },

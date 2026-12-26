@@ -1,0 +1,325 @@
+'use client'
+
+import { usePathname, useSearchParams } from 'next/navigation'
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
+
+import { ChatIcon } from '@/components/icons'
+import {
+  TripFields,
+  dateErrors,
+  useToday,
+  type TripErrors,
+  type TripField,
+  type TripValues,
+} from '@/components/search/TripFields'
+import { getCarById, type Car, type CarId } from '@/data/cars'
+import { contact } from '@/data/company'
+import { extras, type ExtraId } from '@/data/extras'
+import { isPickUpPointId } from '@/data/locations'
+import { getDictionary } from '@/i18n'
+import { formatCarName, formatDateRange, formatEuro } from '@/i18n/format'
+import type { Locale } from '@/i18n/locales'
+import { TIME_SLOTS } from '@/lib/dates'
+import { checkGuest, type GuestField, type GuestValues } from '@/lib/guest'
+import { quote, type Quote } from '@/lib/quote'
+import { DATE_ERROR_FIELD, validateRentalDates, type DateField } from '@/lib/rental'
+// Types only: the server's check uses zod, which must not reach the browser.
+import type { RequestErrorCode, RequestErrors, RequestField } from '@/lib/request'
+import { readTrip, tripQuery, type Trip } from '@/lib/trip'
+import { Field, GuestFields } from './GuestFields'
+import { PriceSummary } from './PriceSummary'
+import styles from './RequestPanel.module.css'
+
+// The panel on a car page: dates, times, cover and extras with the estimated total, then the
+// guest's details and "Send request". The total comes from quote(), the same tested function the
+// server runs again, so the browser's number is never trusted.
+//
+// The fallback (an empty form, no total) is what the raw HTML holds; the car's own prices are
+// already in the server-rendered page next to it.
+export function RequestPanel({ locale, carId }: { locale: Locale; carId: CarId }) {
+  // The server page already returned 404 for an unknown car.
+  const car = getCarById(carId)
+  if (!car) return null
+  return (
+    <Suspense fallback={<Panel locale={locale} car={car} initial={{}} />}>
+      <PanelFromUrl locale={locale} car={car} />
+    </Suspense>
+  )
+}
+
+function PanelFromUrl({ locale, car }: { locale: Locale; car: Car }) {
+  return <Panel locale={locale} car={car} initial={readTrip(useSearchParams())} />
+}
+
+const REQUEST_URL = '/api/request'
+const SEND_TIMEOUT_MS = 15_000
+
+// The order on the page, so focus goes to the first wrong field.
+const FIELD_ORDER: readonly RequestField[] = [
+  'loc', 'from', 'to', 'fromTime', 'toTime', 'name', 'email', 'phone', 'flight', 'message', 'consent',
+]
+const NO_GUEST: GuestValues = { name: '', email: '', phone: '', flight: '', message: '', consent: false }
+
+type TimeField = Extract<DateField, 'fromTime' | 'toTime'>
+
+function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Trip }) {
+  const t = getDictionary(locale)
+  const r = t.request
+  const pathname = usePathname()
+  const today = useToday()
+  const euro = (amount: number) => formatEuro(locale, amount)
+
+  const form = useRef<HTMLFormElement>(null)
+  const sentTitle = useRef<HTMLHeadingElement>(null)
+
+  const [trip, setTrip] = useState<TripValues>({
+    loc: initial.loc ?? '',
+    from: initial.from ?? '',
+    to: initial.to ?? '',
+  })
+  const [times, setTimes] = useState<Record<TimeField, string>>({ fromTime: '', toTime: '' })
+  const [fullCoverage, setFullCoverage] = useState(false)
+  const [extraIds, setExtraIds] = useState<readonly ExtraId[]>([])
+  const [guest, setGuest] = useState<GuestValues>(NO_GUEST)
+  const [codes, setCodes] = useState<RequestErrors>({})
+  const [status, setStatus] = useState<'editing' | 'sending' | 'sent' | 'failed'>('editing')
+
+  // The form is replaced by the answer, so move focus there; otherwise it would be lost.
+  useEffect(() => {
+    if (status === 'sent') sentTitle.current?.focus()
+  }, [status])
+
+  const clearError = (field: RequestField) => setCodes((old) => ({ ...old, [field]: undefined }))
+
+  function onTripChange(field: TripField, value: string) {
+    const next = { ...trip, [field]: value }
+    setTrip(next)
+    clearError(field)
+    // Keep the trip in the address, so a language switch or a shared link keeps it. Only the trip:
+    // the guest's details never go into a URL.
+    window.history.replaceState(null, '', `${pathname}${tripQuery(readTrip(new URLSearchParams(next)))}`)
+  }
+
+  function onTimeChange(field: TimeField, value: string) {
+    setTimes((old) => ({ ...old, [field]: value }))
+    clearError(field)
+  }
+
+  function onGuestChange<F extends GuestField>(field: F, value: GuestValues[F]) {
+    setGuest((old) => ({ ...old, [field]: value }))
+    clearError(field)
+  }
+
+  function toggleExtra(id: ExtraId, on: boolean) {
+    setExtraIds((old) => (on ? [...old, id] : old.filter((extra) => extra !== id)))
+  }
+
+  // The estimate follows every change. Times count once both are chosen.
+  const chosenTimes = times.fromTime && times.toTime ? times : {}
+  const dates =
+    trip.from && trip.to && today
+      ? validateRentalDates({ from: trip.from, to: trip.to, ...chosenTimes, today })
+      : undefined
+  const estimate: Quote | undefined = dates?.ok ? quote({ car, ...dates, extraIds, fullCoverage }) : undefined
+
+  // Wrong dates show at once; everything else shows after the guest tries to send.
+  const tripErrors: TripErrors = {
+    loc: codes.loc && t.search.errors.location,
+    from: codes.from && t.search.errors.from,
+    to: codes.to && t.search.errors.to,
+    ...(dates && !dates.ok ? dateErrors(t.search, dates.error) : {}),
+  }
+  const guestErrors = Object.fromEntries(
+    (Object.keys(NO_GUEST) as GuestField[]).map((field) => [field, guestErrorText(field, codes[field])]),
+  )
+
+  function guestErrorText(field: GuestField, code: RequestErrorCode | undefined): string | undefined {
+    if (!code) return undefined
+    if (code === 'too-long') return r.errors.tooLong
+    if (field === 'email') return code === 'required' ? r.errors.email : r.errors.emailInvalid
+    if (field === 'phone') return code === 'required' ? r.errors.phone : r.errors.phoneInvalid
+    if (field === 'consent') return r.errors.consent
+    return field === 'name' && code === 'required' ? r.errors.name : r.errors.invalid
+  }
+
+  function check(): RequestErrors {
+    const found: RequestErrors = checkGuest(guest)
+    if (!isPickUpPointId(trip.loc)) found.loc = 'required'
+    if (!trip.from) found.from = 'invalid-from'
+    if (!trip.to) found.to = 'invalid-to'
+    if (!times.fromTime) found.fromTime = 'invalid-from-time'
+    if (!times.toTime) found.toTime = 'invalid-to-time'
+    if (dates && !dates.ok) found[DATE_ERROR_FIELD[dates.error]] = dates.error
+    return found
+  }
+
+  // Returns false when the error is on nothing the guest can see.
+  function showErrors(found: RequestErrors): boolean {
+    setCodes(found)
+    const first = FIELD_ORDER.find((field) => found[field])
+    if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+    return first !== undefined
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (status === 'sending' || showErrors(check())) return
+
+    const website = new FormData(event.currentTarget).get('website')
+    setStatus('sending')
+    try {
+      const response = await fetch(REQUEST_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale, carId: car.id, ...trip, ...times, extraIds, fullCoverage, ...guest, website }),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+      })
+      if (response.ok) {
+        setGuest(NO_GUEST)
+        setStatus('sent')
+        return
+      }
+      // 422: the server found something this check did not.
+      const answer = response.status === 422 ? ((await response.json()) as { errors?: RequestErrors }) : {}
+      setStatus(showErrors(answer.errors ?? {}) ? 'editing' : 'failed')
+    } catch {
+      // Offline, a timeout or an unreadable answer. Nothing is logged: it could hold personal data.
+      setStatus('failed')
+    }
+  }
+
+  const place = isPickUpPointId(trip.loc) ? t.pickUpPoints[trip.loc] : undefined
+  const tripText = dates?.ok
+    ? [formatDateRange(locale, dates.from, dates.to), place].filter(Boolean).join(', ')
+    : undefined
+  const whatsapp = (
+    <a
+      className={styles.whatsapp}
+      // Only the car and the trip, never the guest's details.
+      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(r.whatsappMessage(formatCarName(locale, car), tripText))}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ChatIcon />
+      {r.whatsapp}
+    </a>
+  )
+
+  if (status === 'sent') {
+    return (
+      <section className={styles.panel} aria-labelledby="request-sent-title">
+        <h2 id="request-sent-title" ref={sentTitle} tabIndex={-1} className={styles.title}>
+          {r.sentTitle}
+        </h2>
+        <p className={styles.notConfirmed}>{r.sentNotConfirmed}</p>
+        <p className={styles.hint}>{r.sentText}</p>
+        {whatsapp}
+      </section>
+    )
+  }
+
+  return (
+    // method="post" matters: without it, a submit before the script loads would put the guest's
+    // details into the address bar. The button is also disabled until then.
+    <form
+      ref={form}
+      className={styles.panel}
+      method="post"
+      action={REQUEST_URL}
+      noValidate
+      onSubmit={onSubmit}
+      aria-labelledby="price-panel-title"
+    >
+      <h2 id="price-panel-title" className={styles.title}>
+        {t.pricePanel.title}
+      </h2>
+
+      <div className={styles.fields}>
+        <TripFields
+          idPrefix="panel"
+          t={t}
+          values={trip}
+          errors={tripErrors}
+          today={today}
+          onChange={onTripChange}
+          placeClassName={styles.wide}
+        />
+        {(['fromTime', 'toTime'] as const).map((field) => (
+          <Field key={field} id={`panel-${field}`} label={r[field]} error={codes[field] && r.errors[field]}>
+            {(aria) => (
+              <select
+                id={`panel-${field}`}
+                name={field}
+                value={times[field]}
+                onChange={(event) => onTimeChange(field, event.target.value)}
+                {...aria}
+              >
+                <option value="">{r.chooseTime}</option>
+                {TIME_SLOTS.map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        ))}
+        <p className={`${styles.note} ${styles.wide}`}>{r.graceNote}</p>
+      </div>
+
+      <fieldset className={styles.options}>
+        <legend>{t.pricePanel.options}</legend>
+        <label className={styles.option}>
+          <input type="checkbox" checked={fullCoverage} onChange={(event) => setFullCoverage(event.target.checked)} />
+          <span>{t.carPage.fullCoverage}</span>
+          <span className={styles.optionPrice}>{t.carPage.perDay(euro(car.fullCoveragePerDay))}</span>
+        </label>
+        {extras.map((extra) => (
+          <label key={extra.id} className={styles.option}>
+            <input
+              type="checkbox"
+              checked={extraIds.includes(extra.id)}
+              onChange={(event) => toggleExtra(extra.id, event.target.checked)}
+            />
+            <span>{t.extras[extra.id]}</span>
+            <span className={styles.optionPrice}>
+              {extra.perDay ? t.carPage.perDay(euro(extra.price)) : t.carPage.perRental(euro(extra.price))}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <div className={styles.summary} aria-live="polite">
+        <PriceSummary t={t} estimate={estimate} euro={euro} />
+      </div>
+
+      {/* "Estimated price…" already stands under the daily price, right above this panel. */}
+      <p className={styles.note}>{t.pricePanel.nothingNow}</p>
+
+      <div className={styles.guestHead}>
+        <h3 className={styles.title}>{r.title}</h3>
+        <p className={styles.hint}>{r.intro}</p>
+      </div>
+
+      {/* A trap for bots: people never see or reach this field, so a filled one is spam. */}
+      <div className={styles.trap} inert>
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <GuestFields locale={locale} t={t} values={guest} errors={guestErrors} onChange={onGuestChange} />
+
+      <div className={styles.send}>
+        <button className={styles.submit} type="submit" disabled={!today || status === 'sending'}>
+          {status === 'sending' ? r.sending : r.submit}
+        </button>
+        {/* Always in the page, so screen readers announce the text when it appears. */}
+        <p role="alert" className={styles.failed}>
+          {status === 'failed' && r.failed}
+        </p>
+      </div>
+      <p className={styles.note}>{r.note}</p>
+      {whatsapp}
+    </form>
+  )
+}

@@ -1,5 +1,7 @@
 .panel {
   display: grid;
+  /* Without minmax(0, …) one long row would stretch the whole panel past its padding. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-5);
   padding: var(--sp-5);
   background: var(--surface);
@@ -19,7 +21,7 @@
   align-items: start;
 }
 
-.place {
+.wide {
   grid-column: 1 / -1;
 }
 
@@ -42,7 +44,7 @@
 /* The whole row is the label, so the touch target is the full width (WCAG 2.5.8). */
 .option {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(min-content, 1fr) auto;
   gap: var(--sp-3);
   align-items: center;
   min-height: 44px;
@@ -59,7 +61,7 @@
 .optionPrice {
   color: var(--muted);
   font-size: var(--t-small);
-  white-space: nowrap;
+  text-align: right;
 }
 
 .summary {
@@ -123,6 +125,96 @@
   font-size: var(--t-small);
 }
 
+.guestHead {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-3);
+  font-size: var(--t-small);
+}
+
+.consent input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--title);
+}
+
+.consent input[aria-invalid='true'] {
+  outline: 2px solid var(--error);
+}
+
+.send {
+  display: grid;
+}
+
+.submit,
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 48px;
+  padding: 0 var(--sp-5);
+  border: 0;
+  border-radius: var(--r-button);
+  font: inherit;
+  font-weight: var(--w-strong);
+  text-align: center;
+  text-decoration: none;
+}
+
+.submit {
+  background: var(--cta);
+  color: var(--on-cta);
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: var(--cta-hover);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.whatsapp {
+  background: var(--action);
+  color: var(--reverse);
+}
+
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
+}
+
+.failed {
+  margin: 0;
+  color: var(--error);
+  font-weight: var(--w-strong);
+}
+
+.failed:not(:empty) {
+  margin-top: var(--sp-3);
+}
+
+.notConfirmed {
+  margin: 0;
+  font-weight: var(--w-strong);
+}
+
 /* On narrow phones two date fields side by side cut the date off; stack them instead. */
 @media (max-width: 420px) {
   .panel {
@@ -131,5 +223,17 @@
 
   .fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On the narrowest phones a long option name and its price do not fit side by side. */
+@media (max-width: 340px) {
+  .option {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .optionPrice {
+    grid-column: 2;
+    text-align: left;
   }
 }

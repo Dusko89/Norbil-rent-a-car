@@ -12,15 +12,9 @@ import { extras, isExtraId, type ExtraId } from '@/data/extras'
 import { isPickUpPointId, type PickUpPointId } from '@/data/locations'
 import type { ClockTime, IsoDate } from '@/data/pricing'
 import { LOCALES } from '@/i18n/locales'
+import { GUEST_MAX_LENGTH, ONE_LINE, isPhone, type GuestErrorCode } from './guest'
 import { quote, type Quote } from './quote'
-import { validateRentalDates, type RentalDatesError } from './rental'
-
-const MAX_LENGTH = { name: 100, email: 254, phone: 30, flight: 20, message: 2000 } as const
-
-// Line breaks and other control characters in a one-line field could forge email headers.
-const ONE_LINE = /^[^\p{Cc}\u2028\u2029]*$/u
-// People write phone numbers in many ways; only the characters and the digit count are checked.
-const PHONE = /^\+?[\d\s().\/-]+$/
+import { DATE_ERROR_FIELD, validateRentalDates, type DateField, type RentalDatesError } from './rental'
 
 const text = (max: number) => z.string({ error: 'required' }).trim().max(max, { error: 'too-long' })
 const requiredText = (max: number) => text(max).min(1, { error: 'required' })
@@ -40,24 +34,16 @@ const fields = z.object({
     )
     .max(extras.length, { error: 'invalid' }),
   fullCoverage: z.boolean({ error: 'invalid' }),
-  name: requiredText(MAX_LENGTH.name).regex(ONE_LINE, { error: 'invalid' }),
-  email: requiredText(MAX_LENGTH.email).pipe(z.email({ error: 'invalid' })),
-  phone: requiredText(MAX_LENGTH.phone)
-    .regex(PHONE, { error: 'invalid' })
-    .refine((value) => isPhoneLength(value.replace(/\D/g, '').length), { error: 'invalid' }),
-  flight: text(MAX_LENGTH.flight).regex(ONE_LINE, { error: 'invalid' }).optional().transform(emptyToUndefined),
-  message: text(MAX_LENGTH.message).optional().transform(emptyToUndefined),
+  name: requiredText(GUEST_MAX_LENGTH.name).regex(ONE_LINE, { error: 'invalid' }),
+  email: requiredText(GUEST_MAX_LENGTH.email).pipe(z.email({ error: 'invalid' })),
+  phone: requiredText(GUEST_MAX_LENGTH.phone).refine(isPhone, { error: 'invalid' }),
+  flight: text(GUEST_MAX_LENGTH.flight).regex(ONE_LINE, { error: 'invalid' }).optional().transform(emptyToUndefined),
+  message: text(GUEST_MAX_LENGTH.message).optional().transform(emptyToUndefined),
   consent: z.literal(true, { error: 'required' }),
 })
 
-// International numbers have at most 15 digits.
-function isPhoneLength(digits: number): boolean {
-  return digits >= 6 && digits <= 15
-}
-
-type DateField = 'from' | 'to' | 'fromTime' | 'toTime'
 export type RequestField = keyof z.infer<typeof fields> | DateField
-export type RequestErrorCode = 'required' | 'invalid' | 'too-long' | RentalDatesError
+export type RequestErrorCode = GuestErrorCode | RentalDatesError
 export type RequestErrors = Partial<Record<RequestField, RequestErrorCode>>
 
 export type RentalRequest = z.infer<typeof fields> & {
@@ -71,17 +57,6 @@ export type RentalRequest = z.infer<typeof fields> & {
 export type RentalRequestResult =
   | { readonly ok: true; readonly request: RentalRequest; readonly quote: Quote }
   | { readonly ok: false; readonly errors: RequestErrors }
-
-const DATE_ERROR_FIELD: Record<RentalDatesError, DateField> = {
-  'invalid-from': 'from',
-  'from-in-past': 'from',
-  'invalid-to': 'to',
-  'return-before-pickup': 'to',
-  'too-short': 'to',
-  'too-long': 'to',
-  'invalid-from-time': 'fromTime',
-  'invalid-to-time': 'toTime',
-}
 
 export function parseRentalRequest(body: unknown, today: IsoDate): RentalRequestResult {
   // A body that is not an object is treated as an empty one, so every required field is reported.

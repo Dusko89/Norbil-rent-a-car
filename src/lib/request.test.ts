@@ -110,6 +110,7 @@ describe('parseRentalRequest', () => {
   it('rejects line breaks in one-line fields, which could forge email headers', () => {
     expect(errorsOf({ name: 'Guest\r\nBcc: x@example.com' })).toEqual({ name: 'invalid' })
     expect(errorsOf({ flight: 'DY1\nX' })).toEqual({ flight: 'invalid' })
+    expect(errorsOf({ phone: '067 000\n000' })).toEqual({ phone: 'invalid' })
   })
 
   it('limits the length of every text field', () => {

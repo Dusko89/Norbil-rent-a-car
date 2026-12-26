@@ -14,6 +14,19 @@ export type RentalDatesError =
   | 'too-short'
   | 'too-long'
 
+// The field each error belongs to, for the form and for the server's answer.
+export type DateField = 'from' | 'to' | 'fromTime' | 'toTime'
+export const DATE_ERROR_FIELD: Record<RentalDatesError, DateField> = {
+  'invalid-from': 'from',
+  'from-in-past': 'from',
+  'invalid-to': 'to',
+  'return-before-pickup': 'to',
+  'too-short': 'to',
+  'too-long': 'to',
+  'invalid-from-time': 'fromTime',
+  'invalid-to-time': 'toTime',
+}
+
 export type RentalTimes = { readonly pickUp: ClockTime; readonly dropOff: ClockTime }
 
 export type RentalDatesResult =

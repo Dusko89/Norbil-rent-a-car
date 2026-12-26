@@ -23,8 +23,21 @@ export type Dictionary = {
   }
   readonly nav: {
     readonly cars: string
+    readonly distances: string
+    readonly faq: string
     readonly contact: string
     readonly whatsapp: string
+    readonly menu: string
+  }
+  // The floating contact button and its panel.
+  readonly contactPanel: {
+    readonly open: string
+    readonly call: string
+    readonly callNorwegian: string
+    readonly email: string
+    // Pre-filled text for WhatsApp and the email subject; no personal data.
+    readonly whatsappMessage: string
+    readonly emailSubject: string
   }
   readonly footer: {
     readonly contact: string

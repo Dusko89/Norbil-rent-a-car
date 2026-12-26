@@ -14,8 +14,19 @@ export const no: Dictionary = {
   },
   nav: {
     cars: 'Biler',
+    distances: 'Avstander',
+    faq: 'Spørsmål',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
+    menu: 'Meny',
+  },
+  contactPanel: {
+    open: 'Kontakt oss',
+    call: 'Ring',
+    callNorwegian: 'Ring på norsk',
+    email: 'E-post',
+    whatsappMessage: 'Hei Norbil, jeg vil gjerne spørre om en bil.',
+    emailSubject: 'Forespørsel om leiebil',
   },
   footer: {
     contact: 'Kontakt',

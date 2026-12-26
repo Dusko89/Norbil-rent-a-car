@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import '@/styles/tokens.css'
 import '@/styles/global.css'
 import { caveat, dmSans, manrope } from '@/app/fonts'
+import { ContactButton } from '@/components/ContactButton'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { localeConfig, type Locale } from '@/i18n/locales'
@@ -26,6 +27,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           {children}
         </main>
         <Footer locale={locale} />
+        <ContactButton t={getDictionary(locale).contactPanel} />
       </body>
     </html>
   )

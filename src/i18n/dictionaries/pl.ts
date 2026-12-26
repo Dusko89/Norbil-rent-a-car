@@ -22,8 +22,19 @@ export const pl: Dictionary = {
   },
   nav: {
     cars: 'Samochody',
+    distances: 'Odległości',
+    faq: 'Pytania',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
+    menu: 'Menu',
+  },
+  contactPanel: {
+    open: 'Kontakt',
+    call: 'Zadzwoń',
+    callNorwegian: 'Zadzwoń po norwesku',
+    email: 'E-mail',
+    whatsappMessage: 'Dzień dobry, mam pytanie o samochód.',
+    emailSubject: 'Zapytanie o wynajem',
   },
   footer: {
     contact: 'Kontakt',

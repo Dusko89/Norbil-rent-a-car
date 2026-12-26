@@ -13,8 +13,19 @@ export const en: Dictionary = {
   },
   nav: {
     cars: 'Cars',
+    distances: 'Distances',
+    faq: 'FAQ',
     contact: 'Contact',
     whatsapp: 'WhatsApp',
+    menu: 'Menu',
+  },
+  contactPanel: {
+    open: 'Contact us',
+    call: 'Call',
+    callNorwegian: 'Call in Norwegian',
+    email: 'Email',
+    whatsappMessage: 'Hi Norbil, I would like to ask about a car.',
+    emailSubject: 'Booking enquiry',
   },
   footer: {
     contact: 'Contact',

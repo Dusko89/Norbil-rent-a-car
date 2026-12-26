@@ -4,11 +4,8 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
 import { LOCALES, localeConfig, localizedPath, splitLocale, type Locale } from '@/i18n/locales'
+import { readTrip, tripQuery } from '@/lib/trip'
 import styles from './LanguageSwitcher.module.css'
-
-// The search parameters a guest has chosen (dates and pick-up point). Only these are carried to
-// the other language: a whitelist, so nothing else that happens to be in the URL is passed on.
-const KEPT_PARAMS = ['from', 'to', 'loc'] as const
 
 type Props = { current: Locale; label: string }
 
@@ -28,15 +25,10 @@ export function LanguageSwitcher(props: Props) {
   )
 }
 
+// Only the trip (valid dates and a known pick-up point) is carried to the other language,
+// so nothing else that happens to be in the URL is passed on.
 function LanguageLinksWithQuery(props: Props) {
-  const searchParams = useSearchParams()
-  const kept = new URLSearchParams()
-  for (const name of KEPT_PARAMS) {
-    const value = searchParams.get(name)
-    if (value) kept.set(name, value)
-  }
-  const query = kept.toString()
-  return <LanguageLinks {...props} query={query ? `?${query}` : ''} />
+  return <LanguageLinks {...props} query={tripQuery(readTrip(useSearchParams()))} />
 }
 
 function LanguageLinks({ current, label, query }: Props & { query: string }) {

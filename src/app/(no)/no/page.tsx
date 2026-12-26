@@ -1,5 +1,5 @@
-import { HomeSkeleton } from '@/components/HomeSkeleton'
+import { HomePage } from '@/components/home/HomePage'
 
 export default function Page() {
-  return <HomeSkeleton locale="no" />
+  return <HomePage locale="no" />
 }

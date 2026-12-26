@@ -1,0 +1,108 @@
+.menu {
+  position: relative;
+  display: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-button);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--w-nav);
+  cursor: pointer;
+}
+
+/* Three lines drawn in CSS: no icon file and nothing for screen readers to announce. */
+.icon,
+.icon::before,
+.icon::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.icon {
+  position: relative;
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.icon::before {
+  top: -5px;
+}
+
+.icon::after {
+  top: 5px;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  right: 0;
+  z-index: 20;
+  min-width: 200px;
+  padding: var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel a {
+  display: block;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-button);
+  font-weight: var(--w-nav);
+  text-decoration: none;
+}
+
+.panel a:hover {
+  background: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .menu {
+    display: block;
+  }
+}
+
+/* Phone: a square icon button; the word stays for screen readers. */
+@media (max-width: 640px) {
+  .button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

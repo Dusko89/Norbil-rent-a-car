@@ -1,0 +1,70 @@
+.contact {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--reverse);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.button svg {
+  width: 26px;
+  height: 26px;
+}
+
+.panel {
+  min-width: 230px;
+  margin: 0;
+  padding: var(--sp-2);
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-button);
+  font-weight: var(--w-nav);
+  text-decoration: none;
+}
+
+.panel a:hover {
+  background: var(--paper);
+}
+
+.panel svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.panel small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--t-small);
+  font-weight: var(--w-body);
+}

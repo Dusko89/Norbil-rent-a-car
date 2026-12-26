@@ -27,6 +27,11 @@ export const company = {
   },
 } as const
 
+// Public review profiles. Tripadvisor is added once its business listing exists.
+export const reviewProfiles = {
+  google: 'https://g.page/r/CahcdiwT-DudEBM/review',
+} as const
+
 export const contact = {
   email: 'booking@norbil.me',
   // Main line everywhere, also used for WhatsApp and the schema.

@@ -1,0 +1,47 @@
+// Calendar dates as plain YYYY-MM-DD strings. A rental is counted in whole days, so there are no
+// times or time zones here, except for "today", which is today in Montenegro.
+
+import type { IsoDate } from '@/data/pricing'
+
+const MS_PER_DAY = 86_400_000
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
+
+// Returns the date if the value is a real calendar date written as YYYY-MM-DD, otherwise undefined.
+// Used at every boundary (URL parameters, the form, the server), so it accepts unknown input.
+export function parseIsoDate(value: unknown): IsoDate | undefined {
+  if (typeof value !== 'string') return undefined
+  const match = ISO_DATE.exec(value)
+  if (!match) return undefined
+  const [, year, month, day] = match.map(Number) as [number, number, number, number]
+  const date = new Date(Date.UTC(year, month - 1, day))
+  // Date.UTC rolls 31 April over to 1 May; a real date survives the round trip unchanged.
+  const isRealDate =
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  return isRealDate ? (value as IsoDate) : undefined
+}
+
+// Today's date in Montenegro. The live site used UTC, so between midnight and 01:00 (02:00 in summer)
+// guests could still pick yesterday. `now` is a parameter so tests can fix the time.
+export function todayInMontenegro(now: Date = new Date()): IsoDate {
+  // The en-CA format writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Podgorica',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now) as IsoDate
+}
+
+// Whole days from one date to another. Counted in UTC, so summer and winter time do not matter.
+export function daysBetween(from: IsoDate, to: IsoDate): number {
+  return Math.round((toUtcMs(to) - toUtcMs(from)) / MS_PER_DAY)
+}
+
+export function addDays(date: IsoDate, days: number): IsoDate {
+  return new Date(toUtcMs(date) + days * MS_PER_DAY).toISOString().slice(0, 10) as IsoDate
+}
+
+function toUtcMs(date: IsoDate): number {
+  const [year, month, day] = date.split('-').map(Number) as [number, number, number]
+  return Date.UTC(year, month - 1, day)
+}

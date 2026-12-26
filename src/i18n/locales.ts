@@ -29,6 +29,8 @@ export const localeConfig: Record<Locale, LocaleConfig> = {
 // Public URLs: never change a value here after launch without a permanent redirect.
 const SEGMENTS = {
   cars: { en: 'cars', no: 'leiebil', pl: 'samochody' },
+  terms: { en: 'terms', no: 'vilkar', pl: 'regulamin' },
+  privacy: { en: 'privacy', no: 'personvern', pl: 'prywatnosc' },
 } as const satisfies Record<string, Record<Locale, string>>
 
 type SegmentKey = keyof typeof SEGMENTS

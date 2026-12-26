@@ -1,0 +1,119 @@
+'use client'
+
+import { Suspense, useRef, useState, type FormEvent } from 'react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+
+import { isPickUpPointId } from '@/data/locations'
+import { getDictionary } from '@/i18n'
+import { localizedPath, type Locale } from '@/i18n/locales'
+import { validateRentalDates } from '@/lib/rental'
+import { readTrip, tripQuery, type Trip } from '@/lib/trip'
+import {
+  TRIP_FIELD_ORDER,
+  TripFields,
+  dateErrors,
+  useToday,
+  type TripErrors,
+  type TripField,
+  type TripValues,
+} from './TripFields'
+import styles from './TripSearch.module.css'
+
+// The search in the hero: pick-up point and dates. It is a plain GET form, so it also works
+// without JavaScript (the browser opens /?from=…&to=…&loc=…). With JavaScript it checks the
+// fields first, writes the trip into the URL without a reload and scrolls to the fleet.
+//
+// useSearchParams() needs a Suspense boundary on a statically built page. The fallback is the
+// same form, empty, so the search is in the raw HTML and visible on first paint.
+export function TripSearch({ locale }: { locale: Locale }) {
+  return (
+    <Suspense fallback={<SearchForm locale={locale} initial={{}} />}>
+      <SearchFromUrl locale={locale} />
+    </Suspense>
+  )
+}
+
+function SearchFromUrl({ locale }: { locale: Locale }) {
+  return <SearchForm locale={locale} initial={readTrip(useSearchParams())} />
+}
+
+function SearchForm({ locale, initial }: { locale: Locale; initial: Trip }) {
+  const t = getDictionary(locale)
+  const s = t.search
+  const router = useRouter()
+  const pathname = usePathname()
+  const today = useToday()
+  const form = useRef<HTMLFormElement>(null)
+
+  const [values, setValues] = useState<TripValues>({
+    loc: initial.loc ?? '',
+    from: initial.from ?? '',
+    to: initial.to ?? '',
+  })
+  const [errors, setErrors] = useState<TripErrors>({})
+  const [result, setResult] = useState('')
+
+  const onChange = (field: TripField, value: string) => setValues((old) => ({ ...old, [field]: value }))
+
+  function validate(): { errors: TripErrors; trip?: Required<Trip>; days?: number } {
+    const { loc, from, to } = values
+    const errors: TripErrors = {}
+    if (!isPickUpPointId(loc)) errors.loc = s.errors.location
+    if (!from) errors.from = s.errors.from
+    if (!to) errors.to = s.errors.to
+    if (!from || !to || !today) return { errors }
+
+    const dates = validateRentalDates({ from, to, today })
+    if (!dates.ok) return { errors: { ...errors, ...dateErrors(s, dates.error) } }
+    if (!isPickUpPointId(loc)) return { errors }
+    return { errors, trip: { loc, from: dates.from, to: dates.to }, days: dates.days }
+  }
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const checked = validate()
+    setErrors(checked.errors)
+
+    if (!checked.trip || checked.days === undefined) {
+      setResult('')
+      const first = TRIP_FIELD_ORDER.find((field) => checked.errors[field])
+      if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+      return
+    }
+
+    setResult(s.result(checked.days, t.pickUpPoints[checked.trip.loc]))
+    router.replace(`${pathname}${tripQuery(checked.trip)}`, { scroll: false })
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('fleet')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <form
+      ref={form}
+      className={styles.search}
+      method="get"
+      action={localizedPath(locale, '/')}
+      noValidate
+      onSubmit={onSubmit}
+      aria-label={s.title}
+    >
+      <TripFields
+        idPrefix="search"
+        t={t}
+        values={values}
+        errors={errors}
+        today={today}
+        onChange={onChange}
+        placeClassName={styles.place}
+      />
+
+      <button className={styles.submit} type="submit">
+        {s.submit}
+      </button>
+
+      <p className={styles.result} aria-live="polite">
+        {result}
+      </p>
+    </form>
+  )
+}

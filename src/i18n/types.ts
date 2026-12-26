@@ -8,6 +8,9 @@ import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
 import type { DestinationId, PickUpPointId } from '@/data/locations'
 
+type TextItem = { readonly title: string; readonly text: string }
+type QuestionAnswer = { readonly q: string; readonly a: string }
+
 export type Dictionary = {
   readonly meta: {
     readonly siteDescription: string
@@ -20,8 +23,21 @@ export type Dictionary = {
   }
   readonly nav: {
     readonly cars: string
+    readonly distances: string
+    readonly faq: string
     readonly contact: string
     readonly whatsapp: string
+    readonly menu: string
+  }
+  // The floating contact button and its panel.
+  readonly contactPanel: {
+    readonly open: string
+    readonly call: string
+    readonly callNorwegian: string
+    readonly email: string
+    // Pre-filled text for WhatsApp and the email subject; no personal data.
+    readonly whatsappMessage: string
+    readonly emailSubject: string
   }
   readonly footer: {
     readonly contact: string
@@ -30,6 +46,14 @@ export type Dictionary = {
     readonly taxId: string
     readonly registrationNumber: string
     readonly country: string
+    readonly terms: string
+    readonly privacy: string
+    readonly reviewOnGoogle: string
+  }
+  readonly legal: {
+    // Shown above Terms and Privacy on the language versions while those texts are only in
+    // English. null on the English site.
+    readonly englishOnlyNote: string | null
   }
   readonly car: {
     readonly orSimilar: string
@@ -39,9 +63,113 @@ export type Dictionary = {
     readonly bags: string
     readonly transmission: string
     readonly fuel: string
+    // "4 seats", "1 bag": counts need each language's plural rules.
+    readonly seatsCount: (count: number) => string
+    readonly bagsCount: (count: number) => string
+  }
+  readonly search: {
+    readonly title: string
+    readonly location: string
+    readonly locationPlaceholder: string
+    readonly from: string
+    readonly to: string
+    readonly submit: string
+    readonly errors: {
+      readonly location: string
+      readonly from: string
+      readonly to: string
+      readonly fromInPast: string
+      readonly returnBeforePickup: string
+      readonly tooShort: (days: number) => string
+    }
+    readonly result: (days: number, place: string) => string
+  }
+  readonly pricePanel: {
+    readonly title: string
+    readonly options: string
+    readonly chooseDates: string
+    readonly rental: (days: number) => string
+    readonly regularPrice: string
+    readonly total: string
+    readonly excess: string
+    readonly nothingNow: string
+  }
+  readonly carPage: {
+    readonly backToCars: string
+    readonly includedTitle: string
+    readonly included: readonly string[]
+    readonly goodToKnowTitle: string
+    readonly deposit: string
+    readonly depositNone: string
+    readonly excess: string
+    readonly excessText: (basic: string, full: string) => string
+    readonly fuel: string
+    readonly fuelPolicy: string
+    readonly driver: string
+    readonly driverRule: string
+    readonly payment: string
+    readonly paymentRule: string
+    readonly pricesTitle: string
+    readonly pricesNote: string
+    readonly fullCoverage: string
+    readonly perDay: (price: string) => string
+    readonly perRental: (price: string) => string
   }
   readonly home: {
-    readonly carsHeading: string
+    readonly hero: {
+      readonly title: string
+      readonly lede: string
+      readonly airports: string
+      readonly badge: string
+      readonly imageAlt: string
+    }
+    readonly fleet: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly partnerLabel: string
+      readonly partnerText: string
+    }
+    readonly distances: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly fromTivat: string
+      readonly distance: string
+      readonly drive: string
+      readonly footnote: string
+    }
+    readonly standard: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly items: readonly [TextItem, TextItem, TextItem, TextItem]
+    }
+    readonly concierge: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly text: string
+      readonly signature: string
+      readonly contactNote: string
+      readonly button: string
+      readonly whatsappMessage: string
+    }
+    readonly faq: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly border: { readonly q: string; readonly a: (fee: string) => string }
+      readonly deposit: QuestionAnswer
+      // The excess range comes from the car data, so the answer stays true when prices change.
+      readonly excess: { readonly q: string; readonly a: (min: string, max: string) => string }
+      readonly licence: QuestionAnswer
+      readonly payment: QuestionAnswer
+      readonly cancel: QuestionAnswer
+      readonly night: QuestionAnswer
+      readonly returnElsewhere: QuestionAnswer
+      readonly minimum: { readonly q: string; readonly a: (days: number) => string }
+      readonly fuel: QuestionAnswer
+    }
   }
   readonly notFound: {
     readonly title: string

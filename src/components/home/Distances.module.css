@@ -1,0 +1,94 @@
+.distances {
+  padding-block: var(--section-y);
+  background: var(--header);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--sp-7) var(--sp-8);
+  align-items: start;
+}
+
+.eyebrow {
+  margin: 0 0 var(--sp-2);
+  color: var(--accent);
+  font-size: var(--t-label);
+  font-weight: var(--w-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.board {
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  padding: 0 0 var(--sp-3);
+  color: var(--muted);
+  font-size: var(--t-label);
+  font-weight: var(--w-label);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.table th:not(:first-child),
+.table td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table tbody th,
+.table td {
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table td {
+  padding-left: var(--sp-4);
+}
+
+.table tbody th {
+  font-weight: inherit;
+  text-align: left;
+}
+
+.place {
+  display: block;
+  font-weight: var(--w-strong);
+  color: var(--title);
+}
+
+.note {
+  display: block;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.footnote {
+  margin: var(--sp-4) 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

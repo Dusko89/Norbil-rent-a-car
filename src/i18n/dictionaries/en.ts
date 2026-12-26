@@ -162,7 +162,7 @@ export const en: Dictionary = {
     fleet: {
       eyebrow: 'Our fleet',
       title: 'Our cars. Made for these roads.',
-      lede: 'Small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
+      lede: 'Looking for car hire in Montenegro? Our cars are small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
       partnerLabel: 'Partner fleet',
       partnerText:
         'Need something else, or a car in peak August? We arrange it through partner fleets in Tivat and Podgorica, also with no deposit. If a partner hands over the car, you know in advance.',

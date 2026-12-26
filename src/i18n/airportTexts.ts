@@ -19,7 +19,7 @@ export type AirportText = {
   readonly roads: { readonly title: string; readonly text: string }
   readonly carsTitle: string
   readonly questionsTitle: string
-  readonly questions: (facts: { hours: number; borderFee: string }) => readonly { readonly q: string; readonly a: string }[]
+  readonly questions: (facts: { hours: number; borderFee: string; price: string }) => readonly { readonly q: string; readonly a: string }[]
 }
 
 export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
@@ -51,7 +51,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       roads: { title: 'Where the road goes from here', text: 'Podgorica is the better start for the lake, the monastery and the mountains.' },
       carsTitle: 'Cars you can pick up here',
       questionsTitle: 'Questions about Podgorica Airport',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Is car hire at Podgorica Airport cheap?',
+          a: `With us it starts from ${price} a day. Basic cover, unlimited mileage and airport delivery are included. There is no deposit, and night pick-up costs nothing extra.`,
+        },
         { q: 'Can I pick up the car at night?', a: 'Yes, at no extra charge.' },
         { q: 'Do I need a credit card?', a: 'No. You can pay by debit card or in cash.' },
         { q: 'How early should I book?', a: `At least ${hours} hours ahead. If you need a car sooner, message us on WhatsApp.` },
@@ -86,7 +90,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       roads: { title: 'Hit går veien herfra', text: 'Podgorica er det beste utgangspunktet for innsjøen, klosteret og fjellene.' },
       carsTitle: 'Biler du kan hente her',
       questionsTitle: 'Spørsmål om Podgorica flyplass',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Er det billig å leie bil på Podgorica flyplass?',
+          a: `Hos oss starter det på ${price} per dag. Grunnforsikring, fri kjørelengde og levering på flyplassen er inkludert. Du betaler ikke depositum, og henting om natten koster ikke ekstra.`,
+        },
         { q: 'Kan jeg hente bilen om natten?', a: 'Ja, uten ekstra kostnad.' },
         { q: 'Trenger jeg kredittkort?', a: 'Nei. Du kan betale med debetkort eller kontant.' },
         { q: 'Hvor tidlig bør jeg bestille?', a: `Minst ${hours} timer i forveien. Trenger du bil før det, skriv til oss på WhatsApp.` },
@@ -121,7 +129,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       roads: { title: 'Dokąd stąd pojechać', text: 'Podgorica to lepszy początek trasy nad jezioro, do klasztoru i w góry.' },
       carsTitle: 'Samochody do odbioru tutaj',
       questionsTitle: 'Pytania o lotnisko w Podgoricy',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Czy wynajem auta na lotnisku w Podgoricy jest tani?',
+          a: `U nas zaczyna się od ${price} za dzień. W cenie są podstawowe ubezpieczenie, nielimitowany przebieg i dostawa na lotnisko. Nie ma kaucji, a odbiór w nocy nic nie kosztuje dodatkowo.`,
+        },
         { q: 'Czy mogę odebrać samochód w nocy?', a: 'Tak, bez dopłaty.' },
         { q: 'Czy potrzebuję karty kredytowej?', a: 'Nie. Możesz zapłacić kartą debetową lub gotówką.' },
         { q: 'Z jakim wyprzedzeniem rezerwować?', a: `Co najmniej ${hours} godziny wcześniej. Jeśli potrzebujesz samochodu szybciej, napisz na WhatsAppie.` },
@@ -169,7 +181,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       },
       carsTitle: 'Cars you can pick up here',
       questionsTitle: 'Questions about Tivat Airport',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Can I find cheap car hire at Tivat Airport?',
+          a: `Our prices start from ${price} a day, with basic cover and unlimited mileage. We meet you at the airport at no extra charge, and there is no deposit to pay.`,
+        },
         {
           q: 'How do I get to Herceg Novi?',
           a: 'Take the Kamenari–Lepetane ferry across the bay, or drive around through Kotor and Perast. The ferry takes cars.',
@@ -230,7 +246,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       },
       carsTitle: 'Biler du kan hente her',
       questionsTitle: 'Spørsmål om Tivat flyplass',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Finnes det billig leiebil på Tivat flyplass?',
+          a: `Prisene våre starter på ${price} per dag, med grunnforsikring og fri kjørelengde. Vi møter deg på flyplassen uten ekstra kostnad, og du betaler ikke depositum.`,
+        },
         {
           q: 'Hvordan kommer jeg til Herceg Novi?',
           a: 'Ta fergen Kamenari–Lepetane over bukta, eller kjør rundt via Kotor og Perast. Fergen tar biler.',
@@ -291,7 +311,11 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       },
       carsTitle: 'Samochody do odbioru tutaj',
       questionsTitle: 'Pytania o lotnisko w Tivacie',
-      questions: ({ hours, borderFee }) => [
+      questions: ({ hours, borderFee, price }) => [
+        {
+          q: 'Czy znajdę tani wynajem auta na lotnisku w Tivacie?',
+          a: `Nasze ceny zaczynają się od ${price} za dzień, z podstawowym ubezpieczeniem i nielimitowanym przebiegiem. Czekamy na lotnisku bez dopłaty i nie pobieramy kaucji.`,
+        },
         {
           q: 'Jak dojechać do Herceg Novi?',
           a: 'Promem Kamenari–Lepetane przez zatokę albo dookoła, przez Kotor i Perast. Prom zabiera samochody.',

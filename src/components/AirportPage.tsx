@@ -110,7 +110,7 @@ export function AirportPage({ locale, airportId }: Props) {
       <section className={styles.section} aria-labelledby="questions-title">
         <div className={`wrap ${styles.split}`}>
           <h2 id="questions-title">{t.questionsTitle}</h2>
-          <QuestionList items={t.questions({ hours: MIN_NOTICE_HOURS, borderFee })} />
+          <QuestionList items={t.questions({ hours: MIN_NOTICE_HOURS, borderFee, price: lowestPrice })} />
         </div>
       </section>
     </>

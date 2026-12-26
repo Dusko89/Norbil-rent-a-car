@@ -1,19 +1,32 @@
 import { describe, expect, it } from 'vitest'
 
+import { airports } from '@/data/airports'
 import { LOCALES, localizedPath, splitLocale } from './locales'
 
-describe('airport page addresses', () => {
-  const path = '/car-rental-podgorica-airport'
+// The addresses approved for each language. They are public, so a change here needs a redirect.
+const approved = {
+  podgorica: {
+    en: '/car-rental-podgorica-airport',
+    no: '/no/leiebil-podgorica-flyplass',
+    pl: '/pl/wynajem-auta-podgorica-lotnisko',
+  },
+  tivat: {
+    en: '/car-rental-tivat-airport',
+    no: '/no/leiebil-tivat-flyplass',
+    pl: '/pl/wynajem-auta-tivat-lotnisko',
+  },
+}
 
-  it('uses the address approved for each language', () => {
-    expect(localizedPath('en', path)).toBe('/car-rental-podgorica-airport')
-    expect(localizedPath('no', path)).toBe('/no/leiebil-podgorica-flyplass')
-    expect(localizedPath('pl', path)).toBe('/pl/wynajem-auta-podgorica-lotnisko')
+describe.each(['podgorica', 'tivat'] as const)('the %s airport page', (id) => {
+  it('has the approved address in each language', () => {
+    for (const locale of LOCALES) {
+      expect(localizedPath(locale, airports[id].path)).toBe(approved[id][locale])
+    }
   })
 
   it('finds the way back, so the language switcher stays on the page', () => {
     for (const locale of LOCALES) {
-      expect(splitLocale(localizedPath(locale, path))).toEqual({ locale, path })
+      expect(splitLocale(approved[id][locale])).toEqual({ locale, path: airports[id].path })
     }
   })
 })

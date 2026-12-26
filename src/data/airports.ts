@@ -16,6 +16,11 @@ export const airports = {
     path: '/car-rental-podgorica-airport',
     destinations: ['virpazar', 'ostrog', 'zabljak', 'budva'],
   },
+  tivat: {
+    id: 'tivat',
+    path: '/car-rental-tivat-airport',
+    destinations: ['kotor', 'perast', 'budva', 'lovcen'],
+  },
 } as const satisfies Partial<Record<DistanceOrigin, Airport>>
 
 export type AirportId = keyof typeof airports

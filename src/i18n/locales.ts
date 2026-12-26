@@ -36,6 +36,11 @@ const SEGMENTS = {
     no: 'leiebil-podgorica-flyplass',
     pl: 'wynajem-auta-podgorica-lotnisko',
   },
+  'car-rental-tivat-airport': {
+    en: 'car-rental-tivat-airport',
+    no: 'leiebil-tivat-flyplass',
+    pl: 'wynajem-auta-tivat-lotnisko',
+  },
 } as const satisfies Record<string, Record<Locale, string>>
 
 type SegmentKey = keyof typeof SEGMENTS

@@ -1,6 +1,6 @@
 // The text of the airport pages in each language. It is separate from the dictionaries because
 // those are loaded in the browser too, and these pages are rendered on the server.
-// Every fact here comes from Dusko (26 December 2026). Amounts come from the data.
+// The facts were approved by Dusko (26 and 27 December 2026). Amounts come from the data.
 
 import type { AirportId } from '@/data/airports'
 import type { Locale } from './locales'
@@ -127,6 +127,191 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
         { q: 'Z jakim wyprzedzeniem rezerwować?', a: `Co najmniej ${hours} godziny wcześniej. Jeśli potrzebujesz samochodu szybciej, napisz na WhatsAppie.` },
         { q: 'Czy mogę pojechać do Albanii, Bośni, Chorwacji lub Serbii?', a: `Tak. Powiedz nam przy rezerwacji, żebyśmy przygotowali dokumenty. Opłata wynosi ${borderFee} za cały wynajem.` },
         { q: 'Czy samochody mają opony zimowe?', a: 'Tak, od 15 listopada do 1 kwietnia.' },
+      ],
+    },
+  },
+  tivat: {
+    en: {
+      linkText: 'Car rental Tivat Airport',
+      metaTitle: 'Car Rental Tivat Airport, No Deposit',
+      metaDescription:
+        'Rent a car at Tivat Airport with no deposit and no credit card needed. We meet you with a NORBIL sign, 15 minutes from Kotor. You pay at pick-up.',
+      title: 'Car rental at Tivat Airport, no deposit',
+      lede: (price) =>
+        `From ${price} a day. Land by the bay, meet us at the airport and drive to the old town of Kotor in about 15 minutes.`,
+      trust: ['Tivat TIV', 'We meet every flight you book with us', 'Free cancellation'],
+      pickUp: {
+        title: 'From the plane to the coast road',
+        steps: [
+          { title: 'Look for the NORBIL sign.', text: 'Someone from the family is waiting when you come out.' },
+          {
+            title: 'Your flight sets the time.',
+            text: 'Send us the flight number. If it is late, we wait, at no extra charge.',
+          },
+          {
+            title: 'Keys, and go.',
+            text: 'You have read the contract in advance. The car is parked by the terminal, and we pay the parking.',
+          },
+        ],
+      },
+      dropOff: {
+        title: 'Bringing the car back',
+        text: 'Leave extra time in July and August: the road to the airport gets busy. Hifa Oil and INA are both about 2 km away, so you can fill up just before you return the car. We meet you at the airport and cover the parking. Flying home from Podgorica? Returning there is free if we agree it in advance.',
+      },
+      deposit: {
+        title: 'No deposit, no credit card',
+        text: (excess) =>
+          `We do not block any money. Pay for the rental at pick-up, by debit card, credit card or in cash. Basic cover is included, with an excess that applies only if the car is damaged. Full coverage reduces it to ${excess}.`,
+      },
+      roads: {
+        title: 'The bay is right here',
+        text: 'Tivat is the better start for Kotor, the beaches and the mountain road to Lovćen.',
+      },
+      carsTitle: 'Cars you can pick up here',
+      questionsTitle: 'Questions about Tivat Airport',
+      questions: ({ hours, borderFee }) => [
+        {
+          q: 'How do I get to Herceg Novi?',
+          a: 'Take the Kamenari–Lepetane ferry across the bay, or drive around through Kotor and Perast. The ferry takes cars.',
+        },
+        {
+          q: 'Is the road to Lovćen difficult?',
+          a: 'It is narrow, with many hairpin bends. Take it slowly and allow at least an hour.',
+        },
+        {
+          q: 'Can I pick up in Tivat and return in Podgorica?',
+          a: 'Yes, free of charge if we agree it in advance.',
+        },
+        {
+          q: 'Can I drive to Croatia, Bosnia, Albania or Serbia?',
+          a: `Yes. Tell us when you book, so we can prepare the papers. The fee is ${borderFee} per rental.`,
+        },
+        {
+          q: 'How early should I book?',
+          a: `At least ${hours} hours ahead. If you need a car sooner, message us on WhatsApp.`,
+        },
+      ],
+    },
+    no: {
+      linkText: 'Leiebil Tivat flyplass',
+      metaTitle: 'Leiebil Tivat flyplass uten depositum',
+      metaDescription:
+        'Lei bil på Tivat flyplass uten depositum. Du trenger ikke kredittkort. Vi møter deg med NORBIL-skilt, 15 minutter fra Kotor, og du betaler ved henting.',
+      title: 'Leiebil på Tivat flyplass, uten depositum',
+      lede: (price) =>
+        `Fra ${price} per dag. Land ved bukta, møt oss på flyplassen og kjør til gamlebyen i Kotor på rundt 15 minutter.`,
+      trust: ['Tivat TIV', 'Vi møter alle fly du bestiller bil til', 'Gratis avbestilling'],
+      pickUp: {
+        title: 'Fra flyet til kystveien',
+        steps: [
+          { title: 'Se etter NORBIL-skiltet.', text: 'En fra familien venter på deg når du kommer ut.' },
+          {
+            title: 'Flyet ditt bestemmer tiden.',
+            text: 'Send oss flightnummeret. Er flyet forsinket, venter vi uten ekstra kostnad.',
+          },
+          {
+            title: 'Nøkler, og så av gårde.',
+            text: 'Du har lest kontrakten på forhånd. Bilen står ved terminalen, og vi betaler parkeringen.',
+          },
+        ],
+      },
+      dropOff: {
+        title: 'Når du leverer bilen',
+        text: 'Beregn ekstra tid i juli og august, for da er det mye trafikk på veien til flyplassen. Hifa Oil og INA ligger begge rundt 2 km unna, så du kan fylle tanken rett før du leverer. Vi møter deg på flyplassen og dekker parkeringen. Flyr du hjem fra Podgorica? Det er gratis å levere bilen der hvis vi avtaler det på forhånd.',
+      },
+      deposit: {
+        title: 'Uten depositum, uten kredittkort',
+        text: (excess) =>
+          `Vi reserverer ingen penger. Du betaler leien når du henter bilen, med debetkort, kredittkort eller kontant. Grunnforsikring er inkludert, med en egenandel som bare gjelder hvis bilen blir skadet. Full dekning reduserer den til ${excess}.`,
+      },
+      roads: {
+        title: 'Bukta ligger rett utenfor',
+        text: 'Tivat er det beste utgangspunktet for Kotor, strendene og fjellveien til Lovćen.',
+      },
+      carsTitle: 'Biler du kan hente her',
+      questionsTitle: 'Spørsmål om Tivat flyplass',
+      questions: ({ hours, borderFee }) => [
+        {
+          q: 'Hvordan kommer jeg til Herceg Novi?',
+          a: 'Ta fergen Kamenari–Lepetane over bukta, eller kjør rundt via Kotor og Perast. Fergen tar biler.',
+        },
+        {
+          q: 'Er veien til Lovćen vanskelig?',
+          a: 'Den er smal og har mange hårnålssvinger. Kjør rolig og beregn minst en time.',
+        },
+        {
+          q: 'Kan jeg hente i Tivat og levere i Podgorica?',
+          a: 'Ja, det er gratis hvis vi avtaler det på forhånd.',
+        },
+        {
+          q: 'Kan jeg kjøre til Kroatia, Bosnia, Albania eller Serbia?',
+          a: `Ja. Si fra når du bestiller, så gjør vi papirene klare. Gebyret er ${borderFee} per leieforhold.`,
+        },
+        {
+          q: 'Hvor tidlig bør jeg bestille?',
+          a: `Minst ${hours} timer i forveien. Trenger du bil før det, skriv til oss på WhatsApp.`,
+        },
+      ],
+    },
+    pl: {
+      linkText: 'Wynajem auta Tivat lotnisko',
+      metaTitle: 'Wynajem auta Tivat lotnisko, bez kaucji',
+      metaDescription:
+        'Wynajem auta na lotnisku w Tivacie bez kaucji i bez karty kredytowej. Czekamy z tabliczką NORBIL, 15 minut od Kotoru. Płacisz przy odbiorze.',
+      title: 'Wynajem auta na lotnisku w Tivacie, bez kaucji',
+      lede: (price) =>
+        `Od ${price} za dzień. Lądujesz nad zatoką, spotykasz nas na lotnisku i w około 15 minut dojeżdżasz do starego miasta w Kotorze.`,
+      trust: ['Tivat TIV', 'Czekamy na każdy lot z rezerwacją u nas', 'Bezpłatne odwołanie'],
+      pickUp: {
+        title: 'Z samolotu na drogę wzdłuż wybrzeża',
+        steps: [
+          { title: 'Szukaj tabliczki NORBIL.', text: 'Ktoś z rodziny czeka na Ciebie przy wyjściu.' },
+          {
+            title: 'Godzinę wyznacza Twój lot.',
+            text: 'Wyślij nam numer lotu. Jeśli się opóźni, poczekamy bez dopłaty.',
+          },
+          {
+            title: 'Kluczyki i w drogę.',
+            text: 'Umowę znasz już wcześniej. Samochód stoi przy terminalu, a za parking płacimy my.',
+          },
+        ],
+      },
+      dropOff: {
+        title: 'Oddanie samochodu',
+        text: 'W lipcu i sierpniu zaplanuj więcej czasu, bo na drodze do lotniska robi się tłoczno. Stacje Hifa Oil i INA są około 2 km od lotniska, więc możesz zatankować tuż przed zwrotem. Czekamy na lotnisku i płacimy za parking. Wracasz z Podgoricy? Zwrot tam jest bezpłatny, jeśli ustalimy to wcześniej.',
+      },
+      deposit: {
+        title: 'Bez kaucji i bez karty kredytowej',
+        text: (excess) =>
+          `Nie blokujemy żadnych pieniędzy. Za wynajem płacisz przy odbiorze, kartą debetową, kredytową lub gotówką. Podstawowe ubezpieczenie jest w cenie, z udziałem własnym, który obowiązuje tylko w razie szkody. Pełne ubezpieczenie obniża go do ${excess}.`,
+      },
+      roads: {
+        title: 'Zatoka jest tuż obok',
+        text: 'Tivat to lepszy początek trasy do Kotoru, na plaże i górską drogą na Lovćen.',
+      },
+      carsTitle: 'Samochody do odbioru tutaj',
+      questionsTitle: 'Pytania o lotnisko w Tivacie',
+      questions: ({ hours, borderFee }) => [
+        {
+          q: 'Jak dojechać do Herceg Novi?',
+          a: 'Promem Kamenari–Lepetane przez zatokę albo dookoła, przez Kotor i Perast. Prom zabiera samochody.',
+        },
+        {
+          q: 'Czy droga na Lovćen jest trudna?',
+          a: 'Jest wąska i ma wiele ostrych serpentyn. Jedź powoli i zaplanuj co najmniej godzinę.',
+        },
+        {
+          q: 'Czy mogę odebrać samochód w Tivacie i oddać w Podgoricy?',
+          a: 'Tak, bezpłatnie, jeśli ustalimy to wcześniej.',
+        },
+        {
+          q: 'Czy mogę pojechać do Chorwacji, Bośni, Albanii lub Serbii?',
+          a: `Tak. Powiedz nam przy rezerwacji, żebyśmy przygotowali dokumenty. Opłata wynosi ${borderFee} za cały wynajem.`,
+        },
+        {
+          q: 'Z jakim wyprzedzeniem rezerwować?',
+          a: `Co najmniej ${hours} godziny wcześniej. Jeśli potrzebujesz samochodu szybciej, napisz na WhatsAppie.`,
+        },
       ],
     },
   },

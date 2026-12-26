@@ -90,6 +90,8 @@ export const no: Dictionary = {
     chooseTime: 'Velg tid',
     earlyMorning: 'Tidlig morgen',
     graceNote: 'Leverer du inntil 2 timer senere enn hentetiden, regnes det ikke som en ekstra dag.',
+    tooSoonHelp: (hours) =>
+      `Vi trenger minst ${hours} timer på å klargjøre en bil. Trenger du bil før det, skriv til oss på WhatsApp, så sier vi fra om vi kan hjelpe.`,
     name: 'Fullt navn',
     email: 'E-post',
     phone: 'Telefonnummer',
@@ -122,6 +124,7 @@ export const no: Dictionary = {
       consent: 'Bekreft at du har lest personvernerklæringen og vilkårene.',
       fromTime: 'Velg hentetid.',
       toTime: 'Velg leveringstid.',
+      tooSoon: (hours) => `Mindre enn ${hours} timer fra nå.`,
       tooLong: 'Teksten er for lang.',
       invalid: 'Sjekk dette feltet.',
     },

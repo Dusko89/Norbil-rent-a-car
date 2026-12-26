@@ -98,6 +98,8 @@ export const pl: Dictionary = {
     chooseTime: 'Wybierz godzinę',
     earlyMorning: 'Wcześnie rano',
     graceNote: 'Zwrot do 2 godzin później niż godzina odbioru nie dolicza kolejnego dnia.',
+    tooSoonHelp: (hours) =>
+      `Na przygotowanie samochodu potrzebujemy co najmniej ${hours} godzin. Jeśli potrzebujesz go wcześniej, napisz na WhatsAppie, a powiemy, czy możemy pomóc.`,
     name: 'Imię i nazwisko',
     email: 'E-mail',
     phone: 'Numer telefonu',
@@ -132,6 +134,7 @@ export const pl: Dictionary = {
       consent: 'Potwierdź znajomość polityki prywatności i regulaminu.',
       fromTime: 'Wybierz godzinę odbioru.',
       toTime: 'Wybierz godzinę zwrotu.',
+      tooSoon: (hours) => `Mniej niż ${hours} godziny od teraz.`,
       tooLong: 'Ten tekst jest za długi.',
       invalid: 'Sprawdź to pole.',
     },

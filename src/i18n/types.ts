@@ -105,6 +105,8 @@ export type Dictionary = {
     // Heading for 00:00-07:30, at the end of the time list.
     readonly earlyMorning: string
     readonly graceNote: string
+    // Shown with the WhatsApp link when the pick-up is less than MIN_NOTICE_HOURS away.
+    readonly tooSoonHelp: (hours: number) => string
     readonly name: string
     readonly email: string
     readonly phone: string
@@ -139,6 +141,7 @@ export type Dictionary = {
       readonly consent: string
       readonly fromTime: string
       readonly toTime: string
+      readonly tooSoon: (hours: number) => string
       readonly tooLong: string
       readonly invalid: string
     }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { rentalDays, validateRentalDates } from './rental'
+import { isTooSoon, rentalDays, validateRentalDates } from './rental'
 
 const today = '2027-06-01'
 
@@ -101,5 +101,20 @@ describe('validateRentalDates with times', () => {
     expect(
       validateRentalDates({ from: '2027-06-01', to: '2027-06-05', fromTime: '10:00', toTime: '25:00', today }),
     ).toEqual({ ok: false, error: 'invalid-to-time' })
+  })
+})
+
+describe('isTooSoon: a car needs 24 hours of notice', () => {
+  const now = '2027-06-01T14:10'
+
+  it('rejects a pick-up less than 24 hours away', () => {
+    expect(isTooSoon('2027-06-01', '23:30', now)).toBe(true)
+    expect(isTooSoon('2027-06-02', '14:00', now)).toBe(true)
+  })
+
+  it('accepts exactly 24 hours and more', () => {
+    expect(isTooSoon('2027-06-02', '14:30', now)).toBe(false)
+    expect(isTooSoon('2027-06-02', '14:00', '2027-06-01T14:00')).toBe(false)
+    expect(isTooSoon('2027-07-01', '00:00', '2027-06-30T00:00')).toBe(false)
   })
 })

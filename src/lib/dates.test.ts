@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { TIME_SLOTS, addDays, daysBetween, parseClockTime, parseIsoDate, todayInMontenegro } from './dates'
+import { TIME_SLOTS, addDays, daysBetween, nowInMontenegro, parseClockTime, parseIsoDate, todayInMontenegro } from './dates'
 
 describe('parseIsoDate', () => {
   it('accepts a real calendar date', () => {
@@ -19,6 +19,13 @@ describe('parseIsoDate', () => {
     for (const value of ['1.6.2027', '2027-6-1', '2027-06-01T10:00', ' 2027-06-01', '', null, undefined, 20270601]) {
       expect(parseIsoDate(value)).toBeUndefined()
     }
+  })
+})
+
+describe('nowInMontenegro', () => {
+  it('gives the date and time on a clock in Montenegro, in summer and in winter', () => {
+    expect(nowInMontenegro(new Date('2027-07-01T22:05:00Z'))).toBe('2027-07-02T00:05')
+    expect(nowInMontenegro(new Date('2027-12-01T12:30:00Z'))).toBe('2027-12-01T13:30')
   })
 })
 

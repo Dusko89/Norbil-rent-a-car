@@ -217,6 +217,12 @@
   height: 20px;
 }
 
+.tooSoon p {
+  margin: var(--sp-3) 0;
+  color: var(--title);
+  font-weight: var(--w-strong);
+}
+
 .failed {
   margin: 0;
   color: var(--error);

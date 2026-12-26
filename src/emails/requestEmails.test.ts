@@ -24,7 +24,7 @@ function checked(changes: Record<string, unknown> = {}) {
       consent: true,
       ...changes,
     },
-    '2027-05-20',
+    '2027-05-20T12:00',
   )
   if (!result.ok) throw new Error(JSON.stringify(result.errors))
   return result

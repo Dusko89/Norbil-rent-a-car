@@ -89,6 +89,8 @@ export const en: Dictionary = {
     chooseTime: 'Choose a time',
     earlyMorning: 'Early morning',
     graceNote: 'A return up to 2 hours later than the pick-up time does not add a day.',
+    tooSoonHelp: (hours) =>
+      `We need at least ${hours} hours to prepare a car. If you need one sooner, message us on WhatsApp and we will tell you if we can help.`,
     name: 'Full name',
     email: 'Email',
     phone: 'Phone number',
@@ -121,6 +123,7 @@ export const en: Dictionary = {
       consent: 'Please confirm that you have read the Privacy Policy and the Terms.',
       fromTime: 'Choose a pick-up time.',
       toTime: 'Choose a return time.',
+      tooSoon: (hours) => `Less than ${hours} hours from now.`,
       tooLong: 'This text is too long.',
       invalid: 'Please check this field.',
     },

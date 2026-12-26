@@ -1,7 +1,7 @@
-// Calendar dates as plain YYYY-MM-DD strings. A rental is counted in whole days, so there are no
-// times or time zones here, except for "today", which is today in Montenegro.
+// Calendar dates as plain YYYY-MM-DD strings and times as HH:MM. There are no time zones here,
+// except for "today" and "now", which are today and now in Montenegro.
 
-import { TIME_STEP_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
+import { TIME_STEP_MINUTES, type ClockTime, type IsoDate, type LocalDateTime } from '@/data/pricing'
 
 const MS_PER_DAY = 86_400_000
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
@@ -31,6 +31,17 @@ export function todayInMontenegro(now: Date = new Date()): IsoDate {
     month: '2-digit',
     day: '2-digit',
   }).format(now) as IsoDate
+}
+
+// The date and time on a clock in Montenegro now, to the minute.
+export function nowInMontenegro(now: Date = new Date()): LocalDateTime {
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Podgorica',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(now) as ClockTime
+  return `${todayInMontenegro(now)}T${time}`
 }
 
 // Whole days from one date to another. Counted in UTC, so summer and winter time do not matter.

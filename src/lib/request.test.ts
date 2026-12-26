@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { parseRentalRequest } from './request'
 
-const today = '2027-05-20'
+const now = '2027-05-20T12:00'
 
 // Invented guest; example.com is reserved for examples.
 const valid = {
@@ -23,7 +23,7 @@ const valid = {
   consent: true,
 }
 
-const parse = (changes: Record<string, unknown> = {}) => parseRentalRequest({ ...valid, ...changes }, today)
+const parse = (changes: Record<string, unknown> = {}) => parseRentalRequest({ ...valid, ...changes }, now)
 const errorsOf = (changes: Record<string, unknown>) => {
   const result = parse(changes)
   return result.ok ? {} : result.errors
@@ -79,6 +79,11 @@ describe('parseRentalRequest', () => {
     expect(errorsOf({ toTime: '24:00' })).toEqual({ toTime: 'invalid-to-time' })
   })
 
+  it('rejects a pick-up less than 24 hours away', () => {
+    expect(errorsOf({ from: '2027-05-21', to: '2027-05-25', fromTime: '11:30' })).toEqual({ fromTime: 'too-soon' })
+    expect(errorsOf({ from: '2027-05-21', to: '2027-05-25', fromTime: '12:00' })).toEqual({})
+  })
+
   it('requires both times', () => {
     expect(errorsOf({ fromTime: undefined, toTime: undefined })).toEqual({ fromTime: 'invalid-from-time' })
     expect(errorsOf({ toTime: undefined })).toEqual({ toTime: 'invalid-to-time' })
@@ -127,7 +132,7 @@ describe('parseRentalRequest', () => {
 
   it('rejects a body that is not an object', () => {
     for (const body of [null, undefined, 'text', 5, []]) {
-      expect(parseRentalRequest(body, today).ok).toBe(false)
+      expect(parseRentalRequest(body, now).ok).toBe(false)
     }
   })
 })

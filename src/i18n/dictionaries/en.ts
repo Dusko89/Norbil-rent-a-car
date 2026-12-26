@@ -130,6 +130,9 @@ export const en: Dictionary = {
     },
   },
   carPage: {
+    metaTitle: (car) => `Rent a ${car} in Montenegro`,
+    metaDescription: (note) =>
+      `${note} No deposit, no credit card needed. Pick-up at Podgorica or Tivat airport.`,
     backToCars: 'All cars',
     includedTitle: 'Included',
     included: ['Unlimited mileage', 'Basic cover (CDW)', 'Airport delivery', '24/7 phone support'],

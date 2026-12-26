@@ -31,8 +31,8 @@ export function carMetadata(locale: Locale, id: string): Metadata {
   return pageMetadata({
     locale,
     path: `/cars/${car.id}`,
-    title: formatCarName(locale, car),
-    description: `${t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}. ${t.carNotes[car.id]}`,
+    title: t.carPage.metaTitle(formatCarName(locale, car)),
+    description: t.carPage.metaDescription(t.carNotes[car.id]),
   })
 }
 
@@ -54,7 +54,7 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
         <Image
           className={styles.photo}
           src={car.images.hero}
-          alt=""
+          alt={formatCarName(locale, car)}
           width={1600}
           height={900}
           sizes="(max-width: 1000px) 100vw, 55vw"

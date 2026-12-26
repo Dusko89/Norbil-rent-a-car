@@ -149,6 +149,8 @@ export type Dictionary = {
     }
   }
   readonly carPage: {
+    readonly metaTitle: (car: string) => string
+    readonly metaDescription: (note: string) => string
     readonly backToCars: string
     readonly includedTitle: string
     readonly included: readonly string[]

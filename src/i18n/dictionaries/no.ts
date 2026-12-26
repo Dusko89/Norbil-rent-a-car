@@ -131,6 +131,9 @@ export const no: Dictionary = {
     },
   },
   carPage: {
+    metaTitle: (car) => `Lei ${car} i Montenegro`,
+    metaDescription: (note) =>
+      `${note} Uten depositum og uten krav om kredittkort. Henting på flyplassen i Podgorica eller Tivat.`,
     backToCars: 'Alle biler',
     includedTitle: 'Inkludert',
     included: ['Fri kjørelengde', 'Grunnforsikring (CDW)', 'Levering på flyplassen', 'Telefonhjelp døgnet rundt'],

@@ -141,6 +141,9 @@ export const pl: Dictionary = {
     },
   },
   carPage: {
+    metaTitle: (car) => `${car}, wynajem Czarnogóra`,
+    metaDescription: (note) =>
+      `${note} Bez kaucji i bez karty kredytowej. Odbiór na lotnisku w Podgoricy lub Tivacie.`,
     backToCars: 'Wszystkie samochody',
     includedTitle: 'W cenie',
     included: ['Bez limitu kilometrów', 'Podstawowe ubezpieczenie (CDW)', 'Podstawienie na lotnisko', 'Pomoc telefoniczna 24/7'],

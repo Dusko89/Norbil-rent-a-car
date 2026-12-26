@@ -18,7 +18,12 @@
 }
 
 .signature {
-  margin-top: var(--sp-3);
+  margin: var(--sp-3) -4px 0;
+  /* The browser skips this line until it is near the screen, so the handwriting font (73 kB)
+     does not compete with the first photo. The padding keeps the letters from being cut off. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 2.5rem;
+  padding: 4px;
   font-family: var(--font-script);
   font-size: var(--t-script);
   font-weight: 500;

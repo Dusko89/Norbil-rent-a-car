@@ -3,8 +3,9 @@ import type { Dictionary } from '../types'
 
 export const no: Dictionary = {
   meta: {
+    homeTitle: 'Leiebil Montenegro uten depositum',
     siteDescription:
-      'Familiedrevet bilutleie i Montenegro med henting på flyplassene i Podgorica og Tivat.',
+      'Leiebil i Montenegro uten depositum og uten krav om kredittkort. En lokal familie møter deg på flyplassen i Podgorica eller Tivat. Betal ved henting.',
   },
   a11y: {
     skipToContent: 'Hopp til innholdet',
@@ -153,7 +154,8 @@ export const no: Dictionary = {
   home: {
     hero: {
       title: 'Ta den vakre veien.',
-      lede: 'Familiedrevet bilutleie i Montenegro, med henting på flyplassene i Podgorica og Tivat.',
+      lede: (price) =>
+        `Familiedrevet bilutleie i Montenegro, fra ${price} per dag. Uten depositum og uten krav om kredittkort. Vi møter deg på flyplassene i Podgorica og Tivat.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'Ingen depositum · Betal ved henting',
       imageAlt: 'Rijeka Crnojevića, Montenegro',
@@ -220,8 +222,8 @@ export const no: Dictionary = {
           `Ja. Si fra når du bestiller: for å krysse grensen trenger du en signert papirkontrakt med vårt stempel og et grønt kort, som vi gjør klart før overleveringen. Gebyr for grensepassering: ${fee}, én gang per leieforhold.`,
       },
       deposit: {
-        q: 'Må jeg betale depositum?',
-        a: 'Nei. Det er ikke depositum på noen bil.',
+        q: 'Trenger jeg depositum eller kredittkort?',
+        a: 'Nei. Det er ikke depositum på noen bil, og vi reserverer ikke penger på kortet ditt. Du kan betale med debetkort eller kontant.',
       },
       excess: {
         q: 'Hva med egenandel?',

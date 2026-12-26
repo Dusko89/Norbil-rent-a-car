@@ -1,6 +1,9 @@
 import { TripSearch } from '@/components/search/TripSearch'
 import type { Dictionary } from '@/i18n'
+import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
+import { todayInMontenegro } from '@/lib/dates'
+import { lowestPricePerDay } from '@/lib/quote'
 import styles from './Hero.module.css'
 
 // The heading, trust points and search are in the raw HTML and visible on first paint.
@@ -13,7 +16,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary['home']['her
         <h1 id="hero-title" className={styles.title}>
           {t.title}
         </h1>
-        <p className={styles.lede}>{t.lede}</p>
+        <p className={styles.lede}>{t.lede(formatEuro(locale, lowestPricePerDay(todayInMontenegro())))}</p>
         <ul className={styles.trust}>
           <li>{t.airports}</li>
           <li className={styles.badge}>{t.badge}</li>

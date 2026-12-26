@@ -11,8 +11,9 @@ function polishPlural(count: number, one: string, few: string, many: string): st
 
 export const pl: Dictionary = {
   meta: {
+    homeTitle: 'Wynajem auta Czarnogóra, bez kaucji',
     siteDescription:
-      'Rodzinna wypożyczalnia samochodów w Czarnogórze z odbiorem na lotniskach w Podgoricy i Tivacie.',
+      'Wynajem auta w Czarnogórze bez kaucji i bez karty kredytowej. Lokalna rodzina czeka na lotnisku w Podgoricy lub Tivacie. Płacisz przy odbiorze.',
   },
   a11y: {
     skipToContent: 'Przejdź do treści',
@@ -163,7 +164,8 @@ export const pl: Dictionary = {
   home: {
     hero: {
       title: 'Wybierz malowniczą trasę.',
-      lede: 'Rodzinna wypożyczalnia samochodów w Czarnogórze, z odbiorem na lotniskach w Podgoricy i Tivacie.',
+      lede: (price) =>
+        `Rodzinna wypożyczalnia samochodów w Czarnogórze, od ${price} za dzień. Bez kaucji i bez wymaganej karty kredytowej. Czekamy na lotniskach w Podgoricy i Tivacie.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'Bez kaucji · Płatność przy odbiorze',
       imageAlt: 'Rijeka Crnojevića, Czarnogóra',
@@ -230,8 +232,8 @@ export const pl: Dictionary = {
           `Tak. Powiedz nam przy rezerwacji: do przekroczenia granicy potrzebna jest podpisana papierowa umowa z naszą pieczątką i zielona karta, które przygotujemy przed przekazaniem samochodu. Opłata za przekroczenie granicy: ${fee}, jednorazowo za cały wynajem.`,
       },
       deposit: {
-        q: 'Czy jest kaucja?',
-        a: 'Nie. Żaden samochód nie wymaga kaucji.',
+        q: 'Czy potrzebna jest kaucja lub karta kredytowa?',
+        a: 'Nie. Żaden samochód nie wymaga kaucji i nie blokujemy pieniędzy na karcie. Możesz zapłacić kartą debetową lub gotówką.',
       },
       excess: {
         q: 'A udział własny?',

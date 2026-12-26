@@ -13,6 +13,8 @@ type QuestionAnswer = { readonly q: string; readonly a: string }
 
 export type Dictionary = {
   readonly meta: {
+    // The home page in Google. The other pages have their own title.
+    readonly homeTitle: string
     readonly siteDescription: string
   }
   readonly a11y: {
@@ -170,7 +172,7 @@ export type Dictionary = {
   readonly home: {
     readonly hero: {
       readonly title: string
-      readonly lede: string
+      readonly lede: (price: string) => string
       readonly airports: string
       readonly badge: string
       readonly imageAlt: string

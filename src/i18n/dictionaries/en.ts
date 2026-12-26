@@ -2,8 +2,9 @@ import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
   meta: {
+    homeTitle: 'Car Rental Montenegro, No Deposit',
     siteDescription:
-      'Family-run car rental in Montenegro with pick-up at Podgorica and Tivat airports.',
+      'Rent a car in Montenegro with no deposit and no credit card needed. A local family meets you at Podgorica or Tivat airport. Free cancellation, pay at pick-up.',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -152,7 +153,8 @@ export const en: Dictionary = {
   home: {
     hero: {
       title: 'Take the scenic route.',
-      lede: 'A family-run car rental in Montenegro, with pick-up at Podgorica and Tivat airports.',
+      lede: (price) =>
+        `Family-run car rental in Montenegro, from ${price} a day. No deposit, no credit card needed. We meet you at Podgorica and Tivat airports.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'No deposit · Pay at pick-up',
       imageAlt: 'Rijeka Crnojevića, Montenegro',
@@ -219,8 +221,8 @@ export const en: Dictionary = {
           `Yes. Tell us when you book: crossing a border needs a signed paper contract with our stamp and a green card, which we prepare before handover. Cross-border fee: ${fee}, once per rental.`,
       },
       deposit: {
-        q: 'Is there a deposit?',
-        a: 'No. There is no deposit on any car.',
+        q: 'Do I need a deposit or a credit card?',
+        a: 'No. There is no deposit on any car, and we do not block money on your card. You can pay by debit card or in cash.',
       },
       excess: {
         q: 'What about excess?',

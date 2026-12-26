@@ -52,6 +52,23 @@ export const en: Dictionary = {
     seatsCount: (count) => `${count} ${count === 1 ? 'seat' : 'seats'}`,
     bagsCount: (count) => `${count} ${count === 1 ? 'bag' : 'bags'}`,
   },
+  search: {
+    title: 'Find a car',
+    location: 'Pick up at',
+    locationPlaceholder: 'Choose a pick-up point',
+    from: 'Pick-up date',
+    to: 'Return date',
+    submit: 'Show cars',
+    errors: {
+      location: 'Choose where you pick up the car.',
+      from: 'Choose a pick-up date.',
+      to: 'Choose a return date.',
+      fromInPast: 'The pick-up date has already passed.',
+      returnBeforePickup: 'The return date must be after the pick-up date.',
+      tooShort: (days) => `The shortest rental is ${days} days.`,
+    },
+    result: (days, place) => `${days} days from ${place}. Choose a car below.`,
+  },
   carPage: {
     backToCars: 'All cars',
     includedTitle: 'Included',

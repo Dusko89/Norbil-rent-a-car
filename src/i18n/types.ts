@@ -67,6 +67,23 @@ export type Dictionary = {
     readonly seatsCount: (count: number) => string
     readonly bagsCount: (count: number) => string
   }
+  readonly search: {
+    readonly title: string
+    readonly location: string
+    readonly locationPlaceholder: string
+    readonly from: string
+    readonly to: string
+    readonly submit: string
+    readonly errors: {
+      readonly location: string
+      readonly from: string
+      readonly to: string
+      readonly fromInPast: string
+      readonly returnBeforePickup: string
+      readonly tooShort: (days: number) => string
+    }
+    readonly result: (days: number, place: string) => string
+  }
   readonly carPage: {
     readonly backToCars: string
     readonly includedTitle: string

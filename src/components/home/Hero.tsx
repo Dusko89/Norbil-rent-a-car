@@ -1,9 +1,11 @@
+import { TripSearch } from '@/components/search/TripSearch'
 import type { Dictionary } from '@/i18n'
+import type { Locale } from '@/i18n/locales'
 import styles from './Hero.module.css'
 
-// The heading and trust points are plain text in the raw HTML, visible on first paint.
-// The search form joins this section in step 3.4.
-export function Hero({ t }: { t: Dictionary['home']['hero'] }) {
+// The heading, trust points and search are in the raw HTML and visible on first paint.
+// On a phone all three fit on the first screen without scrolling.
+export function Hero({ locale, t }: { locale: Locale; t: Dictionary['home']['hero'] }) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <picture className={styles.photo}>
@@ -20,6 +22,9 @@ export function Hero({ t }: { t: Dictionary['home']['hero'] }) {
           <li>{t.airports}</li>
           <li className={styles.badge}>{t.badge}</li>
         </ul>
+      </div>
+      <div className={`wrap ${styles.search}`}>
+        <TripSearch locale={locale} />
       </div>
     </section>
   )

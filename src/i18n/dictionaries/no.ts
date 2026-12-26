@@ -53,6 +53,23 @@ export const no: Dictionary = {
     seatsCount: (count) => `${count} ${count === 1 ? 'sete' : 'seter'}`,
     bagsCount: (count) => `${count} ${count === 1 ? 'koffert' : 'kofferter'}`,
   },
+  search: {
+    title: 'Finn en bil',
+    location: 'Hentested',
+    locationPlaceholder: 'Velg hentested',
+    from: 'Hentedato',
+    to: 'Leveringsdato',
+    submit: 'Vis biler',
+    errors: {
+      location: 'Velg hvor du henter bilen.',
+      from: 'Velg en hentedato.',
+      to: 'Velg en leveringsdato.',
+      fromInPast: 'Hentedatoen har allerede vært.',
+      returnBeforePickup: 'Leveringsdatoen må være etter hentedatoen.',
+      tooShort: (days) => `Korteste leieperiode er ${days} dager.`,
+    },
+    result: (days, place) => `${days} dager fra ${place}. Velg en bil nedenfor.`,
+  },
   carPage: {
     backToCars: 'Alle biler',
     includedTitle: 'Inkludert',

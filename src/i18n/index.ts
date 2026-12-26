@@ -1,5 +1,6 @@
 // One entry point for page text: getDictionary(locale) returns the dictionary of a language.
-// All three are small, so they are imported directly; nothing here runs in the browser.
+// All three are small (about 8 kB together, compressed), so they are imported directly. Client
+// components that need text with numbers (the search, the price panel) import it too.
 
 import type { Locale } from './locales'
 import type { Dictionary } from './types'

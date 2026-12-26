@@ -1,0 +1,104 @@
+/* A light card on the edge of the photo and the paper (Scenic). Day palette only. */
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--sp-3) var(--sp-4);
+  align-items: start;
+  padding: var(--sp-5);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--r-search);
+  filter: var(--shadow-search);
+}
+
+.field {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.field label {
+  font-size: var(--t-label);
+  font-weight: var(--w-label);
+  color: var(--muted);
+}
+
+.field select,
+.field input {
+  width: 100%;
+  /* Date fields have a wide built-in minimum; without this they push out of the card on phones. */
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-button);
+  font: inherit;
+  font-weight: var(--w-strong);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--t-label);
+  font-weight: var(--w-strong);
+}
+
+.submit {
+  align-self: end;
+  min-height: 48px;
+  padding: 0 var(--sp-6);
+  background: var(--cta);
+  color: var(--on-cta);
+  border: 0;
+  border-radius: var(--r-button);
+  font: inherit;
+  font-weight: var(--w-strong);
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: var(--cta-hover);
+}
+
+/* Errors under a field push the button down; keep it level with the inputs instead. */
+.search:has(.error) .submit {
+  align-self: start;
+  margin-top: calc(var(--t-label) * 1.5 + var(--sp-1));
+}
+
+.result {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: var(--w-strong);
+}
+
+.result:empty {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--sp-4);
+  }
+
+  .place,
+  .submit {
+    grid-column: 1 / -1;
+  }
+
+  .field input {
+    padding: 0 var(--sp-2);
+  }
+
+  .search:has(.error) .submit {
+    margin-top: 0;
+  }
+}

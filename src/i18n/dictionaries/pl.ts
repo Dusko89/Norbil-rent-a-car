@@ -61,6 +61,23 @@ export const pl: Dictionary = {
     seatsCount: (count) => `${count} ${polishPlural(count, 'miejsce', 'miejsca', 'miejsc')}`,
     bagsCount: (count) => `${count} ${polishPlural(count, 'bagaż', 'bagaże', 'bagaży')}`,
   },
+  search: {
+    title: 'Znajdź samochód',
+    location: 'Miejsce odbioru',
+    locationPlaceholder: 'Wybierz miejsce odbioru',
+    from: 'Data odbioru',
+    to: 'Data zwrotu',
+    submit: 'Pokaż samochody',
+    errors: {
+      location: 'Wybierz, gdzie odbierasz samochód.',
+      from: 'Wybierz datę odbioru.',
+      to: 'Wybierz datę zwrotu.',
+      fromInPast: 'Data odbioru już minęła.',
+      returnBeforePickup: 'Data zwrotu musi być późniejsza niż data odbioru.',
+      tooShort: (days) => `Najkrótszy wynajem to ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}.`,
+    },
+    result: (days, place) => `${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}, odbiór: ${place}. Wybierz samochód poniżej.`,
+  },
   carPage: {
     backToCars: 'Wszystkie samochody',
     includedTitle: 'W cenie',

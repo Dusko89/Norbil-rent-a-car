@@ -14,7 +14,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <Hero t={t.home.hero} />
+      <Hero locale={locale} t={t.home.hero} />
       <Fleet locale={locale} />
       <Distances locale={locale} />
       <Standard t={t.home.standard} />

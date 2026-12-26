@@ -7,9 +7,10 @@ import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
 import { extras } from '@/data/extras'
 import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
-import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
+import { localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
+import { pageAlternates } from '@/lib/seo'
 import { breadcrumbData } from '@/lib/structuredData'
 import styles from './CarDetail.module.css'
 
@@ -27,15 +28,10 @@ export function carMetadata(locale: Locale, id: string): Metadata {
   const car = getCarById(id)
   if (!car) return {}
   const t = getDictionary(locale)
-  const path = `/cars/${car.id}`
   return {
     title: formatCarName(locale, car),
     description: `${t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}. ${t.carNotes[car.id]}`,
-    // Full canonical and hreflang rules come in Phase 5; this is the shape they will take.
-    alternates: {
-      canonical: localizedPath(locale, path),
-      languages: Object.fromEntries(LOCALES.map((l) => [localeConfig[l].htmlLang, localizedPath(l, path)])),
-    },
+    alternates: pageAlternates(locale, `/cars/${car.id}`),
   }
 }
 

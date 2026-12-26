@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 import { getDictionary } from '@/i18n'
-import { localizedPath, type Locale } from '@/i18n/locales'
+import type { Locale } from '@/i18n/locales'
+import { absoluteUrl } from '@/lib/seo'
 import { PrivacyContent } from './PrivacyContent'
 import { TermsContent } from './TermsContent'
 import styles from './Legal.module.css'
@@ -27,7 +28,7 @@ export function legalMetadata(kind: LegalKind): Metadata {
   return {
     title: legalMeta[kind].title,
     description: legalMeta[kind].description,
-    alternates: { canonical: localizedPath('en', `/${kind}`) },
+    alternates: { canonical: absoluteUrl(`/${kind}`) },
   }
 }
 

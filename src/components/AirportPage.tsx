@@ -13,9 +13,10 @@ import { FULL_COVERAGE_EXCESS, MIN_NOTICE_HOURS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { airportTexts } from '@/i18n/airportTexts'
 import { formatEuro } from '@/i18n/format'
-import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
+import type { Locale } from '@/i18n/locales'
 import { todayInMontenegro } from '@/lib/dates'
 import { lowestPricePerDay } from '@/lib/quote'
+import { pageAlternates } from '@/lib/seo'
 import { breadcrumbData } from '@/lib/structuredData'
 import styles from './AirportPage.module.css'
 
@@ -28,10 +29,7 @@ export function airportMetadata({ locale, airportId }: Props): Metadata {
     title: t.metaTitle,
     // No price here: Google keeps old descriptions for a while, and prices change by season.
     description: t.metaDescription,
-    alternates: {
-      canonical: localizedPath(locale, path),
-      languages: Object.fromEntries(LOCALES.map((l) => [localeConfig[l].htmlLang, localizedPath(l, path)])),
-    },
+    alternates: pageAlternates(locale, path),
   }
 }
 

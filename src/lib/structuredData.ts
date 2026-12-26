@@ -7,13 +7,9 @@ import { getDictionary } from '@/i18n'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { todayInMontenegro } from './dates'
 import { lowestPricePerDay } from './quote'
+import { absoluteUrl } from './seo'
 
 const SCHEMA = 'https://schema.org'
-
-// The address on norbil.me, also on a test copy: these data always describe the real site.
-function absoluteUrl(path: string): string {
-  return path === '/' ? `${company.url}/` : `${company.url}${path}`
-}
 
 // The company, on every page. The same @id everywhere tells Google it is one company.
 // No rating here: Google does not show ratings that a company publishes about itself.

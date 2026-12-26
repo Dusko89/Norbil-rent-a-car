@@ -3,12 +3,12 @@ import Image from 'next/image'
 import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
 import { company, contact } from '@/data/company'
 import type { Locale } from '@/i18n/locales'
-import { ui } from '@/i18n/ui'
+import { getDictionary } from '@/i18n'
 import styles from './Footer.module.css'
 
 // Company and contact details come from src/data/company.ts, so they are written in one place.
 export function Footer({ locale }: { locale: Locale }) {
-  const t = ui[locale]
+  const t = getDictionary(locale)
 
   return (
     <footer id="contact" className={styles.footer}>
@@ -22,7 +22,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact" className={styles.heading}>
-            {t.footerContact}
+            {t.footer.contact}
           </h2>
           <ul className={styles.list}>
             <li>
@@ -32,7 +32,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li>
               <PhoneIcon />
               <a href={`tel:${contact.phoneNorwegian.e164}`}>{contact.phoneNorwegian.display}</a>
-              <span className={styles.note}>{t.phoneNorwegian}</span>
+              <span className={styles.note}>{t.footer.phoneNorwegian}</span>
             </li>
             <li>
               <ChatIcon />
@@ -41,7 +41,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                {t.whatsapp}
+                {t.nav.whatsapp}
               </a>
             </li>
             <li>
@@ -53,19 +53,19 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <section aria-labelledby="footer-company">
           <h2 id="footer-company" className={styles.heading}>
-            {t.footerCompany}
+            {t.footer.company}
           </h2>
           <address className={styles.address}>
             {company.legalName}
             <br />
             {company.address.street}
             <br />
-            {company.address.locality}, {t.country}
+            {company.address.locality}, {t.footer.country}
           </address>
           <p className={styles.legal}>
-            {t.taxId}: {company.taxId}
+            {t.footer.taxId}: {company.taxId}
             <br />
-            {t.registrationNumber}: {company.registrationNumber}
+            {t.footer.registrationNumber}: {company.registrationNumber}
           </p>
         </section>
       </div>

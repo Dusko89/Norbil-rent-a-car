@@ -24,21 +24,44 @@ export const localeConfig: Record<Locale, LocaleConfig> = {
   pl: { htmlLang: 'pl', prefix: '/pl', nativeName: 'Polski', shortName: 'PL' },
 }
 
-// Builds the URL of a page in a given language: localizedPath('no', '/cars/renault-clio')
-// returns '/no/cars/renault-clio', and localizedPath('en', '/') returns '/'.
+// Translated first path segments. The code always works with the English path ('/cars/<id>');
+// only the URL is translated. Each folder under src/app/(no)/no and (pl)/pl must use these names.
+// Public URLs: never change a value here after launch without a permanent redirect.
+const SEGMENTS = {
+  cars: { en: 'cars', no: 'leiebil', pl: 'samochody' },
+} as const satisfies Record<string, Record<Locale, string>>
+
+type SegmentKey = keyof typeof SEGMENTS
+
+function isSegmentKey(value: string): value is SegmentKey {
+  return Object.hasOwn(SEGMENTS, value)
+}
+
+// Builds the URL of a page in a given language from its English path:
+//   localizedPath('no', '/cars/renault-clio')  ->  '/no/leiebil/renault-clio'
+//   localizedPath('en', '/')                   ->  '/'
 export function localizedPath(locale: Locale, path: string): string {
   const prefix = localeConfig[locale].prefix
   if (path === '/') return prefix || '/'
-  return `${prefix}${path}`
+  const [, first = '', ...rest] = path.split('/')
+  const segment = isSegmentKey(first) ? SEGMENTS[first][locale] : first
+  return `${prefix}/${[segment, ...rest].join('/')}`
 }
 
-// The opposite: which language a URL belongs to, and the path without the prefix.
+// The opposite: which language a URL belongs to, and its English path.
+//   splitLocale('/no/leiebil/renault-clio')  ->  { locale: 'no', path: '/cars/renault-clio' }
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   for (const locale of LOCALES) {
     const prefix = localeConfig[locale].prefix
     if (prefix && (pathname === prefix || pathname.startsWith(`${prefix}/`))) {
-      return { locale, path: pathname.slice(prefix.length) || '/' }
+      return { locale, path: toEnglishPath(locale, pathname.slice(prefix.length) || '/') }
     }
   }
   return { locale: DEFAULT_LOCALE, path: pathname }
+}
+
+function toEnglishPath(locale: Locale, path: string): string {
+  const [, first = '', ...rest] = path.split('/')
+  const key = (Object.keys(SEGMENTS) as SegmentKey[]).find((k) => SEGMENTS[k][locale] === first)
+  return key ? `/${[key, ...rest].join('/')}` : path
 }

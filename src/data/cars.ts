@@ -5,7 +5,7 @@
 // the id as primary key and one column per field below (images become two columns).
 //
 // Display text (category names, the short note) is not stored here. It lives in
-// labels.ts, keyed by these ids, so translations can be added without touching the data.
+// the dictionaries (src/i18n/dictionaries), keyed by these ids, so each language has its own text.
 
 // `as const` keeps each value as its own literal type, so the unions below are exact
 // and can be reused later for validation (for example z.enum(CAR_CLASSES)).

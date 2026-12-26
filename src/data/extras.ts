@@ -1,4 +1,4 @@
-// Optional extras a guest can add to a request. Names are in labels.ts, keyed by id.
+// Optional extras a guest can add to a request. Names are in the dictionaries (src/i18n/dictionaries), keyed by id.
 // Later: a D1 table `extras` with the id as primary key.
 //
 // Full coverage is not an extra: its price depends on the car (see cars.ts).

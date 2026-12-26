@@ -23,6 +23,11 @@ export const en: Dictionary = {
     taxId: 'Tax ID (PIB)',
     registrationNumber: 'Registration no.',
     country: 'Montenegro',
+    terms: 'Terms',
+    privacy: 'Privacy',
+  },
+  legal: {
+    englishOnlyNote: null,
   },
   car: {
     orSimilar: 'or similar',

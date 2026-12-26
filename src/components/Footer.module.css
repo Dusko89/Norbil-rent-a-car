@@ -70,6 +70,21 @@
   margin-top: var(--sp-3);
 }
 
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Comfortable touch target (WCAG 2.5.8) without changing the look. */
+.legalLinks a {
+  display: inline-block;
+  padding-block: var(--sp-1);
+}
+
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: 1fr 1fr;

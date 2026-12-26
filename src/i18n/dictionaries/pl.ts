@@ -24,6 +24,11 @@ export const pl: Dictionary = {
     taxId: 'Numer podatkowy (PIB)',
     registrationNumber: 'Nr rejestrowy',
     country: 'Czarnogóra',
+    terms: 'Regulamin',
+    privacy: 'Prywatność',
+  },
+  legal: {
+    englishOnlyNote: 'Ten tekst jest na razie dostępny tylko po angielsku.',
   },
   car: {
     orSimilar: 'lub podobny',

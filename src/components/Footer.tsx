@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
 import { company, contact } from '@/data/company'
-import type { Locale } from '@/i18n/locales'
+import { localizedPath, type Locale } from '@/i18n/locales'
 import { getDictionary } from '@/i18n'
 import styles from './Footer.module.css'
 
@@ -67,6 +67,14 @@ export function Footer({ locale }: { locale: Locale }) {
             <br />
             {t.footer.registrationNumber}: {company.registrationNumber}
           </p>
+          <ul className={styles.legalLinks}>
+            <li>
+              <a href={localizedPath(locale, '/terms')}>{t.footer.terms}</a>
+            </li>
+            <li>
+              <a href={localizedPath(locale, '/privacy')}>{t.footer.privacy}</a>
+            </li>
+          </ul>
         </section>
       </div>
     </footer>

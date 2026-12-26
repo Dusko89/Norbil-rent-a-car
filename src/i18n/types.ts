@@ -30,6 +30,13 @@ export type Dictionary = {
     readonly taxId: string
     readonly registrationNumber: string
     readonly country: string
+    readonly terms: string
+    readonly privacy: string
+  }
+  readonly legal: {
+    // Shown above Terms and Privacy on the language versions while those texts are only in
+    // English. null on the English site.
+    readonly englishOnlyNote: string | null
   }
   readonly car: {
     readonly orSimilar: string

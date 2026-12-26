@@ -24,6 +24,11 @@ export const no: Dictionary = {
     taxId: 'Skattenummer (PIB)',
     registrationNumber: 'Registreringsnr.',
     country: 'Montenegro',
+    terms: 'Vilkår',
+    privacy: 'Personvern',
+  },
+  legal: {
+    englishOnlyNote: 'Denne teksten finnes foreløpig bare på engelsk.',
   },
   car: {
     orSimilar: 'eller lignende',

@@ -66,6 +66,27 @@ export type Dictionary = {
     readonly seatsCount: (count: number) => string
     readonly bagsCount: (count: number) => string
   }
+  readonly carPage: {
+    readonly backToCars: string
+    readonly includedTitle: string
+    readonly included: readonly string[]
+    readonly goodToKnowTitle: string
+    readonly deposit: string
+    readonly depositNone: string
+    readonly excess: string
+    readonly excessText: (basic: string, full: string) => string
+    readonly fuel: string
+    readonly fuelPolicy: string
+    readonly driver: string
+    readonly driverRule: string
+    readonly payment: string
+    readonly paymentRule: string
+    readonly pricesTitle: string
+    readonly pricesNote: string
+    readonly fullCoverage: string
+    readonly perDay: (price: string) => string
+    readonly perRental: (price: string) => string
+  }
   readonly home: {
     readonly hero: {
       readonly title: string

@@ -69,7 +69,7 @@ const carRecords = {
     fullCoveragePerDay: 10,
     images: {
       card: '/images/webp/card/volkswagen-up.webp',
-      hero: '/images/webp/hero/vehicle-hero-01-volkswagen-up-2013.webp',
+      hero: '/images/webp/hero/volkswagen-up.webp',
     },
   },
   'renault-clio': {
@@ -87,7 +87,7 @@ const carRecords = {
     fullCoveragePerDay: 10,
     images: {
       card: '/images/webp/card/renault-clio.webp',
-      hero: '/images/webp/hero/vehicle-hero-02-renault-clio-2018.webp',
+      hero: '/images/webp/hero/renault-clio.webp',
     },
   },
   'skoda-fabia': {
@@ -105,7 +105,7 @@ const carRecords = {
     fullCoveragePerDay: 10,
     images: {
       card: '/images/webp/card/skoda-fabia.webp',
-      hero: '/images/webp/hero/vehicle-hero-03-skoda-fabia-combi-2016.webp',
+      hero: '/images/webp/hero/skoda-fabia.webp',
     },
   },
   'skoda-octavia': {
@@ -123,7 +123,7 @@ const carRecords = {
     fullCoveragePerDay: 15,
     images: {
       card: '/images/webp/card/skoda-octavia.webp',
-      hero: '/images/webp/hero/vehicle-hero-05-skoda-octavia-combi-2018.webp',
+      hero: '/images/webp/hero/skoda-octavia.webp',
     },
   },
   'volkswagen-touran': {
@@ -141,7 +141,7 @@ const carRecords = {
     fullCoveragePerDay: 15,
     images: {
       card: '/images/webp/card/volkswagen-touran.webp',
-      hero: '/images/webp/hero/vehicle-hero-04-volkswagen-touran-2017.webp',
+      hero: '/images/webp/hero/volkswagen-touran.webp',
     },
   },
   'mercedes-vito': {
@@ -159,7 +159,7 @@ const carRecords = {
     fullCoveragePerDay: 20,
     images: {
       card: '/images/webp/card/mercedes-vito.webp',
-      hero: '/images/webp/hero/vehicle-hero-06-mercedes-vito-2017.webp',
+      hero: '/images/webp/hero/mercedes-vito.webp',
     },
   },
 } satisfies Record<string, CarFields>

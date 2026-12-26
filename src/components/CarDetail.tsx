@@ -2,14 +2,17 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 
 import { cars, getCarById, type Car } from '@/data/cars'
+import { extras } from '@/data/extras'
+import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
 import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
 import styles from './CarDetail.module.css'
 
-// Skeleton car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
-// It proves that a car page is rendered as HTML on the server and that an unknown id is a 404.
-// Phase 3 builds the full page.
+// The car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
+// Everything here is server-rendered: the car, its terms and every price are in the raw HTML.
+// Choosing dates and extras, the estimated total (step 3.4) and the request form (Phase 4) are
+// added as small client parts next to this content, so they never push it out of the HTML.
 
 // Every car id becomes a page at build time.
 export function carStaticParams(): { id: string }[] {
@@ -19,10 +22,11 @@ export function carStaticParams(): { id: string }[] {
 export function carMetadata(locale: Locale, id: string): Metadata {
   const car = getCarById(id)
   if (!car) return {}
+  const t = getDictionary(locale)
   const path = `/cars/${car.id}`
   return {
     title: formatCarName(locale, car),
-    description: getDictionary(locale).meta.siteDescription,
+    description: `${t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}. ${t.carNotes[car.id]}`,
     // Full canonical and hreflang rules come in Phase 5; this is the shape they will take.
     alternates: {
       canonical: localizedPath(locale, path),
@@ -33,41 +37,99 @@ export function carMetadata(locale: Locale, id: string): Metadata {
 
 export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
   const t = getDictionary(locale)
+  const page = t.carPage
+  const euro = (amount: number) => formatEuro(locale, amount)
 
   return (
-    <article className={`wrap ${styles.page}`}>
-      <Image
-        className={styles.photo}
-        src={car.images.card}
-        alt=""
-        width={760}
-        height={340}
-        priority
-      />
-      <div className={styles.text}>
-        <p className={styles.eyebrow}>{t.carClasses[car.carClass]}</p>
-        <h1>{formatCarName(locale, car)}</h1>
-        <p>{t.carNotes[car.id]}</p>
-        <p className={styles.price}>{t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}</p>
-        <p className={styles.note}>{t.car.priceIsEstimate}</p>
-        <dl className={styles.facts}>
-          <div>
-            <dt>{t.car.seats}</dt>
-            <dd>{car.seats}</dd>
-          </div>
-          <div>
-            <dt>{t.car.bags}</dt>
-            <dd>{car.bags}</dd>
-          </div>
-          <div>
-            <dt>{t.car.transmission}</dt>
-            <dd>{t.transmissions[car.transmission]}</dd>
-          </div>
-          <div>
-            <dt>{t.car.fuel}</dt>
-            <dd>{t.fuels[car.fuel]}</dd>
-          </div>
-        </dl>
+    <article className={styles.page}>
+      <div className={`wrap ${styles.top}`}>
+        <a className={styles.back} href={`${localizedPath(locale, '/')}#fleet`}>
+          ← {page.backToCars}
+        </a>
+      </div>
+
+      <div className={`wrap ${styles.grid}`}>
+        <Image
+          className={styles.photo}
+          src={car.images.hero}
+          alt=""
+          width={1600}
+          height={900}
+          sizes="(max-width: 1000px) 100vw, 55vw"
+          priority
+        />
+
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>{t.carClasses[car.carClass]}</p>
+          <h1 className={styles.title}>{formatCarName(locale, car)}</h1>
+          <p className={styles.gearbox}>{t.transmissions[car.transmission]}</p>
+          <p className={styles.spec}>
+            {t.fuels[car.fuel]} · {t.car.seatsCount(car.seats)} · {t.car.bagsCount(car.bags)}
+          </p>
+          <p>{t.carNotes[car.id]}</p>
+          <p className={styles.price}>{t.car.fromPerDay(euro(car.pricePerDay))}</p>
+          <p className={styles.muted}>{t.car.priceIsEstimate}</p>
+        </div>
+      </div>
+
+      <div className={`wrap ${styles.blocks}`}>
+        <section className={styles.block} aria-labelledby="included-title">
+          <h2 id="included-title" className={styles.blockTitle}>
+            {page.includedTitle}
+          </h2>
+          <ul className={styles.included}>
+            {page.included.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.block} aria-labelledby="terms-title">
+          <h2 id="terms-title" className={styles.blockTitle}>
+            {page.goodToKnowTitle}
+          </h2>
+          <dl className={styles.terms}>
+            <div>
+              <dt>{page.deposit}</dt>
+              <dd>{page.depositNone}</dd>
+            </div>
+            <div>
+              <dt>{page.excess}</dt>
+              <dd>{page.excessText(euro(car.excess), euro(FULL_COVERAGE_EXCESS))}</dd>
+            </div>
+            <div>
+              <dt>{page.fuel}</dt>
+              <dd>{page.fuelPolicy}</dd>
+            </div>
+            <div>
+              <dt>{page.driver}</dt>
+              <dd>{page.driverRule}</dd>
+            </div>
+            <div>
+              <dt>{page.payment}</dt>
+              <dd>{page.paymentRule}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className={styles.block} aria-labelledby="prices-title">
+          <h2 id="prices-title" className={styles.blockTitle}>
+            {page.pricesTitle}
+          </h2>
+          <dl className={styles.terms}>
+            <div>
+              <dt>{page.fullCoverage}</dt>
+              <dd>{page.perDay(euro(car.fullCoveragePerDay))}</dd>
+            </div>
+            {extras.map((extra) => (
+              <div key={extra.id}>
+                <dt>{t.extras[extra.id]}</dt>
+                <dd>{extra.perDay ? page.perDay(euro(extra.price)) : page.perRental(euro(extra.price))}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.muted}>{page.pricesNote}</p>
+        </section>
       </div>
     </article>
   )

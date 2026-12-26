@@ -165,12 +165,14 @@ export const en: Dictionary = {
     distances: {
       eyebrow: 'The country is small',
       title: 'The whole country is a day trip.',
-      lede: 'Montenegro is 13 812 km². From the car park at Tivat airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
-      fromTivat: 'From Tivat airport',
+      lede: 'Montenegro is 13 812 km². From either airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
+      chooseAirport: 'Choose the airport',
+      from: { podgorica: 'From Podgorica airport', tivat: 'From Tivat airport' },
       distance: 'Distance',
       drive: 'Drive',
+      season: 'In summer, expect queues and delays, especially along the coast. Allow extra time.',
       footnote:
-        'Approximate, in normal traffic. July and August on the coast road add time — the Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
+        'Times are approximate, without heavy traffic. The Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',

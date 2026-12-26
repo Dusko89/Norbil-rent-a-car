@@ -166,12 +166,14 @@ export const no: Dictionary = {
     distances: {
       eyebrow: 'Landet er lite',
       title: 'Hele landet er en dagstur.',
-      lede: 'Montenegro er 13 812 km². Fra parkeringen ved Tivat lufthavn kan du være ved Adriaterhavet, inne i et canyon eller over en isbresjø før lunsj. Derfor lønner det seg å leie bil her i stedet for å kjøpe turer.',
-      fromTivat: 'Fra Tivat lufthavn',
+      lede: 'Montenegro er 13 812 km². Fra begge flyplassene kan du være ved Adriaterhavet, inne i et canyon eller over en isbresjø før lunsj. Derfor lønner det seg å leie bil her i stedet for å kjøpe turer.',
+      chooseAirport: 'Velg flyplass',
+      from: { podgorica: 'Fra Podgorica lufthavn', tivat: 'Fra Tivat lufthavn' },
       distance: 'Avstand',
       drive: 'Kjøretid',
+      season: 'Om sommeren må du regne med kø og forsinkelser, særlig langs kysten. Beregn ekstra tid.',
       footnote:
-        'Omtrentlig, i normal trafikk. I juli og august tar kystveien lengre tid — fergen Kamenari–Lepetane sparer omtrent en halvtime mot Herceg Novi.',
+        'Tidene er omtrentlige, uten tett trafikk. Fergen Kamenari–Lepetane sparer omtrent en halvtime mot Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',

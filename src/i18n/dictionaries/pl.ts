@@ -176,12 +176,14 @@ export const pl: Dictionary = {
     distances: {
       eyebrow: 'Kraj jest mały',
       title: 'Cały kraj to jednodniowa wycieczka.',
-      lede: 'Czarnogóra ma 13 812 km². Z parkingu na lotnisku w Tivacie przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
-      fromTivat: 'Z lotniska w Tivacie',
+      lede: 'Czarnogóra ma 13 812 km². Z obu lotnisk przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
+      chooseAirport: 'Wybierz lotnisko',
+      from: { podgorica: 'Z lotniska w Podgoricy', tivat: 'Z lotniska w Tivacie' },
       distance: 'Odległość',
       drive: 'Czas jazdy',
+      season: 'Latem trzeba liczyć się z korkami i opóźnieniami, zwłaszcza na wybrzeżu. Zaplanuj więcej czasu.',
       footnote:
-        'Orientacyjnie, przy normalnym ruchu. W lipcu i sierpniu droga wzdłuż wybrzeża zajmuje więcej czasu — prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
+        'Czasy są orientacyjne, bez dużego ruchu. Prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',

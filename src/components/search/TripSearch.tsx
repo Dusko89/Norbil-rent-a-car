@@ -53,7 +53,15 @@ function SearchForm({ locale, initial }: { locale: Locale; initial: Trip }) {
   const [errors, setErrors] = useState<TripErrors>({})
   const [result, setResult] = useState('')
 
-  const onChange = (field: TripField, value: string) => setValues((old) => ({ ...old, [field]: value }))
+  function onChange(field: TripField, value: string) {
+    setValues((old) => ({ ...old, [field]: value }))
+    if (field !== 'loc') return
+    // The pick-up point goes into the URL at once, so the distance table follows it. The dates wait
+    // for the search button, which checks them first.
+    const trip = readTrip(new URLSearchParams(window.location.search))
+    const query = tripQuery({ ...trip, loc: isPickUpPointId(value) ? value : undefined })
+    window.history.replaceState(null, '', `${pathname}${query}${window.location.hash}`)
+  }
 
   function validate(): { errors: TripErrors; trip?: Required<Trip>; days?: number } {
     const { loc, from, to } = values

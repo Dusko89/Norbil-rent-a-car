@@ -6,7 +6,7 @@
 
 import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
-import type { DestinationId, PickUpPointId } from '@/data/locations'
+import type { DestinationId, DistanceOrigin, PickUpPointId } from '@/data/locations'
 
 type TextItem = { readonly title: string; readonly text: string }
 type QuestionAnswer = { readonly q: string; readonly a: string }
@@ -183,9 +183,13 @@ export type Dictionary = {
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
-      readonly fromTivat: string
+      // Names the two buttons that choose the airport, for screen readers.
+      readonly chooseAirport: string
+      readonly from: Readonly<Record<DistanceOrigin, string>>
       readonly distance: string
       readonly drive: string
+      // The warning about summer traffic, shown more strongly than the footnote.
+      readonly season: string
       readonly footnote: string
     }
     readonly standard: {

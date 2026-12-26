@@ -1,0 +1,69 @@
+.concierge {
+  padding-top: var(--section-y);
+}
+
+/* A postcard: a warm card with the family's signature. The illustration comes in Phase 6. */
+.card {
+  max-width: 760px;
+  padding-block: var(--sp-7);
+  padding-inline: clamp(var(--sp-5), 5vw, var(--sp-8));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.eyebrow {
+  margin: 0 0 var(--sp-2);
+  color: var(--accent);
+  font-size: var(--t-label);
+  font-weight: var(--w-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 var(--sp-4);
+}
+
+.text {
+  max-width: 58ch;
+  margin: 0;
+}
+
+.signature {
+  margin: var(--sp-3) 0 var(--sp-5);
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--title);
+}
+
+.note {
+  max-width: 58ch;
+  margin: 0 0 var(--sp-5);
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-button);
+  background: var(--action);
+  color: var(--reverse);
+  font-weight: var(--w-nav);
+  text-decoration: none;
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

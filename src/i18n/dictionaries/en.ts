@@ -36,6 +36,7 @@ export const en: Dictionary = {
     country: 'Montenegro',
     terms: 'Terms',
     privacy: 'Privacy',
+    reviewOnGoogle: 'Review us on Google',
   },
   legal: {
     englishOnlyNote: null,
@@ -121,6 +122,15 @@ export const en: Dictionary = {
         },
       ],
     },
+    concierge: {
+      eyebrow: 'NORBIL Concierge · Included with your rental',
+      title: 'Ask us where we’d go.',
+      text: 'Tell us where you’re staying and what you feel like doing. We’ll share a few ideas and, if you’d like, help you book. You pay the restaurant, skipper or agency directly.',
+      signature: 'The Drakić family',
+      contactNote: 'Message us anytime for local tips. For urgent help with your rental, call us 24/7.',
+      button: 'Ask us on WhatsApp',
+      whatsappMessage: 'Hi! We would love a few local tips. We are staying in: ',
+    },
     faq: {
       eyebrow: 'Before you book',
       title: 'The questions everyone asks.',
@@ -146,6 +156,22 @@ export const en: Dictionary = {
       payment: {
         q: 'How and when do I pay?',
         a: 'Nothing when you reserve. Card or cash at pick-up, against a contract you have already read.',
+      },
+      cancel: {
+        q: 'Can I cancel?',
+        a: 'Yes, free of charge. You pay nothing in advance, so there is nothing to refund. Just let us know as soon as you can.',
+      },
+      night: {
+        q: 'Can I pick up the car at night?',
+        a: 'Yes, at no extra charge. Give us your flight number and we wait if your flight is late.',
+      },
+      returnElsewhere: {
+        q: 'Can I return the car somewhere else?',
+        a: 'The car goes back to where you collected it. Another return point is free if we agree it in advance.',
+      },
+      minimum: {
+        q: 'What is the shortest rental?',
+        a: (days) => `${days} days.`,
       },
       fuel: {
         q: 'What about fuel?',

@@ -45,6 +45,7 @@ export const pl: Dictionary = {
     country: 'Czarnogóra',
     terms: 'Regulamin',
     privacy: 'Prywatność',
+    reviewOnGoogle: 'Oceń nas w Google',
   },
   legal: {
     englishOnlyNote: 'Ten tekst jest na razie dostępny tylko po angielsku.',
@@ -130,6 +131,15 @@ export const pl: Dictionary = {
         },
       ],
     },
+    concierge: {
+      eyebrow: 'NORBIL Concierge · W cenie wynajmu',
+      title: 'Zapytaj, dokąd my byśmy pojechali.',
+      text: 'Napisz, gdzie się zatrzymujesz i na co masz ochotę. Podzielimy się kilkoma pomysłami, a jeśli chcesz, pomożemy zarezerwować. Restauracji, skiperowi lub biuru płacisz bezpośrednio.',
+      signature: 'Rodzina Drakić',
+      contactNote: 'Pisz do nas o każdej porze po lokalne wskazówki. W pilnej sprawie dotyczącej wynajmu dzwoń do nas 24/7.',
+      button: 'Zapytaj na WhatsAppie',
+      whatsappMessage: 'Dzień dobry! Prosimy o kilka lokalnych wskazówek. Zatrzymujemy się w: ',
+    },
     faq: {
       eyebrow: 'Przed rezerwacją',
       title: 'Pytania, które zadaje każdy.',
@@ -155,6 +165,22 @@ export const pl: Dictionary = {
       payment: {
         q: 'Jak i kiedy płacę?',
         a: 'Nic przy rezerwacji. Kartą lub gotówką przy odbiorze, na podstawie umowy, którą już przeczytałeś.',
+      },
+      cancel: {
+        q: 'Czy mogę zrezygnować?',
+        a: 'Tak, bez opłat. Nic nie płacisz z góry, więc nie ma czego zwracać. Daj nam znać jak najszybciej.',
+      },
+      night: {
+        q: 'Czy mogę odebrać samochód w nocy?',
+        a: 'Tak, bez dodatkowej opłaty. Podaj numer lotu, a poczekamy, jeśli samolot się spóźni.',
+      },
+      returnElsewhere: {
+        q: 'Czy mogę zwrócić samochód w innym miejscu?',
+        a: 'Samochód zwracasz w miejscu odbioru. Inne miejsce zwrotu jest bezpłatne, jeśli uzgodnimy je wcześniej.',
+      },
+      minimum: {
+        q: 'Jaki jest najkrótszy okres wynajmu?',
+        a: (days) => `${days} dni.`,
       },
       fuel: {
         q: 'A paliwo?',

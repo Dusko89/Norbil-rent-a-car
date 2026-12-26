@@ -1,7 +1,7 @@
 import Image from 'next/image'
 
 import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
-import { company, contact } from '@/data/company'
+import { company, contact, reviewProfiles } from '@/data/company'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { getDictionary } from '@/i18n'
 import styles from './Footer.module.css'
@@ -18,6 +18,9 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className={styles.signature} lang="en">
             {company.signature}
           </p>
+          <a className={styles.review} href={reviewProfiles.google} rel="noopener noreferrer" target="_blank">
+            {t.footer.reviewOnGoogle}
+          </a>
         </div>
 
         <section aria-labelledby="footer-contact">

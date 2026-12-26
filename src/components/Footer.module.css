@@ -79,6 +79,14 @@
   list-style: none;
 }
 
+/* Opens Google's review form for NORBIL in a new tab. */
+.review {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  padding-block: var(--sp-1);
+  font-weight: var(--w-nav);
+}
+
 /* Comfortable touch target (WCAG 2.5.8) without changing the look. */
 .legalLinks a {
   display: inline-block;

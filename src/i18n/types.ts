@@ -48,6 +48,7 @@ export type Dictionary = {
     readonly country: string
     readonly terms: string
     readonly privacy: string
+    readonly reviewOnGoogle: string
   }
   readonly legal: {
     // Shown above Terms and Privacy on the language versions while those texts are only in
@@ -117,6 +118,15 @@ export type Dictionary = {
       readonly lede: string
       readonly items: readonly [TextItem, TextItem, TextItem, TextItem]
     }
+    readonly concierge: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly text: string
+      readonly signature: string
+      readonly contactNote: string
+      readonly button: string
+      readonly whatsappMessage: string
+    }
     readonly faq: {
       readonly eyebrow: string
       readonly title: string
@@ -127,6 +137,10 @@ export type Dictionary = {
       readonly excess: { readonly q: string; readonly a: (min: string, max: string) => string }
       readonly licence: QuestionAnswer
       readonly payment: QuestionAnswer
+      readonly cancel: QuestionAnswer
+      readonly night: QuestionAnswer
+      readonly returnElsewhere: QuestionAnswer
+      readonly minimum: { readonly q: string; readonly a: (days: number) => string }
       readonly fuel: QuestionAnswer
     }
   }

@@ -37,6 +37,7 @@ export const no: Dictionary = {
     country: 'Montenegro',
     terms: 'Vilkår',
     privacy: 'Personvern',
+    reviewOnGoogle: 'Gi oss en anmeldelse på Google',
   },
   legal: {
     englishOnlyNote: 'Denne teksten finnes foreløpig bare på engelsk.',
@@ -122,6 +123,15 @@ export const no: Dictionary = {
         },
       ],
     },
+    concierge: {
+      eyebrow: 'NORBIL Concierge · Inkludert i leien',
+      title: 'Spør oss hvor vi ville dratt.',
+      text: 'Fortell oss hvor dere bor og hva dere har lyst til å gjøre. Vi deler noen ideer og hjelper gjerne med å bestille. Restauranten, skipperen eller byrået betaler du direkte.',
+      signature: 'Familien Drakić',
+      contactNote: 'Send oss en melding når som helst for lokale tips. Trenger du rask hjelp med leiebilen, ring oss døgnet rundt.',
+      button: 'Spør oss på WhatsApp',
+      whatsappMessage: 'Hei! Vi vil gjerne ha noen lokale tips. Vi bor i: ',
+    },
     faq: {
       eyebrow: 'Før du bestiller',
       title: 'Spørsmålene alle stiller.',
@@ -147,6 +157,22 @@ export const no: Dictionary = {
       payment: {
         q: 'Hvordan og når betaler jeg?',
         a: 'Ingenting når du reserverer. Kort eller kontant ved henting, mot en kontrakt du allerede har lest.',
+      },
+      cancel: {
+        q: 'Kan jeg avbestille?',
+        a: 'Ja, kostnadsfritt. Du betaler ingenting på forhånd, så det er ingenting å refundere. Gi oss beskjed så snart du kan.',
+      },
+      night: {
+        q: 'Kan jeg hente bilen om natten?',
+        a: 'Ja, uten ekstra kostnad. Gi oss flightnummeret ditt, så venter vi hvis flyet er forsinket.',
+      },
+      returnElsewhere: {
+        q: 'Kan jeg levere bilen et annet sted?',
+        a: 'Bilen leveres tilbake der du hentet den. Et annet leveringssted er gratis hvis vi avtaler det på forhånd.',
+      },
+      minimum: {
+        q: 'Hva er korteste leieperiode?',
+        a: (days) => `${days} dager.`,
       },
       fuel: {
         q: 'Hva med drivstoff?',

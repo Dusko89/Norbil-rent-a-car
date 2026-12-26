@@ -1,6 +1,8 @@
 // Website & Reservation Terms, copied word for word from the live site (src/pages/Terms.jsx on main).
 // It stays in English on every language version until a native speaker has reviewed a translation.
 // Do not edit the wording here without Dusko's approval: it is a legal text.
+// Amended with his approval on 26 December 2026: no deposit, free cancellation, free night pick-up,
+// return elsewhere by arrangement, two-day minimum and the replacement rule.
 
 import { localizedPath, type Locale } from '@/i18n/locales'
 import styles from './Legal.module.css'
@@ -9,7 +11,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
   return (
     <>
       <h1 className={styles.title}>Website &amp; Reservation Terms</h1>
-      <p className={styles.updated}>Last updated: 21 December 2026</p>
+      <p className={styles.updated}>Last updated: 26 December 2026</p>
 
       <p className={styles.lede}>
           These Website &amp; Reservation Terms govern the use of the NORBIL website and the
@@ -41,7 +43,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           A reservation becomes binding only after NORBIL has provided a clear written
           confirmation or offer containing the relevant rental details and the customer has
           accepted the offer in the manner requested by NORBIL, including payment of any
-          required reservation payment or deposit where applicable.
+          required reservation payment where applicable.
       </p>
       <p>
           An automated &quot;request received&quot; email or website confirmation does not constitute
@@ -58,6 +60,11 @@ export function TermsContent({ locale }: { locale: Locale }) {
       <p>
           Until the reservation has been expressly confirmed, NORBIL is under no obligation to
           hold a vehicle for the requested dates.
+      </p>
+      <p>
+          The minimum rental period is two days. The vehicle is returned to the pick-up location
+          unless a different return location has been agreed in advance; an agreed different
+          return location carries no extra charge.
       </p>
 
       <h2 className={styles.h2}>4. Prices Shown on the Website</h2>
@@ -94,7 +101,9 @@ export function TermsContent({ locale }: { locale: Locale }) {
       <p>
           If the confirmed vehicle becomes unavailable due to breakdown, accident, late return by
           a previous customer or another circumstance outside NORBIL&apos;s reasonable control, NORBIL
-          may offer a reasonably equivalent or higher vehicle category where available.
+          may offer a vehicle of the same or a higher category, with the same type of
+          transmission and at least the same number of seats. Luggage space is checked with the
+          customer separately.
       </p>
       <p>
           If an appropriate replacement cannot be provided, the customer will be entitled to the
@@ -132,31 +141,30 @@ export function TermsContent({ locale }: { locale: Locale }) {
           travel plans change.
       </p>
       <p>
-          Any specific rules concerning delayed arrivals, out-of-hours pickup or additional
-          charges will be communicated as part of the reservation where applicable.
+          Pick-up at night or outside normal hours carries no extra charge. Any other specific
+          rules concerning delayed arrivals will be communicated as part of the reservation where
+          applicable.
       </p>
 
-      <h2 className={styles.h2}>8. Payment and Security Deposit</h2>
+      <h2 className={styles.h2}>8. Payment; No Security Deposit</h2>
       <p>
-          Any advance payment, rental payment, security deposit, payment method or card
-          requirement will be communicated to the customer before the reservation becomes binding.
+          Any advance payment, rental payment, payment method or card requirement will be
+          communicated to the customer before the reservation becomes binding.
       </p>
       <p>
-          NORBIL will not charge an undisclosed security deposit or mandatory fee that has not
-          been communicated as part of the applicable reservation or rental terms.
+          NORBIL will not charge a mandatory fee that has not been communicated as part of the
+          applicable reservation or rental terms.
       </p>
-      <p>No security deposit is required for any vehicle.</p>
+      <p>
+          No security deposit is required for any vehicle, including vehicles provided by partner
+          fleets.
+      </p>
 
       <h2 className={styles.h2}>9. Cancellation and No-Show Conditions</h2>
       <p>
-          Cancellation and no-show conditions applicable to a reservation will be communicated
-          before the reservation becomes binding and included in the written booking confirmation.
-      </p>
-      <p>The customer should review those conditions carefully before accepting the reservation.</p>
-      <p>
-          If no special cancellation condition has been specified, any cancellation will be
-          handled in accordance with applicable mandatory law and the agreement reached between
-          NORBIL and the customer.
+          A reservation can be cancelled free of charge. NORBIL does not take payment in advance,
+          so no cancellation fee applies. Please let us know as soon as possible if your plans
+          change.
       </p>
 
       <h2 className={styles.h2}>10. Statutory Withdrawal Rights</h2>
@@ -182,7 +190,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
       <p>
           That rental agreement may contain additional conditions relating to matters including
           authorised drivers, permitted use, territorial restrictions, cross-border travel,
-          insurance, excess and deductible amounts, security deposits, fuel, mileage, traffic
+          insurance, excess and deductible amounts, fuel, mileage, traffic
           offences, parking charges, damage, accidents, breakdowns, roadside assistance, loss of
           keys or documents, smoking, cleaning, late return and other matters directly related to
           the possession and use of the vehicle.

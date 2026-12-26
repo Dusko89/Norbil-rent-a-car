@@ -1,5 +1,5 @@
 // Places: where a guest can pick up a car, and how far the main sights are.
-// Names and notes are in labels.ts, keyed by id.
+// Names and notes are in the dictionaries (src/i18n/dictionaries), keyed by id.
 
 // --- Pick-up points ---------------------------------------------------------
 // The ids are used in links (?loc=tivat), so keep them as they are.
@@ -57,7 +57,7 @@ export const DESTINATION_IDS = [
 export type DestinationId = (typeof DESTINATION_IDS)[number]
 
 // --- Distances --------------------------------------------------------------
-// Approximate, in normal traffic. Stored as numbers; labels.ts formats the drive time.
+// Approximate, in normal traffic. Stored as numbers; src/i18n/format.ts formats the drive time.
 // Later: a D1 table `distances` with (from, to) as the primary key.
 
 export type Distance = {

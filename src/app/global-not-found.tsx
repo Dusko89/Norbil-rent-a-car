@@ -4,7 +4,7 @@ import '@/styles/tokens.css'
 import '@/styles/global.css'
 import { dmSans, manrope } from '@/app/fonts'
 import { LOCALES, localeConfig, localizedPath } from '@/i18n/locales'
-import { ui } from '@/i18n/ui'
+import { getDictionary } from '@/i18n'
 
 // The 404 page for URLs that match no route at all. The site has three root layouts
 // (EN, NO, PL), so there is no single layout to build a 404 from; this file brings its own.
@@ -28,9 +28,9 @@ export default function GlobalNotFound() {
             const Heading = index === 0 ? 'h1' : 'h2'
             return (
               <section key={locale} lang={localeConfig[locale].htmlLang}>
-                <Heading style={{ fontSize: 'var(--t-h3)' }}>{ui[locale].notFoundTitle}</Heading>
+                <Heading style={{ fontSize: 'var(--t-h3)' }}>{getDictionary(locale).notFound.title}</Heading>
                 <p>
-                  <a href={localizedPath(locale, '/')}>{ui[locale].backHome}</a>
+                  <a href={localizedPath(locale, '/')}>{getDictionary(locale).notFound.backHome}</a>
                 </p>
               </section>
             )

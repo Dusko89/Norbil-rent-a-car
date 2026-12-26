@@ -6,7 +6,7 @@ import { caveat, dmSans, manrope } from '@/app/fonts'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { localeConfig, type Locale } from '@/i18n/locales'
-import { ui } from '@/i18n/ui'
+import { getDictionary } from '@/i18n'
 
 // The <html> and <body> shared by the three root layouts (EN, NO, PL).
 // Each language has its own root layout so <html lang> is correct in the raw HTML,
@@ -19,7 +19,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
     >
       <body>
         <a className="skip-link" href="#main">
-          {ui[locale].skipToContent}
+          {getDictionary(locale).a11y.skipToContent}
         </a>
         <Header locale={locale} />
         <main id="main" tabIndex={-1}>

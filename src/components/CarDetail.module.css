@@ -17,6 +17,14 @@
   gap: var(--sp-3);
 }
 
+.eyebrow {
+  color: var(--accent);
+  font-size: var(--t-label);
+  font-weight: var(--w-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .text h1 {
   font-size: var(--t-h2);
 }

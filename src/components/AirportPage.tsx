@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { JsonLd } from '@/components/JsonLd'
 import { DistanceList } from '@/components/home/DistanceList'
 import { QuestionList } from '@/components/home/Faq'
 import { CarGrid } from '@/components/home/Fleet'
@@ -15,6 +16,7 @@ import { formatEuro } from '@/i18n/format'
 import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
 import { todayInMontenegro } from '@/lib/dates'
 import { lowestPricePerDay } from '@/lib/quote'
+import { breadcrumbData } from '@/lib/structuredData'
 import styles from './AirportPage.module.css'
 
 type Props = { locale: Locale; airportId: AirportId }
@@ -45,6 +47,7 @@ export function AirportPage({ locale, airportId }: Props) {
 
   return (
     <>
+      <JsonLd data={breadcrumbData(locale, airport.path, t.linkText)} />
       <section className={heroStyles.hero} aria-labelledby="airport-title">
         <HeroPhoto alt={getDictionary(locale).home.hero.imageAlt} />
         <div className={`wrap ${heroStyles.content}`}>

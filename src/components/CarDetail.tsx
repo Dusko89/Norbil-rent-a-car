@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
+import { JsonLd } from '@/components/JsonLd'
 import { RequestPanel } from '@/components/car/RequestPanel'
 import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
@@ -9,6 +10,7 @@ import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
 import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
+import { breadcrumbData } from '@/lib/structuredData'
 import styles from './CarDetail.module.css'
 
 // The car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
@@ -44,6 +46,7 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
 
   return (
     <article className={styles.page}>
+      <JsonLd data={breadcrumbData(locale, `/cars/${car.id}`, formatCarName(locale, car))} />
       <div className={`wrap ${styles.top}`}>
         <TripLink className={styles.back} href={localizedPath(locale, '/')} hash="#fleet">
           ← {page.backToCars}

@@ -1,4 +1,5 @@
-// Privacy Policy, copied word for word from the live site (src/pages/Privacy.jsx on main).
+// Privacy Policy. Copied from the live site (src/pages/Privacy.jsx on main), except sections 6, 7,
+// 8 and 11, which describe the new form: Resend and Cloudflare Turnstile instead of Formspree.
 // It stays in English on every language version until a native speaker has reviewed a translation.
 // Do not edit the wording here without Dusko's approval: it is a legal text.
 
@@ -8,7 +9,7 @@ export function PrivacyContent() {
   return (
     <>
       <h1 className={styles.title}>Privacy Policy</h1>
-      <p className={styles.updated}>Last updated: 10 September 2026</p>
+      <p className={styles.updated}>Last updated: 26 December 2026</p>
 
       <p className={styles.lede}>
           NORBIL DOO respects your privacy and is committed to protecting your personal
@@ -117,15 +118,29 @@ export function PrivacyContent() {
       </p>
       <p>
           Our service providers may include website hosting and infrastructure providers, email
-          providers and form-processing services.
+          providers and security services.
       </p>
       <p>
-          Our website currently uses Formspree, Inc. to receive and process website form
-          submissions on our behalf.
+          Requests sent through our website form are delivered by email using Resend,
+          a service of Plus Five Five, Inc. in the United States. Resend acts as our
+          processor. It processes the content of your request and the confirmation
+          email we send to you.
       </p>
       <p>
-          Formspree acts as a service provider and processor for form submission data and may
-          process personal data in the United States and other jurisdictions in which it operates.
+          Our website is hosted by Cloudflare, Inc. in the United States, which also
+          forwards the email sent to our address.
+      </p>
+      <p>
+          The request form is protected by Cloudflare Turnstile, which checks that the
+          form is sent by a person and not by an automated program. Turnstile
+          processes technical information such as your IP address, browser type and
+          details of the connection. Cloudflare does this on our behalf and also uses
+          this information, as an independent controller, to improve its bot
+          detection. More information is available in the{" "}
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer">
+            Turnstile Privacy Addendum
+          </a>
+          .
       </p>
       <p>
           We may also disclose information to professional advisers, insurers, competent public
@@ -141,13 +156,13 @@ export function PrivacyContent() {
           adequacy decision, appropriate transfer safeguards are used where required.
       </p>
       <p>
-          Form submission data is processed by Formspree, Inc. in the United States. We rely on
-          the transfer safeguards Formspree applies under its own terms and privacy policy. We
-          keep these arrangements under review and will update this Privacy Policy if they change.
-      </p>
-      <p>
-          Further information regarding Formspree&apos;s privacy and security practices is available
-          through Formspree&apos;s own privacy and security documentation.
+          Form submission data is processed by Resend. The emails are sent from
+          Ireland, but Resend stores their content and delivery records in the United
+          States. Cloudflare may also process technical information in the United
+          States. We rely on the transfer safeguards in their data processing
+          agreements, which include the European Commission&apos;s Standard Contractual
+          Clauses. We keep these arrangements under review and will update this
+          Privacy Policy if they change.
       </p>
 
       <h2 className={styles.h2}>8. How Long We Keep Personal Data</h2>
@@ -163,8 +178,9 @@ export function PrivacyContent() {
           tax, insurance, dispute-resolution or other legal purposes.
       </p>
       <p>
-          Submissions sent through the website form are retained in our Formspree account and
-          deleted by us when they are no longer required, within the retention period described above.
+          Emails sent through the website form are stored by Resend for 30 days. The
+          copies we receive in our mailbox are deleted when they are no longer
+          required, within the retention period described above.
       </p>
       <p>
           When information is no longer required for the purpose for which it was collected, and
@@ -228,8 +244,13 @@ export function PrivacyContent() {
       </p>
       <p>
           Limited technical information may nevertheless be processed automatically by our
-          hosting, security or form-processing providers in order to deliver and protect their
+          hosting, security or email providers in order to deliver and protect their
           services.
+      </p>
+      <p>
+          The security check on the request form (Cloudflare Turnstile) loads only
+          when you start to fill in your details, or send the form. We use it only to
+          protect the form against automated abuse.
       </p>
       <p>
           If we introduce analytics, advertising technologies or other non-essential cookies in

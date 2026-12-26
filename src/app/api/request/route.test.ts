@@ -5,6 +5,9 @@ import { POST } from './route'
 
 // Nothing leaves the computer: fetch is replaced, and the key is invented.
 const resend = vi.fn<typeof fetch>()
+const turnstile = vi.fn<typeof fetch>()
+const fakeFetch: typeof fetch = (url, init) =>
+  String(url).startsWith('https://challenges.cloudflare.com/') ? turnstile(url, init) : resend(url, init)
 const log = vi.spyOn(console, 'error')
 
 const today = todayInMontenegro()
@@ -25,6 +28,7 @@ const valid = {
   message: '',
   consent: true,
   website: '',
+  turnstileToken: 'test-token',
 }
 
 function send(body: unknown, headers: Record<string, string> = {}) {
@@ -50,8 +54,10 @@ const sentEmails = () =>
   }))
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', resend)
+  vi.stubGlobal('fetch', fakeFetch)
   vi.stubEnv('RESEND_API_KEY', 'test-key')
+  vi.stubEnv('TURNSTILE_SECRET_KEY', 'test-secret')
+  turnstile.mockReset().mockImplementation(async () => Response.json({ success: true }))
   resend.mockReset().mockImplementation(async () => Response.json({ id: 'test' }))
   log.mockReset()
 })
@@ -95,6 +101,33 @@ describe('POST /api/request', () => {
     expect(resend).not.toHaveBeenCalled()
   })
 
+  it('asks Cloudflare whether the token is real before it sends anything', async () => {
+    await send(valid)
+    const [url, init] = turnstile.mock.calls[0] ?? []
+    expect(url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify')
+    expect(JSON.parse(String(init?.body))).toEqual({ secret: 'test-secret', response: 'test-token' })
+  })
+
+  it('sends nothing when the token is missing, refused or cannot be checked', async () => {
+    expect((await send({ ...valid, turnstileToken: undefined })).status).toBe(403)
+    expect((await send({ ...valid, turnstileToken: 'a'.repeat(2049) })).status).toBe(403)
+    expect(turnstile).not.toHaveBeenCalled()
+
+    turnstile.mockResolvedValueOnce(Response.json({ success: false, 'error-codes': ['timeout-or-duplicate'] }))
+    expect((await send(valid)).status).toBe(403)
+    turnstile.mockRejectedValueOnce(new Error('offline'))
+    expect((await send(valid)).status).toBe(403)
+    vi.stubEnv('TURNSTILE_SECRET_KEY', '')
+    expect((await send(valid)).status).toBe(403)
+    expect(resend).not.toHaveBeenCalled()
+  })
+
+  // A token works once, so it must survive a typing mistake that only the server found.
+  it('does not use up the token when a field is wrong', async () => {
+    await send({ ...valid, email: 'guest' })
+    expect(turnstile).not.toHaveBeenCalled()
+  })
+
   it('refuses a filled trap field, broken JSON, other content types and large bodies', async () => {
     expect((await send({ ...valid, website: 'https://example.com' })).status).toBe(400)
     expect((await send('{')).status).toBe(400)
@@ -129,7 +162,7 @@ describe('POST /api/request', () => {
     expect(log).toHaveBeenCalled()
     const logged = JSON.stringify(log.mock.calls)
     expect(logged).toContain('validation_error')
-    for (const secret of ['guest@example.com', 'Test Guest', '000 00 000', 'test-key']) {
+    for (const secret of ['guest@example.com', 'Test Guest', '000 00 000', 'test-key', 'test-secret', 'test-token']) {
       expect(logged).not.toContain(secret)
     }
   })

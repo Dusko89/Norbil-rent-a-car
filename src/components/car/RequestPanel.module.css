@@ -155,6 +155,23 @@
   outline: 2px solid var(--error);
 }
 
+.guest {
+  display: grid;
+  gap: inherit;
+}
+
+/* Turnstile takes no space until it needs the guest to click. */
+.check {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.checkText {
+  margin: 0;
+  font-weight: var(--w-strong);
+}
+
 .send {
   display: grid;
 }

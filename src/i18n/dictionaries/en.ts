@@ -100,6 +100,7 @@ export const en: Dictionary = {
       terms: 'Website & Reservation Terms',
       after: ', and I understand that sending this request does not create a confirmed reservation.',
     },
+    securityCheck: 'Please complete this short security check.',
     submit: 'Send request',
     sending: 'Sending…',
     note: 'This is a request, not a booking. We check availability and reply, usually within the hour, with the final price and booking details.',

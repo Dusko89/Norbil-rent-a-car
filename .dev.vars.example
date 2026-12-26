@@ -1,0 +1,12 @@
+# Secrets for running the site on your own computer with "npm run cf:preview".
+# Copy this file to .dev.vars and fill in the values there. .dev.vars is never committed.
+#
+# Do not put secrets in .env or .env.local: the Cloudflare build copies those files into the
+# Worker's code. On Cloudflare the same names are Worker secrets.
+
+# Resend: a key with "Sending access" for norbil.me only.
+RESEND_API_KEY=
+
+# Turnstile secret key. On your own computer use Cloudflare's public test key, which accepts the
+# test widget shown on localhost.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

@@ -109,6 +109,7 @@ export const pl: Dictionary = {
       terms: 'regulaminu',
       after: ' oraz rozumiem, że wysłanie zapytania nie oznacza potwierdzonej rezerwacji.',
     },
+    securityCheck: 'Dokończ tę krótką weryfikację.',
     submit: 'Wyślij zapytanie',
     sending: 'Wysyłanie…',
     note: 'To zapytanie, a nie rezerwacja. Sprawdzimy dostępność i odpowiemy, zwykle w ciągu godziny, podając ostateczną cenę i szczegóły.',

@@ -6,6 +6,7 @@ import { guestEmail, ownerEmail } from '@/emails/requestEmails'
 import { todayInMontenegro } from '@/lib/dates'
 import { parseRentalRequest } from '@/lib/request'
 import { sendEmail } from '@/lib/resend'
+import { isHuman } from '@/lib/turnstile'
 
 // The longest valid request, with every character of the message escaped, stays below this.
 const MAX_BODY_BYTES = 20_000
@@ -27,6 +28,9 @@ export async function POST(httpRequest: Request): Promise<Response> {
 
   const result = parseRentalRequest(body, todayInMontenegro())
   if (!result.ok) return Response.json({ ok: false, errors: result.errors }, { status: 422 })
+
+  // After the fields, because a token works only once: a typing mistake must not use it up.
+  if (!(await isHuman('turnstileToken' in body ? body.turnstileToken : undefined))) return fail(403)
 
   const { request } = result
   const id = await fingerprint(request)

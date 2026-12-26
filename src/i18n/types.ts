@@ -116,6 +116,8 @@ export type Dictionary = {
       readonly terms: string
       readonly after: string
     }
+    // Shown only when Turnstile asks the guest to tick its box.
+    readonly securityCheck: string
     readonly submit: string
     readonly sending: string
     readonly note: string

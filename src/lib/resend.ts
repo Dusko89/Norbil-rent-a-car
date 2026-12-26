@@ -5,8 +5,8 @@ import { company, contact } from '@/data/company'
 import type { Email } from '@/emails/layout'
 
 const RESEND_URL = 'https://api.resend.com/emails'
-// Two emails must fit in the 15 seconds the form waits.
-const TIMEOUT_MS = 6_000
+// The form waits 15 seconds: up to 4 for Turnstile, then two emails.
+const TIMEOUT_MS = 5_000
 
 type Message = {
   readonly to: string

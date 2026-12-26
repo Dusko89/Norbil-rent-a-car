@@ -28,6 +28,7 @@ import type { RequestErrorCode, RequestErrors, RequestField } from '@/lib/reques
 import { readTrip, tripQuery, type Trip } from '@/lib/trip'
 import { Field, GuestFields } from './GuestFields'
 import { PriceSummary } from './PriceSummary'
+import { Turnstile } from './Turnstile'
 import styles from './RequestPanel.module.css'
 
 // The panel on a car page: dates, times, cover and extras with the estimated total, then the
@@ -53,6 +54,7 @@ function PanelFromUrl({ locale, car }: { locale: Locale; car: Car }) {
 
 const REQUEST_URL = '/api/request'
 const SEND_TIMEOUT_MS = 15_000
+const HUMAN_CHECK_TIMEOUT_MS = 30_000
 
 // The order on the page, so focus goes to the first wrong field.
 const FIELD_ORDER: readonly RequestField[] = [
@@ -82,12 +84,29 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
   const [extraIds, setExtraIds] = useState<readonly ExtraId[]>([])
   const [guest, setGuest] = useState<GuestValues>(NO_GUEST)
   const [codes, setCodes] = useState<RequestErrors>({})
-  const [status, setStatus] = useState<'editing' | 'sending' | 'sent' | 'failed'>('editing')
+  const [status, setStatus] = useState<'editing' | 'checking' | 'sending' | 'sent' | 'failed'>('editing')
+  const isBusy = status === 'checking' || status === 'sending'
+
+  // Turnstile loads when the guest starts on their details, not for everyone who looks at a car.
+  const [needsCheck, setNeedsCheck] = useState(false)
+  const [checkIsInteractive, setCheckIsInteractive] = useState(false)
+  // A token works once; a new attempt gives the widget a new key, which fetches a fresh token.
+  const [attempt, setAttempt] = useState(0)
+  const token = useRef<string | undefined>(undefined)
+  const checkFailed = useRef(false)
 
   // The form is replaced by the answer, so move focus there; otherwise it would be lost.
   useEffect(() => {
     if (status === 'sent') sentTitle.current?.focus()
   }, [status])
+
+  // "Send" was pressed before the token arrived. Do not leave the guest waiting for ever, but
+  // never interrupt someone who is busy with the check.
+  useEffect(() => {
+    if (status !== 'checking' || checkIsInteractive) return
+    const timer = setTimeout(() => setStatus('failed'), HUMAN_CHECK_TIMEOUT_MS)
+    return () => clearTimeout(timer)
+  }, [status, checkIsInteractive])
 
   const clearError = (field: RequestField) => setCodes((old) => ({ ...old, [field]: undefined }))
 
@@ -161,17 +180,60 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
     return first !== undefined
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (status === 'sending' || showErrors(check())) return
+    if (isBusy || showErrors(check())) return
+    setNeedsCheck(true)
+    if (token.current) {
+      void send(token.current)
+      return
+    }
+    // For example a lost connection when the script should have loaded: try again now.
+    if (checkFailed.current) newToken()
+    setStatus('checking')
+  }
 
-    const website = new FormData(event.currentTarget).get('website')
+  function onToken(next: string | undefined) {
+    token.current = next
+    if (next && status === 'checking') void send(next)
+  }
+
+  function onCheckError() {
+    token.current = undefined
+    checkFailed.current = true
+    if (status === 'checking') fail()
+  }
+
+  function newToken() {
+    token.current = undefined
+    checkFailed.current = false
+    setCheckIsInteractive(false)
+    setAttempt((old) => old + 1)
+  }
+
+  function fail() {
+    setStatus('failed')
+    newToken()
+  }
+
+  async function send(turnstileToken: string) {
+    const website = form.current ? new FormData(form.current).get('website') : ''
     setStatus('sending')
     try {
       const response = await fetch(REQUEST_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ locale, carId: car.id, ...trip, ...times, extraIds, fullCoverage, ...guest, website }),
+        body: JSON.stringify({
+          locale,
+          carId: car.id,
+          ...trip,
+          ...times,
+          extraIds,
+          fullCoverage,
+          ...guest,
+          website,
+          turnstileToken,
+        }),
         signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       })
       if (response.ok) {
@@ -181,10 +243,13 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
       }
       // 422: the server found something this check did not.
       const answer = response.status === 422 ? ((await response.json()) as { errors?: RequestErrors }) : {}
-      setStatus(showErrors(answer.errors ?? {}) ? 'editing' : 'failed')
+      if (showErrors(answer.errors ?? {})) {
+        setStatus('editing')
+        newToken()
+      } else fail()
     } catch {
       // Offline, a timeout or an unreadable answer. Nothing is logged: it could hold personal data.
-      setStatus('failed')
+      fail()
     }
   }
 
@@ -307,11 +372,27 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <GuestFields locale={locale} t={t} values={guest} errors={guestErrors} onChange={onGuestChange} />
+      <div className={styles.guest} onFocus={() => setNeedsCheck(true)}>
+        <GuestFields locale={locale} t={t} values={guest} errors={guestErrors} onChange={onGuestChange} />
+      </div>
 
       <div className={styles.send}>
-        <button className={styles.submit} type="submit" disabled={!today || status === 'sending'}>
-          {status === 'sending' ? r.sending : r.submit}
+        {needsCheck && (
+          <div className={checkIsInteractive ? styles.check : undefined}>
+            <p role="status" className={styles.checkText}>
+              {checkIsInteractive && r.securityCheck}
+            </p>
+            <Turnstile
+              key={attempt}
+              locale={locale}
+              onToken={onToken}
+              onError={onCheckError}
+              onInteractive={setCheckIsInteractive}
+            />
+          </div>
+        )}
+        <button className={styles.submit} type="submit" disabled={!today || isBusy}>
+          {isBusy ? r.sending : r.submit}
         </button>
         {/* Always in the page, so screen readers announce the text when it appears. */}
         <p role="alert" className={styles.failed}>

@@ -101,6 +101,7 @@ export const no: Dictionary = {
       terms: 'vilkårene',
       after: ', og jeg forstår at forespørselen ikke er en bekreftet reservasjon.',
     },
+    securityCheck: 'Fullfør denne korte sikkerhetssjekken.',
     submit: 'Send forespørsel',
     sending: 'Sender …',
     note: 'Dette er en forespørsel, ikke en bestilling. Vi sjekker om bilen er ledig og svarer, som regel innen en time, med endelig pris og detaljer.',

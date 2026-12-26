@@ -38,15 +38,21 @@ export function Faq({ locale }: { locale: Locale }) {
           <h2 id="faq-title">{faq.title}</h2>
           <p className={styles.lede}>{faq.lede}</p>
         </div>
-        <dl className={styles.list}>
-          {items.map((item) => (
-            <div key={item.q} className={styles.row}>
-              <dt>{item.q}</dt>
-              <dd>{item.a}</dd>
-            </div>
-          ))}
-        </dl>
+        <QuestionList items={items} />
       </div>
     </section>
+  )
+}
+
+export function QuestionList({ items }: { items: readonly { readonly q: string; readonly a: string }[] }) {
+  return (
+    <dl className={styles.list}>
+      {items.map((item) => (
+        <div key={item.q} className={styles.row}>
+          <dt>{item.q}</dt>
+          <dd>{item.a}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

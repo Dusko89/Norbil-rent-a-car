@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { getCarById, type Car } from '@/data/cars'
 import type { Promotion, Season } from '@/data/pricing'
-import { quote } from './quote'
+import { lowestPricePerDay, quote } from './quote'
 
 function car(id: string): Car {
   const found = getCarById(id)
@@ -168,3 +168,24 @@ describe('quote with pick-up and return times', () => {
   })
 })
 
+
+describe('lowestPricePerDay: the "from" price', () => {
+  const season = (startDate: Season['startDate'], endDate: Season['endDate'], price: number): Season => ({
+    id: startDate,
+    name: 'Test',
+    startDate,
+    endDate,
+    pricePerDay: { 'volkswagen-up': price },
+  })
+
+  it('is the cheapest car on its cheapest day', () => {
+    expect(lowestPricePerDay('2027-01-01', noRules)).toBe(30)
+    const rules = { seasons: [season('2027-02-01', '2027-03-01', 25)], promotions: [] }
+    expect(lowestPricePerDay('2027-01-01', rules)).toBe(25)
+  })
+
+  it('ignores a cheap season that is over', () => {
+    const rules = { seasons: [season('2027-02-01', '2027-03-01', 25)], promotions: [] }
+    expect(lowestPricePerDay('2027-03-02', rules)).toBe(30)
+  })
+})

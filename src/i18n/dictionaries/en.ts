@@ -214,7 +214,7 @@ export const en: Dictionary = {
       title: 'The questions everyone asks.',
       lede: 'Everything worth knowing before you book. Still unsure about something? Just ask.',
       border: {
-        q: 'Can I drive into Albania, Bosnia or Croatia?',
+        q: 'Can I drive into Albania, Bosnia, Croatia or Serbia?',
         a: (fee) =>
           `Yes. Tell us when you book: crossing a border needs a signed paper contract with our stamp and a green card, which we prepare before handover. Cross-border fee: ${fee}, once per rental.`,
       },

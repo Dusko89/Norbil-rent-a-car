@@ -3,11 +3,11 @@
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
 
-import { DISTANCE_ORIGINS, distanceOriginFor, getDistancesFrom, type DistanceOrigin } from '@/data/locations'
+import { DISTANCE_ORIGINS, distanceOriginFor, type DistanceOrigin } from '@/data/locations'
 import { getDictionary } from '@/i18n'
-import { formatDriveTime } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
 import { readTrip } from '@/lib/trip'
+import { DistanceList } from './DistanceList'
 import styles from './Distances.module.css'
 
 // Place names, the same in every language. The table heading says "From … airport" in full.
@@ -41,8 +41,7 @@ function BoardFromUrl({ locale }: { locale: Locale }) {
 type BoardProps = { locale: Locale; from: DistanceOrigin; onChoose?: (from: DistanceOrigin) => void }
 
 function Board({ locale, from, onChoose }: BoardProps) {
-  const t = getDictionary(locale)
-  const d = t.home.distances
+  const d = getDictionary(locale).home.distances
 
   return (
     <div className={styles.board}>
@@ -60,33 +59,7 @@ function Board({ locale, from, onChoose }: BoardProps) {
         ))}
       </div>
 
-      <table className={styles.table}>
-        <caption className="visually-hidden">{d.from[from]}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{d.from[from]}</th>
-            <th scope="col">{d.distance}</th>
-            <th scope="col">{d.drive}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {getDistancesFrom(from).map((row) => {
-            const place = t.destinations[row.to]
-            return (
-              <tr key={row.to}>
-                <th scope="row">
-                  <span className={styles.place}>{place.name}</span>
-                  <span className={styles.note}>{place.note}</span>
-                </th>
-                <td>{row.km} km</td>
-                <td>{formatDriveTime(row.minutes)}</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      <p className={styles.season}>{d.season}</p>
-      <p className={styles.footnote}>{d.footnote}</p>
+      <DistanceList locale={locale} from={from} />
     </div>
   )
 }

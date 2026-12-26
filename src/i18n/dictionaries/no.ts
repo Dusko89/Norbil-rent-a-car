@@ -215,7 +215,7 @@ export const no: Dictionary = {
       title: 'Spørsmålene alle stiller.',
       lede: 'Alt som er verdt å vite før du bestiller. Lurer du fortsatt på noe? Bare spør.',
       border: {
-        q: 'Kan jeg kjøre til Albania, Bosnia eller Kroatia?',
+        q: 'Kan jeg kjøre til Albania, Bosnia, Kroatia eller Serbia?',
         a: (fee) =>
           `Ja. Si fra når du bestiller: for å krysse grensen trenger du en signert papirkontrakt med vårt stempel og et grønt kort, som vi gjør klart før overleveringen. Gebyr for grensepassering: ${fee}, én gang per leieforhold.`,
       },

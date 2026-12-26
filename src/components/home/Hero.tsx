@@ -8,11 +8,7 @@ import styles from './Hero.module.css'
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary['home']['hero'] }) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <picture className={styles.photo}>
-        <source media="(max-width: 640px)" srcSet="/images/hero-mobile.webp" type="image/webp" />
-        <source srcSet="/images/hero-img.webp" type="image/webp" />
-        <img src="/images/hero-img.jpg" alt={t.imageAlt} width={2400} height={1351} fetchPriority="high" />
-      </picture>
+      <HeroPhoto alt={t.imageAlt} />
       <div className={`wrap ${styles.content}`}>
         <h1 id="hero-title" className={styles.title}>
           {t.title}
@@ -27,5 +23,15 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary['home']['her
         <TripSearch locale={locale} />
       </div>
     </section>
+  )
+}
+
+export function HeroPhoto({ alt }: { alt: string }) {
+  return (
+    <picture className={styles.photo}>
+      <source media="(max-width: 640px)" srcSet="/images/hero-mobile.webp" type="image/webp" />
+      <source srcSet="/images/hero-img.webp" type="image/webp" />
+      <img src="/images/hero-img.jpg" alt={alt} width={2400} height={1351} fetchPriority="high" />
+    </picture>
   )
 }

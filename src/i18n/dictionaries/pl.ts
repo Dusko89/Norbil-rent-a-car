@@ -225,7 +225,7 @@ export const pl: Dictionary = {
       title: 'Pytania, które zadaje każdy.',
       lede: 'Wszystko, co warto wiedzieć przed rezerwacją. Masz jeszcze wątpliwości? Po prostu zapytaj.',
       border: {
-        q: 'Czy mogę pojechać do Albanii, Bośni albo Chorwacji?',
+        q: 'Czy mogę pojechać do Albanii, Bośni, Chorwacji albo Serbii?',
         a: (fee) =>
           `Tak. Powiedz nam przy rezerwacji: do przekroczenia granicy potrzebna jest podpisana papierowa umowa z naszą pieczątką i zielona karta, które przygotujemy przed przekazaniem samochodu. Opłata za przekroczenie granicy: ${fee}, jednorazowo za cały wynajem.`,
       },

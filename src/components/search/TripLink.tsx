@@ -4,10 +4,18 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, type ReactNode } from 'react'
 
+import type { PickUpPointId } from '@/data/locations'
 import { readTrip, tripQuery } from '@/lib/trip'
 
 // hash goes after the query (/no?from=…#fleet), so it is a separate prop.
-type Props = { href: string; hash?: string; className?: string; children: ReactNode }
+// defaultLoc is the pick-up point of the page (an airport page), used until the guest picks one.
+type Props = {
+  href: string
+  hash?: string
+  defaultLoc?: PickUpPointId
+  className?: string
+  children: ReactNode
+}
 
 // A link that carries the guest's trip (dates and pick-up point) from the URL to the next page:
 //   /no?from=2027-06-01&to=2027-06-08&loc=tivat  ->  /no/leiebil/renault-clio?from=…&to=…&loc=tivat
@@ -27,8 +35,9 @@ export function TripLink(props: Props) {
   )
 }
 
-function LinkWithTrip({ href, hash, className, children }: Props) {
-  const query = tripQuery(readTrip(useSearchParams()))
+function LinkWithTrip({ href, hash, defaultLoc, className, children }: Props) {
+  const trip = readTrip(useSearchParams())
+  const query = tripQuery({ ...trip, loc: trip.loc ?? defaultLoc })
   return (
     <Link href={`${href}${query}${hash ?? ''}`} className={className}>
       {children}

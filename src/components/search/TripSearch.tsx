@@ -3,7 +3,7 @@
 import { Suspense, useRef, useState, type FormEvent } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
-import { isPickUpPointId } from '@/data/locations'
+import { isPickUpPointId, type PickUpPointId } from '@/data/locations'
 import { getDictionary } from '@/i18n'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { validateRentalDates } from '@/lib/rental'
@@ -25,19 +25,24 @@ import styles from './TripSearch.module.css'
 //
 // useSearchParams() needs a Suspense boundary on a statically built page. The fallback is the
 // same form, empty, so the search is in the raw HTML and visible on first paint.
-export function TripSearch({ locale }: { locale: Locale }) {
+//
+// An airport page passes its own path and pick-up point; the guest can still choose another.
+type Props = { locale: Locale; path?: string; defaultLoc?: PickUpPointId }
+
+export function TripSearch(props: Props) {
   return (
-    <Suspense fallback={<SearchForm locale={locale} initial={{}} />}>
-      <SearchFromUrl locale={locale} />
+    <Suspense fallback={<SearchForm {...props} initial={{ loc: props.defaultLoc }} />}>
+      <SearchFromUrl {...props} />
     </Suspense>
   )
 }
 
-function SearchFromUrl({ locale }: { locale: Locale }) {
-  return <SearchForm locale={locale} initial={readTrip(useSearchParams())} />
+function SearchFromUrl(props: Props) {
+  const trip = readTrip(useSearchParams())
+  return <SearchForm {...props} initial={{ ...trip, loc: trip.loc ?? props.defaultLoc }} />
 }
 
-function SearchForm({ locale, initial }: { locale: Locale; initial: Trip }) {
+function SearchForm({ locale, path = '/', initial }: Props & { initial: Trip }) {
   const t = getDictionary(locale)
   const s = t.search
   const router = useRouter()
@@ -100,7 +105,7 @@ function SearchForm({ locale, initial }: { locale: Locale; initial: Trip }) {
       ref={form}
       className={styles.search}
       method="get"
-      action={localizedPath(locale, '/')}
+      action={localizedPath(locale, path)}
       noValidate
       onSubmit={onSubmit}
       aria-label={s.title}

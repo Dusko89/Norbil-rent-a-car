@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { validateRentalDates } from './rental'
+import { rentalDays, validateRentalDates } from './rental'
 
 const today = '2027-06-01'
 
@@ -44,5 +44,62 @@ describe('validateRentalDates', () => {
       ok: false,
       error: 'too-short',
     })
+  })
+})
+
+describe('the longest rental', () => {
+  it('accepts 365 days and rejects more, so a far-off year cannot stall the price loop', () => {
+    expect(validateRentalDates({ from: '2027-06-01', to: '2028-05-31', today })).toMatchObject({ ok: true, days: 365 })
+    expect(validateRentalDates({ from: '2027-06-01', to: '2028-06-01', today })).toEqual({ ok: false, error: 'too-long' })
+    expect(validateRentalDates({ from: '2027-06-01', to: '9999-12-31', today })).toEqual({ ok: false, error: 'too-long' })
+  })
+})
+
+describe('rentalDays and the two-hour grace period', () => {
+  it('counts calendar days when no times are given, like the live site', () => {
+    expect(rentalDays('2027-06-01', '2027-06-08')).toBe(7)
+  })
+
+  it('adds no day for a return up to two hours later than the pick-up time', () => {
+    expect(rentalDays('2027-06-01', '2027-06-08', { pickUp: '10:00', dropOff: '10:00' })).toBe(7)
+    expect(rentalDays('2027-06-01', '2027-06-08', { pickUp: '10:00', dropOff: '12:00' })).toBe(7)
+  })
+
+  it('adds one day once the return is more than two hours later', () => {
+    expect(rentalDays('2027-06-01', '2027-06-08', { pickUp: '10:00', dropOff: '12:30' })).toBe(8)
+    expect(rentalDays('2027-06-01', '2027-06-08', { pickUp: '00:00', dropOff: '23:30' })).toBe(8)
+  })
+
+  it('never takes a day off for an earlier return', () => {
+    expect(rentalDays('2027-06-01', '2027-06-08', { pickUp: '18:00', dropOff: '08:00' })).toBe(7)
+  })
+})
+
+describe('validateRentalDates with times', () => {
+  it('returns the times and counts the extra day', () => {
+    expect(
+      validateRentalDates({ from: '2027-06-01', to: '2027-06-03', fromTime: '10:00', toTime: '12:30', today }),
+    ).toEqual({ ok: true, from: '2027-06-01', to: '2027-06-03', fromTime: '10:00', toTime: '12:30', days: 3 })
+  })
+
+  it('lets a late return make up the two-day minimum: 10:00 to 13:00 the next day is two days', () => {
+    expect(
+      validateRentalDates({ from: '2027-06-01', to: '2027-06-02', fromTime: '10:00', toTime: '13:00', today }),
+    ).toMatchObject({ ok: true, days: 2 })
+  })
+
+  it('still rejects a return on the pick-up date, whatever the times', () => {
+    expect(
+      validateRentalDates({ from: '2027-06-01', to: '2027-06-01', fromTime: '08:00', toTime: '20:00', today }),
+    ).toEqual({ ok: false, error: 'return-before-pickup' })
+  })
+
+  it('rejects a time off the half-hour grid', () => {
+    expect(
+      validateRentalDates({ from: '2027-06-01', to: '2027-06-05', fromTime: '10:15', toTime: '10:00', today }),
+    ).toEqual({ ok: false, error: 'invalid-from-time' })
+    expect(
+      validateRentalDates({ from: '2027-06-01', to: '2027-06-05', fromTime: '10:00', toTime: '25:00', today }),
+    ).toEqual({ ok: false, error: 'invalid-to-time' })
   })
 })

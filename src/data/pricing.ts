@@ -13,12 +13,27 @@ export const CURRENCY = 'EUR'
 // The shortest rental. Checked by the form and again on the server.
 export const MIN_RENTAL_DAYS = 2
 
+// A technical limit, not a business rule: the price is added up day by day, so a mistyped or
+// hostile year (9999) must not keep the server or the page busy.
+export const MAX_RENTAL_DAYS = 365
+
+// A return up to this much later than the pick-up time does not count as a new day
+// (decided 26 December 2026). Pick-up and return times are chosen in half hours.
+export const RETURN_GRACE_MINUTES = 120
+export const TIME_STEP_MINUTES = 30
+
+// No car has a deposit.
+export const DEPOSIT = 0
+
 // Paid full coverage reduces the excess of every car to €0.
 export const FULL_COVERAGE_EXCESS = 0
 
 // A calendar date as written in the data, YYYY-MM-DD. The template type catches
 // values like "1 June" but not impossible dates, so the server still validates them.
 export type IsoDate = `${number}-${number}-${number}`
+
+// A time of day as HH:MM on the half-hour grid, for example 09:30.
+export type ClockTime = `${number}:${number}`
 
 // --- Seasons ----------------------------------------------------------------
 // Each rental day is priced by the season it falls in, so one rental can span two seasons.

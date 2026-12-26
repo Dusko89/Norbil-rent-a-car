@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { addDays, daysBetween, parseIsoDate, todayInMontenegro } from './dates'
+import { TIME_SLOTS, addDays, daysBetween, parseClockTime, parseIsoDate, todayInMontenegro } from './dates'
 
 describe('parseIsoDate', () => {
   it('accepts a real calendar date', () => {
@@ -58,5 +58,28 @@ describe('addDays', () => {
     expect(addDays('2027-06-30', 1)).toBe('2027-07-01')
     expect(addDays('2027-12-31', 1)).toBe('2028-01-01')
     expect(addDays('2027-03-01', -1)).toBe('2027-02-28')
+  })
+})
+
+describe('parseClockTime', () => {
+  it('accepts times on the half-hour grid, 00:00 to 23:30', () => {
+    expect(parseClockTime('00:00')).toBe('00:00')
+    expect(parseClockTime('09:30')).toBe('09:30')
+    expect(parseClockTime('23:30')).toBe('23:30')
+  })
+
+  it('rejects times off the grid, out of range or badly written', () => {
+    for (const value of ['10:15', '24:00', '9:30', '12:60', '', 'noon', undefined, 930]) {
+      expect(parseClockTime(value)).toBeUndefined()
+    }
+  })
+})
+
+describe('TIME_SLOTS', () => {
+  it('lists every half hour of the day once, in order', () => {
+    expect(TIME_SLOTS).toHaveLength(48)
+    expect(TIME_SLOTS[0]).toBe('00:00')
+    expect(TIME_SLOTS[19]).toBe('09:30')
+    expect(TIME_SLOTS.at(-1)).toBe('23:30')
   })
 })

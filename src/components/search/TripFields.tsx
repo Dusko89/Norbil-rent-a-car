@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 import { pickUpPoints } from '@/data/locations'
-import { MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
+import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
 import type { Dictionary } from '@/i18n'
 import { addDays, parseIsoDate, todayInMontenegro } from '@/lib/dates'
 import type { RentalDatesError } from '@/lib/rental'
@@ -21,15 +21,20 @@ type SearchText = Dictionary['search']
 export function dateErrors(s: SearchText, error: RentalDatesError): TripErrors {
   switch (error) {
     case 'invalid-from':
+    case 'invalid-from-time':
       return { from: s.errors.from }
     case 'from-in-past':
       return { from: s.errors.fromInPast }
+    // The search and the panel ask for no times; the request form maps these to its own fields.
     case 'invalid-to':
+    case 'invalid-to-time':
       return { to: s.errors.to }
     case 'return-before-pickup':
       return { to: s.errors.returnBeforePickup }
     case 'too-short':
       return { to: s.errors.tooShort(MIN_RENTAL_DAYS) }
+    case 'too-long':
+      return { to: s.errors.tooLong(MAX_RENTAL_DAYS) }
   }
 }
 

@@ -81,6 +81,7 @@ export type Dictionary = {
       readonly fromInPast: string
       readonly returnBeforePickup: string
       readonly tooShort: (days: number) => string
+      readonly tooLong: (days: number) => string
     }
     readonly result: (days: number, place: string) => string
   }
@@ -93,6 +94,54 @@ export type Dictionary = {
     readonly total: string
     readonly excess: string
     readonly nothingNow: string
+  }
+  readonly request: {
+    readonly title: string
+    readonly intro: string
+    readonly optional: string
+    readonly fromTime: string
+    readonly toTime: string
+    readonly chooseTime: string
+    // Heading for 00:00-07:30, at the end of the time list.
+    readonly earlyMorning: string
+    readonly graceNote: string
+    readonly name: string
+    readonly email: string
+    readonly phone: string
+    readonly flight: string
+    readonly message: string
+    // One sentence with two links in it.
+    readonly consent: {
+      readonly before: string
+      readonly privacy: string
+      readonly between: string
+      readonly terms: string
+      readonly after: string
+    }
+    // Shown only when Turnstile asks the guest to tick its box.
+    readonly securityCheck: string
+    readonly submit: string
+    readonly sending: string
+    readonly note: string
+    readonly failed: string
+    readonly sentTitle: string
+    readonly sentNotConfirmed: string
+    readonly sentText: string
+    readonly whatsapp: string
+    // trip is "1–8 Jun 2027, Kotor", or undefined before the guest chooses dates.
+    readonly whatsappMessage: (car: string, trip: string | undefined) => string
+    readonly errors: {
+      readonly name: string
+      readonly email: string
+      readonly emailInvalid: string
+      readonly phone: string
+      readonly phoneInvalid: string
+      readonly consent: string
+      readonly fromTime: string
+      readonly toTime: string
+      readonly tooLong: string
+      readonly invalid: string
+    }
   }
   readonly carPage: {
     readonly backToCars: string

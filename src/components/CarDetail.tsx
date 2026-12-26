@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
-import { PricePanel } from '@/components/car/PricePanel'
+import { RequestPanel } from '@/components/car/RequestPanel'
 import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
 import { extras } from '@/data/extras'
@@ -13,8 +13,8 @@ import styles from './CarDetail.module.css'
 
 // The car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
 // Everything here is server-rendered: the car, its terms and every price are in the raw HTML.
-// The price panel (dates, extras, estimated total) is a small client part next to this content,
-// so it never pushes it out of the HTML. The request form joins the panel in Phase 4.
+// The request panel (dates, extras, estimated total, the guest's details) is a client part next to
+// this content, so it never pushes it out of the HTML.
 
 // Every car id becomes a page at build time.
 export function carStaticParams(): { id: string }[] {
@@ -71,68 +71,68 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
           <p>{t.carNotes[car.id]}</p>
           <p className={styles.price}>{t.car.fromPerDay(euro(car.pricePerDay))}</p>
           <p className={styles.muted}>{t.car.priceIsEstimate}</p>
-          <PricePanel locale={locale} carId={car.id} />
+          <RequestPanel locale={locale} carId={car.id} />
         </div>
-      </div>
 
-      <div className={`wrap ${styles.blocks}`}>
-        <section className={styles.block} aria-labelledby="included-title">
-          <h2 id="included-title" className={styles.blockTitle}>
-            {page.includedTitle}
-          </h2>
-          <ul className={styles.included}>
-            {page.included.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
+        <div className={styles.blocks}>
+          <section className={styles.block} aria-labelledby="included-title">
+            <h2 id="included-title" className={styles.blockTitle}>
+              {page.includedTitle}
+            </h2>
+            <ul className={styles.included}>
+              {page.included.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
 
-        <section className={styles.block} aria-labelledby="terms-title">
-          <h2 id="terms-title" className={styles.blockTitle}>
-            {page.goodToKnowTitle}
-          </h2>
-          <dl className={styles.terms}>
-            <div>
-              <dt>{page.deposit}</dt>
-              <dd>{page.depositNone}</dd>
-            </div>
-            <div>
-              <dt>{page.excess}</dt>
-              <dd>{page.excessText(euro(car.excess), euro(FULL_COVERAGE_EXCESS))}</dd>
-            </div>
-            <div>
-              <dt>{page.fuel}</dt>
-              <dd>{page.fuelPolicy}</dd>
-            </div>
-            <div>
-              <dt>{page.driver}</dt>
-              <dd>{page.driverRule}</dd>
-            </div>
-            <div>
-              <dt>{page.payment}</dt>
-              <dd>{page.paymentRule}</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section className={styles.block} aria-labelledby="prices-title">
-          <h2 id="prices-title" className={styles.blockTitle}>
-            {page.pricesTitle}
-          </h2>
-          <dl className={styles.terms}>
-            <div>
-              <dt>{page.fullCoverage}</dt>
-              <dd>{page.perDay(euro(car.fullCoveragePerDay))}</dd>
-            </div>
-            {extras.map((extra) => (
-              <div key={extra.id}>
-                <dt>{t.extras[extra.id]}</dt>
-                <dd>{extra.perDay ? page.perDay(euro(extra.price)) : page.perRental(euro(extra.price))}</dd>
+          <section className={styles.block} aria-labelledby="terms-title">
+            <h2 id="terms-title" className={styles.blockTitle}>
+              {page.goodToKnowTitle}
+            </h2>
+            <dl className={styles.terms}>
+              <div>
+                <dt>{page.deposit}</dt>
+                <dd>{page.depositNone}</dd>
               </div>
-            ))}
-          </dl>
-          <p className={styles.muted}>{page.pricesNote}</p>
-        </section>
+              <div>
+                <dt>{page.excess}</dt>
+                <dd>{page.excessText(euro(car.excess), euro(FULL_COVERAGE_EXCESS))}</dd>
+              </div>
+              <div>
+                <dt>{page.fuel}</dt>
+                <dd>{page.fuelPolicy}</dd>
+              </div>
+              <div>
+                <dt>{page.driver}</dt>
+                <dd>{page.driverRule}</dd>
+              </div>
+              <div>
+                <dt>{page.payment}</dt>
+                <dd>{page.paymentRule}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className={styles.block} aria-labelledby="prices-title">
+            <h2 id="prices-title" className={styles.blockTitle}>
+              {page.pricesTitle}
+            </h2>
+            <dl className={styles.terms}>
+              <div>
+                <dt>{page.fullCoverage}</dt>
+                <dd>{page.perDay(euro(car.fullCoveragePerDay))}</dd>
+              </div>
+              {extras.map((extra) => (
+                <div key={extra.id}>
+                  <dt>{t.extras[extra.id]}</dt>
+                  <dd>{extra.perDay ? page.perDay(euro(extra.price)) : page.perRental(euro(extra.price))}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.muted}>{page.pricesNote}</p>
+          </section>
+        </div>
       </div>
     </article>
   )

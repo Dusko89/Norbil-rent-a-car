@@ -33,6 +33,8 @@ export const reviewProfiles = {
 } as const
 
 export const contact = {
+  // Who answers the guests; signs the emails they get.
+  person: 'Duško Drakić',
   email: 'booking@norbil.me',
   // Main line everywhere, also used for WhatsApp and the schema.
   phone: { e164: '+38267961062', display: '+382 67 961 062' },
@@ -41,6 +43,7 @@ export const contact = {
   // wa.me expects the number without "+" or spaces.
   whatsapp: '38267961062',
 } as const satisfies {
+  person: string
   email: string
   phone: Phone
   phoneNorwegian: Phone

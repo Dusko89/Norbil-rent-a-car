@@ -1,10 +1,11 @@
 // Calendar dates as plain YYYY-MM-DD strings. A rental is counted in whole days, so there are no
 // times or time zones here, except for "today", which is today in Montenegro.
 
-import type { IsoDate } from '@/data/pricing'
+import { TIME_STEP_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
 
 const MS_PER_DAY = 86_400_000
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
+const CLOCK_TIME = /^([01]\d|2[0-3]):([0-5]\d)$/
 
 // Returns the date if the value is a real calendar date written as YYYY-MM-DD, otherwise undefined.
 // Used at every boundary (URL parameters, the form, the server), so it accepts unknown input.
@@ -45,3 +46,26 @@ function toUtcMs(date: IsoDate): number {
   const [year, month, day] = date.split('-').map(Number) as [number, number, number]
   return Date.UTC(year, month - 1, day)
 }
+
+// Returns the time if it is HH:MM between 00:00 and 23:30 on the half-hour grid, otherwise
+// undefined. Like parseIsoDate, it is used at every boundary, so it accepts unknown input.
+export function parseClockTime(value: unknown): ClockTime | undefined {
+  if (typeof value !== 'string') return undefined
+  const match = CLOCK_TIME.exec(value)
+  if (!match) return undefined
+  return Number(match[2]) % TIME_STEP_MINUTES === 0 ? (value as ClockTime) : undefined
+}
+
+// Minutes since midnight, for comparing two times.
+export function minutesOfDay(time: ClockTime): number {
+  const [hours, minutes] = time.split(':').map(Number) as [number, number]
+  return hours * 60 + minutes
+}
+
+// Every time a guest can choose: 00:00, 00:30, … 23:30.
+export const TIME_SLOTS: readonly ClockTime[] = Array.from({ length: (24 * 60) / TIME_STEP_MINUTES }, (_, i) => {
+  const minutes = i * TIME_STEP_MINUTES
+  const hh = String(Math.floor(minutes / 60)).padStart(2, '0')
+  const mm = String(minutes % 60).padStart(2, '0')
+  return `${hh}:${mm}` as ClockTime
+})

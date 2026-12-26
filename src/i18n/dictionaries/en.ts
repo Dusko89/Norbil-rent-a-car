@@ -87,6 +87,7 @@ export const en: Dictionary = {
     fromTime: 'Pick-up time',
     toTime: 'Return time',
     chooseTime: 'Choose a time',
+    earlyMorning: 'Early morning',
     graceNote: 'A return up to 2 hours later than the pick-up time does not add a day.',
     name: 'Full name',
     email: 'Email',

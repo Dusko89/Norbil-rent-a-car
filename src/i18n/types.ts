@@ -102,6 +102,8 @@ export type Dictionary = {
     readonly fromTime: string
     readonly toTime: string
     readonly chooseTime: string
+    // Heading for 00:00-07:30, at the end of the time list.
+    readonly earlyMorning: string
     readonly graceNote: string
     readonly name: string
     readonly email: string

@@ -61,6 +61,16 @@ describe('guestEmail', () => {
   })
 })
 
+describe('both emails', () => {
+  // Next to the prices, an excess of €600 looked like a deposit of €600.
+  it('show no deposit, and the excess apart from what the guest pays', () => {
+    const request = checked({ fullCoverage: false })
+    for (const { text } of [guestEmail(request), ownerEmail(request)]) {
+      expect(text).toContain('Estimated total: €280\nDeposit: €0\nExcess (only if the car is damaged): €600')
+    }
+  })
+})
+
 describe('ownerEmail', () => {
   it('holds everything needed to answer the guest', () => {
     const { subject, text } = ownerEmail(checked({ locale: 'no' }))

@@ -62,6 +62,18 @@ const FIELD_ORDER: readonly RequestField[] = [
 ]
 const NO_GUEST: GuestValues = { name: '', email: '', phone: '', flight: '', message: '', consent: false }
 
+// The list opens at 08:00. Earlier times stay possible, for early flights, but come last under
+// their own heading, which also makes clear that they are the morning of the chosen date.
+const DAY_START = '08:00'
+const DAY_SLOTS = TIME_SLOTS.filter((slot) => slot >= DAY_START)
+const EARLY_SLOTS = TIME_SLOTS.filter((slot) => slot < DAY_START)
+
+const timeOption = (slot: string) => (
+  <option key={slot} value={slot}>
+    {slot}
+  </option>
+)
+
 type TimeField = Extract<DateField, 'fromTime' | 'toTime'>
 
 function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Trip }) {
@@ -320,11 +332,8 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
                 {...aria}
               >
                 <option value="">{r.chooseTime}</option>
-                {TIME_SLOTS.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
-                  </option>
-                ))}
+                {DAY_SLOTS.map(timeOption)}
+                <optgroup label={r.earlyMorning}>{EARLY_SLOTS.map(timeOption)}</optgroup>
               </select>
             )}
           </Field>

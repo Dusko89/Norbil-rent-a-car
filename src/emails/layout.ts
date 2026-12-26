@@ -40,7 +40,8 @@ function renderHtml({ lang, subject, before, important, tableTitle, rows, after,
   // Everything passes through here, so nothing a guest typed can become HTML.
   const safe = (value: string) => escapeHtml(value).replaceAll('\n', '<br>')
   const paragraph = (value: string, style = '') => `<p style="margin:0 0 16px;${style}">${safe(value)}</p>`
-  const cell = `padding:8px 0;border-top:1px solid ${color.line};vertical-align:top;`
+  // Fixed columns and word breaks keep a long email address inside the table on a phone.
+  const cell = `padding:8px 0;border-top:1px solid ${color.line};vertical-align:top;overflow-wrap:break-word;word-break:break-word;`
 
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}">
@@ -55,11 +56,11 @@ function renderHtml({ lang, subject, before, important, tableTitle, rows, after,
 ${before.map((text) => paragraph(text)).join('\n')}
 ${important ? paragraph(important, 'font-weight:bold;') : ''}
 <h1 style="margin:24px 0 8px;color:${color.title};font-size:18px;">${safe(tableTitle)}</h1>
-<table style="width:100%;margin:0 0 16px;border-collapse:collapse;">
+<table style="width:100%;table-layout:fixed;margin:0 0 16px;border-collapse:collapse;">
 ${rows
   .map(
     ([label, value]) =>
-      `<tr><th scope="row" style="${cell}padding-right:16px;color:${color.muted};font-weight:normal;text-align:left;">${safe(label)}</th><td style="${cell}font-weight:bold;">${safe(value)}</td></tr>`,
+      `<tr><th scope="row" style="${cell}width:40%;padding-right:16px;color:${color.muted};font-weight:normal;text-align:left;">${safe(label)}</th><td style="${cell}font-weight:bold;">${safe(value)}</td></tr>`,
   )
   .join('\n')}
 </table>

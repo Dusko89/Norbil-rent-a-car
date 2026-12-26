@@ -96,6 +96,7 @@ export const pl: Dictionary = {
     fromTime: 'Godzina odbioru',
     toTime: 'Godzina zwrotu',
     chooseTime: 'Wybierz godzinę',
+    earlyMorning: 'Wcześnie rano',
     graceNote: 'Zwrot do 2 godzin później niż godzina odbioru nie dolicza kolejnego dnia.',
     name: 'Imię i nazwisko',
     email: 'E-mail',

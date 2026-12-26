@@ -4,6 +4,7 @@
 
 import { getCarById } from '@/data/cars'
 import { contact } from '@/data/company'
+import { DEPOSIT } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatCarName, formatDate, formatDateRange, formatEuro } from '@/i18n/format'
 import { localeConfig, type Locale } from '@/i18n/locales'
@@ -70,7 +71,8 @@ function tripRows(request: RentalRequest, locale: Locale): EmailRow[] {
   ]
 }
 
-// The same lines, in the same order, as the price summary on the car page.
+// The same prices as the summary on the car page. Deposit and excess come after the total, because
+// the guest pays neither of them.
 function priceRows(quote: Quote, locale: Locale): EmailRow[] {
   const t = getDictionary(locale)
   const euro = (amount: number) => formatEuro(locale, amount)
@@ -78,8 +80,9 @@ function priceRows(quote: Quote, locale: Locale): EmailRow[] {
     [t.pricePanel.rental(quote.days), euro(quote.rentalTotal)],
     ...(quote.coverageTotal > 0 ? [[t.carPage.fullCoverage, euro(quote.coverageTotal)] as const] : []),
     ...quote.extras.map((extra) => [t.extras[extra.id], euro(extra.total)] as const),
-    [t.pricePanel.excess, euro(quote.excess)],
     [t.pricePanel.total, euro(quote.total)],
+    [t.carPage.deposit, euro(DEPOSIT)],
+    [guestEmailTexts[locale].excess, euro(quote.excess)],
   ]
 }
 

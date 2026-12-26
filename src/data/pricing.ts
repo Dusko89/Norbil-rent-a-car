@@ -22,6 +22,9 @@ export const MAX_RENTAL_DAYS = 365
 export const RETURN_GRACE_MINUTES = 120
 export const TIME_STEP_MINUTES = 30
 
+// No car has a deposit.
+export const DEPOSIT = 0
+
 // Paid full coverage reduces the excess of every car to €0.
 export const FULL_COVERAGE_EXCESS = 0
 

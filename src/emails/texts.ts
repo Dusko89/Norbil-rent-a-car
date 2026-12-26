@@ -14,6 +14,8 @@ export type GuestEmailTexts = {
   readonly car: string
   readonly pickUp: string
   readonly dropOff: string
+  // Longer than on the site: in an email, a bare "Excess: €600" was read as a deposit.
+  readonly excess: string
   readonly estimate: string
   readonly questions: (whatsapp: string) => string
   readonly notYou: string
@@ -30,6 +32,7 @@ export const guestEmailTexts: Record<Locale, GuestEmailTexts> = {
     car: 'Car',
     pickUp: 'Pick-up',
     dropOff: 'Return',
+    excess: 'Excess (only if the car is damaged)',
     estimate: 'The total is an estimate. Nothing is charged now.',
     questions: (whatsapp) =>
       `Would you like to change something? Reply to this email or message us on WhatsApp: ${whatsapp}.`,
@@ -45,6 +48,7 @@ export const guestEmailTexts: Record<Locale, GuestEmailTexts> = {
     car: 'Bil',
     pickUp: 'Henting',
     dropOff: 'Levering',
+    excess: 'Egenandel (kun ved skade)',
     estimate: 'Totalprisen er et anslag. Ingenting belastes nå.',
     questions: (whatsapp) =>
       `Vil du endre noe? Svar på denne e-posten eller skriv til oss på WhatsApp: ${whatsapp}.`,
@@ -61,6 +65,7 @@ export const guestEmailTexts: Record<Locale, GuestEmailTexts> = {
     car: 'Samochód',
     pickUp: 'Odbiór',
     dropOff: 'Zwrot',
+    excess: 'Udział własny (tylko w razie szkody)',
     estimate: 'Podana suma jest szacunkowa. Teraz nic nie płacisz.',
     questions: (whatsapp) =>
       `Chcesz coś zmienić? Odpowiedz na tego e-maila lub napisz do nas na WhatsAppie: ${whatsapp}.`,

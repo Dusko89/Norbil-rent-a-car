@@ -88,6 +88,7 @@ export const no: Dictionary = {
     fromTime: 'Hentetid',
     toTime: 'Leveringstid',
     chooseTime: 'Velg tid',
+    earlyMorning: 'Tidlig morgen',
     graceNote: 'Leverer du inntil 2 timer senere enn hentetiden, regnes det ikke som en ekstra dag.',
     name: 'Fullt navn',
     email: 'E-post',

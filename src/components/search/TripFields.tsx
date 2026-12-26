@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
 import { pickUpPoints } from '@/data/locations'
-import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate } from '@/data/pricing'
+import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate, type LocalDateTime } from '@/data/pricing'
 import type { Dictionary } from '@/i18n'
-import { addDays, parseIsoDate, todayInMontenegro } from '@/lib/dates'
+import { addDays, nowInMontenegro, parseIsoDate, todayInMontenegro } from '@/lib/dates'
 import type { RentalDatesError } from '@/lib/rental'
 import styles from './TripFields.module.css'
 
@@ -43,6 +43,11 @@ export function dateErrors(s: SearchText, error: RentalDatesError): TripErrors {
 const noSubscription = () => () => {}
 export function useToday(): IsoDate | undefined {
   return useSyncExternalStore(noSubscription, todayInMontenegro, () => undefined)
+}
+
+// The same for the time, read again on every render.
+export function useNow(): LocalDateTime | undefined {
+  return useSyncExternalStore(noSubscription, nowInMontenegro, () => undefined)
 }
 
 type Props = {

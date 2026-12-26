@@ -1,9 +1,11 @@
 import Image from 'next/image'
 
 import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
+import { airports } from '@/data/airports'
 import { company, contact, reviewProfiles } from '@/data/company'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { getDictionary } from '@/i18n'
+import { airportTexts } from '@/i18n/airportTexts'
 import styles from './Footer.module.css'
 
 // Company and contact details come from src/data/company.ts, so they are written in one place.
@@ -18,6 +20,13 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className={styles.signature} lang="en">
             {company.signature}
           </p>
+          <ul className={styles.airports}>
+            {Object.values(airports).map((airport) => (
+              <li key={airport.id}>
+                <a href={localizedPath(locale, airport.path)}>{airportTexts[airport.id][locale].linkText}</a>
+              </li>
+            ))}
+          </ul>
           <a className={styles.review} href={reviewProfiles.google} rel="noopener noreferrer" target="_blank">
             {t.footer.reviewOnGoogle}
           </a>

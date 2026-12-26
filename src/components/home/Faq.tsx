@@ -1,13 +1,14 @@
+import { JsonLd } from '@/components/JsonLd'
 import { cars } from '@/data/cars'
 import { getExtraById } from '@/data/extras'
 import { MIN_RENTAL_DAYS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
+import { faqData } from '@/lib/structuredData'
 import styles from './Faq.module.css'
 
 // Amounts come from the data, so the answers stay true when a price changes.
-// The FAQPage structured data that matches this text comes in Phase 5.
 export function Faq({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
   const faq = t.home.faq
@@ -38,15 +39,26 @@ export function Faq({ locale }: { locale: Locale }) {
           <h2 id="faq-title">{faq.title}</h2>
           <p className={styles.lede}>{faq.lede}</p>
         </div>
-        <dl className={styles.list}>
-          {items.map((item) => (
-            <div key={item.q} className={styles.row}>
-              <dt>{item.q}</dt>
-              <dd>{item.a}</dd>
-            </div>
-          ))}
-        </dl>
+        <QuestionList items={items} />
       </div>
     </section>
+  )
+}
+
+// The structured data are made from the same items, so they always match the visible text.
+// Use this once per page: a page has one FAQPage.
+export function QuestionList({ items }: { items: readonly { readonly q: string; readonly a: string }[] }) {
+  return (
+    <>
+      <JsonLd data={faqData(items)} />
+      <dl className={styles.list}>
+        {items.map((item) => (
+          <div key={item.q} className={styles.row}>
+            <dt>{item.q}</dt>
+            <dd>{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   )
 }

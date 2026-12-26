@@ -17,6 +17,10 @@ export const MIN_RENTAL_DAYS = 2
 // hostile year (9999) must not keep the server or the page busy.
 export const MAX_RENTAL_DAYS = 365
 
+// A car needs this much notice before pick-up (decided 26 December 2026). Guests who need one
+// sooner are asked to write on WhatsApp instead.
+export const MIN_NOTICE_HOURS = 24
+
 // A return up to this much later than the pick-up time does not count as a new day
 // (decided 26 December 2026). Pick-up and return times are chosen in half hours.
 export const RETURN_GRACE_MINUTES = 120
@@ -34,6 +38,9 @@ export type IsoDate = `${number}-${number}-${number}`
 
 // A time of day as HH:MM on the half-hour grid, for example 09:30.
 export type ClockTime = `${number}:${number}`
+
+// A date and time on a clock in Montenegro, for example 2027-06-01T14:10.
+export type LocalDateTime = `${IsoDate}T${ClockTime}`
 
 // --- Seasons ----------------------------------------------------------------
 // Each rental day is priced by the season it falls in, so one rental can span two seasons.

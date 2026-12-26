@@ -6,13 +6,15 @@
 
 import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
-import type { DestinationId, PickUpPointId } from '@/data/locations'
+import type { DestinationId, DistanceOrigin, PickUpPointId } from '@/data/locations'
 
 type TextItem = { readonly title: string; readonly text: string }
 type QuestionAnswer = { readonly q: string; readonly a: string }
 
 export type Dictionary = {
   readonly meta: {
+    // The home page in Google. The other pages have their own title.
+    readonly homeTitle: string
     readonly siteDescription: string
   }
   readonly a11y: {
@@ -105,6 +107,8 @@ export type Dictionary = {
     // Heading for 00:00-07:30, at the end of the time list.
     readonly earlyMorning: string
     readonly graceNote: string
+    // Shown with the WhatsApp link when the pick-up is less than MIN_NOTICE_HOURS away.
+    readonly tooSoonHelp: (hours: number) => string
     readonly name: string
     readonly email: string
     readonly phone: string
@@ -139,11 +143,14 @@ export type Dictionary = {
       readonly consent: string
       readonly fromTime: string
       readonly toTime: string
+      readonly tooSoon: (hours: number) => string
       readonly tooLong: string
       readonly invalid: string
     }
   }
   readonly carPage: {
+    readonly metaTitle: (car: string) => string
+    readonly metaDescription: (note: string) => string
     readonly backToCars: string
     readonly includedTitle: string
     readonly included: readonly string[]
@@ -167,7 +174,7 @@ export type Dictionary = {
   readonly home: {
     readonly hero: {
       readonly title: string
-      readonly lede: string
+      readonly lede: (price: string) => string
       readonly airports: string
       readonly badge: string
       readonly imageAlt: string
@@ -183,9 +190,13 @@ export type Dictionary = {
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
-      readonly fromTivat: string
+      // Names the two buttons that choose the airport, for screen readers.
+      readonly chooseAirport: string
+      readonly from: Readonly<Record<DistanceOrigin, string>>
       readonly distance: string
       readonly drive: string
+      // The warning about summer traffic, shown more strongly than the footnote.
+      readonly season: string
       readonly footnote: string
     }
     readonly standard: {

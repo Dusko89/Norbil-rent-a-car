@@ -31,6 +31,16 @@ const SEGMENTS = {
   cars: { en: 'cars', no: 'leiebil', pl: 'samochody' },
   terms: { en: 'terms', no: 'vilkar', pl: 'regulamin' },
   privacy: { en: 'privacy', no: 'personvern', pl: 'prywatnosc' },
+  'car-rental-podgorica-airport': {
+    en: 'car-rental-podgorica-airport',
+    no: 'leiebil-podgorica-flyplass',
+    pl: 'wynajem-auta-podgorica-lotnisko',
+  },
+  'car-rental-tivat-airport': {
+    en: 'car-rental-tivat-airport',
+    no: 'leiebil-tivat-flyplass',
+    pl: 'wynajem-auta-tivat-lotnisko',
+  },
 } as const satisfies Record<string, Record<Locale, string>>
 
 type SegmentKey = keyof typeof SEGMENTS

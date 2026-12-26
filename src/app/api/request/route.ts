@@ -3,7 +3,7 @@
 
 import { contact } from '@/data/company'
 import { guestEmail, ownerEmail } from '@/emails/requestEmails'
-import { todayInMontenegro } from '@/lib/dates'
+import { nowInMontenegro } from '@/lib/dates'
 import { parseRentalRequest } from '@/lib/request'
 import { sendEmail } from '@/lib/resend'
 import { isHuman } from '@/lib/turnstile'
@@ -26,7 +26,7 @@ export async function POST(httpRequest: Request): Promise<Response> {
   // it for a real guest, they see that the request was not sent and can write to us instead.
   if ('website' in body && body.website) return fail(400)
 
-  const result = parseRentalRequest(body, todayInMontenegro())
+  const result = parseRentalRequest(body, nowInMontenegro())
   if (!result.ok) return Response.json({ ok: false, errors: result.errors }, { status: 422 })
 
   // After the fields, because a token works only once: a typing mistake must not use it up.

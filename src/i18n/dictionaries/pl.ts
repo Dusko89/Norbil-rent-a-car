@@ -11,8 +11,9 @@ function polishPlural(count: number, one: string, few: string, many: string): st
 
 export const pl: Dictionary = {
   meta: {
+    homeTitle: 'Wynajem auta Czarnogóra, bez kaucji',
     siteDescription:
-      'Rodzinna wypożyczalnia samochodów w Czarnogórze z odbiorem na lotniskach w Podgoricy i Tivacie.',
+      'Wynajem auta w Czarnogórze bez kaucji i bez karty kredytowej. Lokalna rodzina czeka na lotnisku w Podgoricy lub Tivacie. Płacisz przy odbiorze.',
   },
   a11y: {
     skipToContent: 'Przejdź do treści',
@@ -98,6 +99,8 @@ export const pl: Dictionary = {
     chooseTime: 'Wybierz godzinę',
     earlyMorning: 'Wcześnie rano',
     graceNote: 'Zwrot do 2 godzin później niż godzina odbioru nie dolicza kolejnego dnia.',
+    tooSoonHelp: (hours) =>
+      `Na przygotowanie samochodu potrzebujemy co najmniej ${hours} godzin. Jeśli potrzebujesz go wcześniej, napisz na WhatsAppie, a powiemy, czy możemy pomóc.`,
     name: 'Imię i nazwisko',
     email: 'E-mail',
     phone: 'Numer telefonu',
@@ -132,11 +135,15 @@ export const pl: Dictionary = {
       consent: 'Potwierdź znajomość polityki prywatności i regulaminu.',
       fromTime: 'Wybierz godzinę odbioru.',
       toTime: 'Wybierz godzinę zwrotu.',
+      tooSoon: (hours) => `Mniej niż ${hours} godziny od teraz.`,
       tooLong: 'Ten tekst jest za długi.',
       invalid: 'Sprawdź to pole.',
     },
   },
   carPage: {
+    metaTitle: (car) => `${car}, wynajem Czarnogóra`,
+    metaDescription: (note) =>
+      `${note} Bez kaucji i bez karty kredytowej. Odbiór na lotnisku w Podgoricy lub Tivacie.`,
     backToCars: 'Wszystkie samochody',
     includedTitle: 'W cenie',
     included: ['Bez limitu kilometrów', 'Podstawowe ubezpieczenie (CDW)', 'Podstawienie na lotnisko', 'Pomoc telefoniczna 24/7'],
@@ -160,7 +167,8 @@ export const pl: Dictionary = {
   home: {
     hero: {
       title: 'Wybierz malowniczą trasę.',
-      lede: 'Rodzinna wypożyczalnia samochodów w Czarnogórze, z odbiorem na lotniskach w Podgoricy i Tivacie.',
+      lede: (price) =>
+        `Rodzinna wypożyczalnia samochodów w Czarnogórze, od ${price} za dzień. Bez kaucji i bez wymaganej karty kredytowej. Czekamy na lotniskach w Podgoricy i Tivacie.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'Bez kaucji · Płatność przy odbiorze',
       imageAlt: 'Rijeka Crnojevića, Czarnogóra',
@@ -176,12 +184,14 @@ export const pl: Dictionary = {
     distances: {
       eyebrow: 'Kraj jest mały',
       title: 'Cały kraj to jednodniowa wycieczka.',
-      lede: 'Czarnogóra ma 13 812 km². Z parkingu na lotnisku w Tivacie przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
-      fromTivat: 'Z lotniska w Tivacie',
+      lede: 'Czarnogóra ma 13 812 km². Z obu lotnisk przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
+      chooseAirport: 'Wybierz lotnisko',
+      from: { podgorica: 'Z lotniska w Podgoricy', tivat: 'Z lotniska w Tivacie' },
       distance: 'Odległość',
       drive: 'Czas jazdy',
+      season: 'Latem trzeba liczyć się z korkami i opóźnieniami, zwłaszcza na wybrzeżu. Zaplanuj więcej czasu.',
       footnote:
-        'Orientacyjnie, przy normalnym ruchu. W lipcu i sierpniu droga wzdłuż wybrzeża zajmuje więcej czasu — prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
+        'Czasy są orientacyjne, bez dużego ruchu. Prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',
@@ -220,13 +230,13 @@ export const pl: Dictionary = {
       title: 'Pytania, które zadaje każdy.',
       lede: 'Wszystko, co warto wiedzieć przed rezerwacją. Masz jeszcze wątpliwości? Po prostu zapytaj.',
       border: {
-        q: 'Czy mogę pojechać do Albanii, Bośni albo Chorwacji?',
+        q: 'Czy mogę pojechać do Albanii, Bośni, Chorwacji albo Serbii?',
         a: (fee) =>
           `Tak. Powiedz nam przy rezerwacji: do przekroczenia granicy potrzebna jest podpisana papierowa umowa z naszą pieczątką i zielona karta, które przygotujemy przed przekazaniem samochodu. Opłata za przekroczenie granicy: ${fee}, jednorazowo za cały wynajem.`,
       },
       deposit: {
-        q: 'Czy jest kaucja?',
-        a: 'Nie. Żaden samochód nie wymaga kaucji.',
+        q: 'Czy potrzebna jest kaucja lub karta kredytowa?',
+        a: 'Nie. Żaden samochód nie wymaga kaucji i nie blokujemy pieniędzy na karcie. Możesz zapłacić kartą debetową lub gotówką.',
       },
       excess: {
         q: 'A udział własny?',

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 import { getDictionary } from '@/i18n'
-import { localizedPath, type Locale } from '@/i18n/locales'
+import type { Locale } from '@/i18n/locales'
+import { absoluteUrl, textMetadata } from '@/lib/seo'
 import { PrivacyContent } from './PrivacyContent'
 import { TermsContent } from './TermsContent'
 import styles from './Legal.module.css'
@@ -24,11 +25,8 @@ const legalMeta: Record<LegalKind, { title: string; description: string }> = {
 // so their canonical points to the English page and they list no language alternates: search
 // engines index one copy. When a reviewed translation exists, it gets its own canonical and hreflang.
 export function legalMetadata(kind: LegalKind): Metadata {
-  return {
-    title: legalMeta[kind].title,
-    description: legalMeta[kind].description,
-    alternates: { canonical: localizedPath('en', `/${kind}`) },
-  }
+  const url = absoluteUrl(`/${kind}`)
+  return { ...textMetadata({ locale: 'en', ...legalMeta[kind], url }), alternates: { canonical: url } }
 }
 
 export function LegalPage({ locale, kind }: { locale: Locale; kind: LegalKind }) {

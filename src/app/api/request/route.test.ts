@@ -101,6 +101,13 @@ describe('POST /api/request', () => {
     expect(resend).not.toHaveBeenCalled()
   })
 
+  it('sends nothing for a pick-up later today', async () => {
+    const response = await send({ ...valid, from: today, fromTime: '23:30' })
+    expect(response.status).toBe(422)
+    expect(await response.json()).toEqual({ ok: false, errors: { fromTime: 'too-soon' } })
+    expect(resend).not.toHaveBeenCalled()
+  })
+
   it('asks Cloudflare whether the token is real before it sends anything', async () => {
     await send(valid)
     const [url, init] = turnstile.mock.calls[0] ?? []

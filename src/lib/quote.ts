@@ -4,7 +4,7 @@
 // Each day is priced on its own: an active promotion for the car, otherwise the season price,
 // otherwise the car's base price. Prices are whole euros, so the sums stay exact.
 
-import type { Car } from '@/data/cars'
+import { cars, type Car } from '@/data/cars'
 import { getExtraById, type ExtraId } from '@/data/extras'
 import {
   FULL_COVERAGE_EXCESS,
@@ -84,6 +84,12 @@ export function quote(input: QuoteInput, rules: PricingRules = currentRules): Qu
     total: rentalTotal + extrasTotal + coverageTotal,
     excess: fullCoverage ? FULL_COVERAGE_EXCESS : car.excess,
   }
+}
+
+// The "from" price: the cheapest car on its cheapest day in the year that starts at `from`.
+export function lowestPricePerDay(from: IsoDate, rules: PricingRules = currentRules): number {
+  const days = Array.from({ length: 365 }, (_, i) => addDays(from, i))
+  return Math.min(...cars.flatMap((car) => days.map((day) => priceForDay(car, day, rules).price)))
 }
 
 function priceForDay(car: Car, date: IsoDate, rules: PricingRules): { price: number; regularPrice: number } {

@@ -3,8 +3,9 @@ import type { Dictionary } from '../types'
 
 export const no: Dictionary = {
   meta: {
+    homeTitle: 'Leiebil Montenegro uten depositum',
     siteDescription:
-      'Familiedrevet bilutleie i Montenegro med henting på flyplassene i Podgorica og Tivat.',
+      'Leiebil i Montenegro uten depositum og uten krav om kredittkort. En lokal familie møter deg på flyplassen i Podgorica eller Tivat. Betal ved henting.',
   },
   a11y: {
     skipToContent: 'Hopp til innholdet',
@@ -90,6 +91,8 @@ export const no: Dictionary = {
     chooseTime: 'Velg tid',
     earlyMorning: 'Tidlig morgen',
     graceNote: 'Leverer du inntil 2 timer senere enn hentetiden, regnes det ikke som en ekstra dag.',
+    tooSoonHelp: (hours) =>
+      `Vi trenger minst ${hours} timer på å klargjøre en bil. Trenger du bil før det, skriv til oss på WhatsApp, så sier vi fra om vi kan hjelpe.`,
     name: 'Fullt navn',
     email: 'E-post',
     phone: 'Telefonnummer',
@@ -122,11 +125,15 @@ export const no: Dictionary = {
       consent: 'Bekreft at du har lest personvernerklæringen og vilkårene.',
       fromTime: 'Velg hentetid.',
       toTime: 'Velg leveringstid.',
+      tooSoon: (hours) => `Mindre enn ${hours} timer fra nå.`,
       tooLong: 'Teksten er for lang.',
       invalid: 'Sjekk dette feltet.',
     },
   },
   carPage: {
+    metaTitle: (car) => `Lei ${car} i Montenegro`,
+    metaDescription: (note) =>
+      `${note} Uten depositum og uten krav om kredittkort. Henting på flyplassen i Podgorica eller Tivat.`,
     backToCars: 'Alle biler',
     includedTitle: 'Inkludert',
     included: ['Fri kjørelengde', 'Grunnforsikring (CDW)', 'Levering på flyplassen', 'Telefonhjelp døgnet rundt'],
@@ -150,7 +157,8 @@ export const no: Dictionary = {
   home: {
     hero: {
       title: 'Ta den vakre veien.',
-      lede: 'Familiedrevet bilutleie i Montenegro, med henting på flyplassene i Podgorica og Tivat.',
+      lede: (price) =>
+        `Familiedrevet bilutleie i Montenegro, fra ${price} per dag. Uten depositum og uten krav om kredittkort. Vi møter deg på flyplassene i Podgorica og Tivat.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'Ingen depositum · Betal ved henting',
       imageAlt: 'Rijeka Crnojevića, Montenegro',
@@ -166,12 +174,14 @@ export const no: Dictionary = {
     distances: {
       eyebrow: 'Landet er lite',
       title: 'Hele landet er en dagstur.',
-      lede: 'Montenegro er 13 812 km². Fra parkeringen ved Tivat lufthavn kan du være ved Adriaterhavet, inne i et canyon eller over en isbresjø før lunsj. Derfor lønner det seg å leie bil her i stedet for å kjøpe turer.',
-      fromTivat: 'Fra Tivat lufthavn',
+      lede: 'Montenegro er 13 812 km². Fra begge flyplassene kan du være ved Adriaterhavet, inne i et canyon eller over en isbresjø før lunsj. Derfor lønner det seg å leie bil her i stedet for å kjøpe turer.',
+      chooseAirport: 'Velg flyplass',
+      from: { podgorica: 'Fra Podgorica lufthavn', tivat: 'Fra Tivat lufthavn' },
       distance: 'Avstand',
       drive: 'Kjøretid',
+      season: 'Om sommeren må du regne med kø og forsinkelser, særlig langs kysten. Beregn ekstra tid.',
       footnote:
-        'Omtrentlig, i normal trafikk. I juli og august tar kystveien lengre tid — fergen Kamenari–Lepetane sparer omtrent en halvtime mot Herceg Novi.',
+        'Tidene er omtrentlige, uten tett trafikk. Fergen Kamenari–Lepetane sparer omtrent en halvtime mot Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',
@@ -210,13 +220,13 @@ export const no: Dictionary = {
       title: 'Spørsmålene alle stiller.',
       lede: 'Alt som er verdt å vite før du bestiller. Lurer du fortsatt på noe? Bare spør.',
       border: {
-        q: 'Kan jeg kjøre til Albania, Bosnia eller Kroatia?',
+        q: 'Kan jeg kjøre til Albania, Bosnia, Kroatia eller Serbia?',
         a: (fee) =>
           `Ja. Si fra når du bestiller: for å krysse grensen trenger du en signert papirkontrakt med vårt stempel og et grønt kort, som vi gjør klart før overleveringen. Gebyr for grensepassering: ${fee}, én gang per leieforhold.`,
       },
       deposit: {
-        q: 'Må jeg betale depositum?',
-        a: 'Nei. Det er ikke depositum på noen bil.',
+        q: 'Trenger jeg depositum eller kredittkort?',
+        a: 'Nei. Det er ikke depositum på noen bil, og vi reserverer ikke penger på kortet ditt. Du kan betale med debetkort eller kontant.',
       },
       excess: {
         q: 'Hva med egenandel?',

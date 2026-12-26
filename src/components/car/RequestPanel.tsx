@@ -7,6 +7,7 @@ import { ChatIcon } from '@/components/icons'
 import {
   TripFields,
   dateErrors,
+  useNow,
   useToday,
   type TripErrors,
   type TripField,
@@ -16,13 +17,14 @@ import { getCarById, type Car, type CarId } from '@/data/cars'
 import { contact } from '@/data/company'
 import { extras, type ExtraId } from '@/data/extras'
 import { isPickUpPointId } from '@/data/locations'
+import { MIN_NOTICE_HOURS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatCarName, formatDateRange, formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
-import { TIME_SLOTS } from '@/lib/dates'
+import { TIME_SLOTS, parseClockTime } from '@/lib/dates'
 import { checkGuest, type GuestField, type GuestValues } from '@/lib/guest'
 import { quote, type Quote } from '@/lib/quote'
-import { DATE_ERROR_FIELD, validateRentalDates, type DateField } from '@/lib/rental'
+import { DATE_ERROR_FIELD, isTooSoon, validateRentalDates, type DateField } from '@/lib/rental'
 // Types only: the server's check uses zod, which must not reach the browser.
 import type { RequestErrorCode, RequestErrors, RequestField } from '@/lib/request'
 import { readTrip, tripQuery, type Trip } from '@/lib/trip'
@@ -81,6 +83,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
   const r = t.request
   const pathname = usePathname()
   const today = useToday()
+  const now = useNow()
   const euro = (amount: number) => formatEuro(locale, amount)
 
   const form = useRef<HTMLFormElement>(null)
@@ -153,6 +156,13 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
       : undefined
   const estimate: Quote | undefined = dates?.ok ? quote({ car, ...dates, extraIds, fullCoverage }) : undefined
 
+  // Less than 24 hours of notice. Without a time yet, the last one of the day decides, so "today"
+  // is known at once. The estimate stays: the guest still needs it to ask on WhatsApp.
+  const tooSoon =
+    dates?.ok === true &&
+    now !== undefined &&
+    isTooSoon(dates.from, parseClockTime(times.fromTime) ?? '23:30', now)
+
   // Wrong dates show at once; everything else shows after the guest tries to send.
   const tripErrors: TripErrors = {
     loc: codes.loc && t.search.errors.location,
@@ -181,6 +191,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
     if (!times.fromTime) found.fromTime = 'invalid-from-time'
     if (!times.toTime) found.toTime = 'invalid-to-time'
     if (dates && !dates.ok) found[DATE_ERROR_FIELD[dates.error]] = dates.error
+    if (tooSoon) found.fromTime = 'too-soon'
     return found
   }
 
@@ -265,9 +276,20 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
     }
   }
 
+  function timeErrorText(field: TimeField): string | undefined {
+    if (field === 'fromTime' && (tooSoon || codes.fromTime === 'too-soon')) return r.errors.tooSoon(MIN_NOTICE_HOURS)
+    return codes[field] && r.errors[field]
+  }
+
   const place = isPickUpPointId(trip.loc) ? t.pickUpPoints[trip.loc] : undefined
   const tripText = dates?.ok
-    ? [formatDateRange(locale, dates.from, dates.to), place].filter(Boolean).join(', ')
+    ? [
+        formatDateRange(locale, dates.from, dates.to),
+        place,
+        times.fromTime && `${r.fromTime.toLowerCase()} ${times.fromTime}`,
+      ]
+        .filter(Boolean)
+        .join(', ')
     : undefined
   const whatsapp = (
     <a
@@ -322,7 +344,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
           placeClassName={styles.wide}
         />
         {(['fromTime', 'toTime'] as const).map((field) => (
-          <Field key={field} id={`panel-${field}`} label={r[field]} error={codes[field] && r.errors[field]}>
+          <Field key={field} id={`panel-${field}`} label={r[field]} error={timeErrorText(field)}>
             {(aria) => (
               <select
                 id={`panel-${field}`}
@@ -338,7 +360,18 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
             )}
           </Field>
         ))}
-        <p className={`${styles.note} ${styles.wide}`}>{r.graceNote}</p>
+        <div className={styles.wide}>
+          <p className={styles.note}>{r.graceNote}</p>
+          {/* Always in the page, so screen readers announce the text when it appears. */}
+          <div role="status" className={styles.tooSoon}>
+            {tooSoon && (
+              <>
+                <p>{r.tooSoonHelp(MIN_NOTICE_HOURS)}</p>
+                {whatsapp}
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
       <fieldset className={styles.options}>
@@ -409,7 +442,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
         </p>
       </div>
       <p className={styles.note}>{r.note}</p>
-      {whatsapp}
+      {!tooSoon && whatsapp}
     </form>
   )
 }

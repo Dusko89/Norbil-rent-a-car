@@ -1,14 +1,17 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
+import { JsonLd } from '@/components/JsonLd'
 import { RequestPanel } from '@/components/car/RequestPanel'
 import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
 import { extras } from '@/data/extras'
 import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
-import { LOCALES, localeConfig, localizedPath, type Locale } from '@/i18n/locales'
+import { localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
+import { pageMetadata } from '@/lib/seo'
+import { breadcrumbData } from '@/lib/structuredData'
 import styles from './CarDetail.module.css'
 
 // The car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
@@ -25,16 +28,12 @@ export function carMetadata(locale: Locale, id: string): Metadata {
   const car = getCarById(id)
   if (!car) return {}
   const t = getDictionary(locale)
-  const path = `/cars/${car.id}`
-  return {
-    title: formatCarName(locale, car),
-    description: `${t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}. ${t.carNotes[car.id]}`,
-    // Full canonical and hreflang rules come in Phase 5; this is the shape they will take.
-    alternates: {
-      canonical: localizedPath(locale, path),
-      languages: Object.fromEntries(LOCALES.map((l) => [localeConfig[l].htmlLang, localizedPath(l, path)])),
-    },
-  }
+  return pageMetadata({
+    locale,
+    path: `/cars/${car.id}`,
+    title: t.carPage.metaTitle(formatCarName(locale, car)),
+    description: t.carPage.metaDescription(t.carNotes[car.id]),
+  })
 }
 
 export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
@@ -44,6 +43,7 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
 
   return (
     <article className={styles.page}>
+      <JsonLd data={breadcrumbData(locale, `/cars/${car.id}`, formatCarName(locale, car))} />
       <div className={`wrap ${styles.top}`}>
         <TripLink className={styles.back} href={localizedPath(locale, '/')} hash="#fleet">
           ← {page.backToCars}
@@ -54,7 +54,7 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
         <Image
           className={styles.photo}
           src={car.images.hero}
-          alt=""
+          alt={formatCarName(locale, car)}
           width={1600}
           height={900}
           sizes="(max-width: 1000px) 100vw, 55vw"

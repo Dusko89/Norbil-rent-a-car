@@ -24,11 +24,49 @@
   color: var(--muted);
 }
 
+.airports {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--w-nav);
+}
+
+.airports a {
+  display: inline-block;
+  padding-block: var(--sp-1);
+}
+
 .board {
   padding: var(--sp-5);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
+}
+
+.origins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.origin {
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: var(--w-nav);
+  cursor: pointer;
+}
+
+.origin[aria-pressed='true'] {
+  background: var(--title);
+  border-color: var(--title);
+  color: var(--surface);
 }
 
 .table {
@@ -81,14 +119,33 @@
   font-size: var(--t-small);
 }
 
-.footnote {
+.season {
   margin: var(--sp-4) 0 0;
+  color: var(--title);
+  font-weight: var(--w-strong);
+}
+
+.footnote {
+  margin: var(--sp-2) 0 0;
   color: var(--muted);
   font-size: var(--t-small);
 }
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .board {
+    padding: var(--sp-4);
+  }
+
+  /* Long headings ("Odległość", "Czas jazdy") wrap instead of running into each other. */
+  .table thead th:not(:first-child) {
+    padding-left: var(--sp-3);
+    letter-spacing: 0;
+    white-space: normal;
   }
 }

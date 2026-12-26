@@ -10,11 +10,11 @@ import { z } from 'zod'
 import { getCarById, isCarId, type CarId } from '@/data/cars'
 import { extras, isExtraId, type ExtraId } from '@/data/extras'
 import { isPickUpPointId, type PickUpPointId } from '@/data/locations'
-import type { ClockTime, IsoDate } from '@/data/pricing'
+import type { ClockTime, IsoDate, LocalDateTime } from '@/data/pricing'
 import { LOCALES } from '@/i18n/locales'
 import { GUEST_MAX_LENGTH, ONE_LINE, isPhone, type GuestErrorCode } from './guest'
 import { quote, type Quote } from './quote'
-import { DATE_ERROR_FIELD, validateRentalDates, type DateField, type RentalDatesError } from './rental'
+import { DATE_ERROR_FIELD, isTooSoon, validateRentalDates, type DateField, type RentalDatesError } from './rental'
 
 const text = (max: number) => z.string({ error: 'required' }).trim().max(max, { error: 'too-long' })
 const requiredText = (max: number) => text(max).min(1, { error: 'required' })
@@ -43,7 +43,7 @@ const fields = z.object({
 })
 
 export type RequestField = keyof z.infer<typeof fields> | DateField
-export type RequestErrorCode = GuestErrorCode | RentalDatesError
+export type RequestErrorCode = GuestErrorCode | RentalDatesError | 'too-soon'
 export type RequestErrors = Partial<Record<RequestField, RequestErrorCode>>
 
 export type RentalRequest = z.infer<typeof fields> & {
@@ -58,7 +58,7 @@ export type RentalRequestResult =
   | { readonly ok: true; readonly request: RentalRequest; readonly quote: Quote }
   | { readonly ok: false; readonly errors: RequestErrors }
 
-export function parseRentalRequest(body: unknown, today: IsoDate): RentalRequestResult {
+export function parseRentalRequest(body: unknown, now: LocalDateTime): RentalRequestResult {
   // A body that is not an object is treated as an empty one, so every required field is reported.
   const input = typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {}
 
@@ -69,7 +69,7 @@ export function parseRentalRequest(body: unknown, today: IsoDate): RentalRequest
     to: input.to,
     fromTime: input.fromTime ?? '',
     toTime: input.toTime ?? '',
-    today,
+    today: now.slice(0, 10) as IsoDate,
   })
 
   const errors: RequestErrors = {}
@@ -79,9 +79,11 @@ export function parseRentalRequest(body: unknown, today: IsoDate): RentalRequest
     errors[field] ??= issue.message as RequestErrorCode
   }
   if (!dates.ok) errors[DATE_ERROR_FIELD[dates.error]] = dates.error
+  const tooSoon = dates.ok && dates.fromTime !== undefined && isTooSoon(dates.from, dates.fromTime, now)
+  if (tooSoon) errors.fromTime = 'too-soon'
 
   const car = parsed.success ? getCarById(parsed.data.carId) : undefined
-  if (!parsed.success || !dates.ok || !dates.fromTime || !dates.toTime || !car) return { ok: false, errors }
+  if (!parsed.success || !dates.ok || !dates.fromTime || !dates.toTime || tooSoon || !car) return { ok: false, errors }
 
   const { from, to, fromTime, toTime, days } = dates
   const { extraIds, fullCoverage } = parsed.data

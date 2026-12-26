@@ -2,8 +2,9 @@ import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
   meta: {
+    homeTitle: 'Car Rental Montenegro, No Deposit',
     siteDescription:
-      'Family-run car rental in Montenegro with pick-up at Podgorica and Tivat airports.',
+      'Rent a car in Montenegro with no deposit and no credit card needed. A local family meets you at Podgorica or Tivat airport. Free cancellation, pay at pick-up.',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -89,6 +90,8 @@ export const en: Dictionary = {
     chooseTime: 'Choose a time',
     earlyMorning: 'Early morning',
     graceNote: 'A return up to 2 hours later than the pick-up time does not add a day.',
+    tooSoonHelp: (hours) =>
+      `We need at least ${hours} hours to prepare a car. If you need one sooner, message us on WhatsApp and we will tell you if we can help.`,
     name: 'Full name',
     email: 'Email',
     phone: 'Phone number',
@@ -121,11 +124,15 @@ export const en: Dictionary = {
       consent: 'Please confirm that you have read the Privacy Policy and the Terms.',
       fromTime: 'Choose a pick-up time.',
       toTime: 'Choose a return time.',
+      tooSoon: (hours) => `Less than ${hours} hours from now.`,
       tooLong: 'This text is too long.',
       invalid: 'Please check this field.',
     },
   },
   carPage: {
+    metaTitle: (car) => `Rent a ${car} in Montenegro`,
+    metaDescription: (note) =>
+      `${note} No deposit, no credit card needed. Pick-up at Podgorica or Tivat airport.`,
     backToCars: 'All cars',
     includedTitle: 'Included',
     included: ['Unlimited mileage', 'Basic cover (CDW)', 'Airport delivery', '24/7 phone support'],
@@ -149,7 +156,8 @@ export const en: Dictionary = {
   home: {
     hero: {
       title: 'Take the scenic route.',
-      lede: 'A family-run car rental in Montenegro, with pick-up at Podgorica and Tivat airports.',
+      lede: (price) =>
+        `Family-run car rental in Montenegro, from ${price} a day. No deposit, no credit card needed. We meet you at Podgorica and Tivat airports.`,
       airports: 'Podgorica TGD · Tivat TIV',
       badge: 'No deposit · Pay at pick-up',
       imageAlt: 'Rijeka Crnojevića, Montenegro',
@@ -157,7 +165,7 @@ export const en: Dictionary = {
     fleet: {
       eyebrow: 'Our fleet',
       title: 'Our cars. Made for these roads.',
-      lede: 'Small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
+      lede: 'Looking for car hire in Montenegro? Our cars are small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
       partnerLabel: 'Partner fleet',
       partnerText:
         'Need something else, or a car in peak August? We arrange it through partner fleets in Tivat and Podgorica, also with no deposit. If a partner hands over the car, you know in advance.',
@@ -165,12 +173,14 @@ export const en: Dictionary = {
     distances: {
       eyebrow: 'The country is small',
       title: 'The whole country is a day trip.',
-      lede: 'Montenegro is 13 812 km². From the car park at Tivat airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
-      fromTivat: 'From Tivat airport',
+      lede: 'Montenegro is 13 812 km². From either airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
+      chooseAirport: 'Choose the airport',
+      from: { podgorica: 'From Podgorica airport', tivat: 'From Tivat airport' },
       distance: 'Distance',
       drive: 'Drive',
+      season: 'In summer, expect queues and delays, especially along the coast. Allow extra time.',
       footnote:
-        'Approximate, in normal traffic. July and August on the coast road add time — the Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
+        'Times are approximate, without heavy traffic. The Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
     },
     standard: {
       eyebrow: 'Norsk standard',
@@ -209,13 +219,13 @@ export const en: Dictionary = {
       title: 'The questions everyone asks.',
       lede: 'Everything worth knowing before you book. Still unsure about something? Just ask.',
       border: {
-        q: 'Can I drive into Albania, Bosnia or Croatia?',
+        q: 'Can I drive into Albania, Bosnia, Croatia or Serbia?',
         a: (fee) =>
           `Yes. Tell us when you book: crossing a border needs a signed paper contract with our stamp and a green card, which we prepare before handover. Cross-border fee: ${fee}, once per rental.`,
       },
       deposit: {
-        q: 'Is there a deposit?',
-        a: 'No. There is no deposit on any car.',
+        q: 'Do I need a deposit or a credit card?',
+        a: 'No. There is no deposit on any car, and we do not block money on your card. You can pay by debit card or in cash.',
       },
       excess: {
         q: 'What about excess?',

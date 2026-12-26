@@ -1,7 +1,15 @@
 // Checks the rental dates and times a guest chose. The same function runs in the browser (to show
 // an error next to the field) and on the server (which never trusts the browser).
 
-import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, RETURN_GRACE_MINUTES, type ClockTime, type IsoDate } from '@/data/pricing'
+import {
+  MAX_RENTAL_DAYS,
+  MIN_NOTICE_HOURS,
+  MIN_RENTAL_DAYS,
+  RETURN_GRACE_MINUTES,
+  type ClockTime,
+  type IsoDate,
+  type LocalDateTime,
+} from '@/data/pricing'
 import { daysBetween, minutesOfDay, parseClockTime, parseIsoDate } from './dates'
 
 export type RentalDatesError =
@@ -59,6 +67,13 @@ export function rentalDays(from: IsoDate, to: IsoDate, times?: RentalTimes): num
   if (!times) return days
   const lateBy = minutesOfDay(times.dropOff) - minutesOfDay(times.pickUp)
   return lateBy > RETURN_GRACE_MINUTES ? days + 1 : days
+}
+
+// True when the pick-up is less than 24 hours away. Both times are read as clock times in
+// Montenegro, so "the same time tomorrow" is always enough, also when the clocks change.
+export function isTooSoon(from: IsoDate, fromTime: ClockTime, now: LocalDateTime): boolean {
+  const noticeMs = Date.parse(`${from}T${fromTime}Z`) - Date.parse(`${now}Z`)
+  return noticeMs < MIN_NOTICE_HOURS * 3_600_000
 }
 
 export function validateRentalDates({ from, to, fromTime, toTime, today }: Input): RentalDatesResult {

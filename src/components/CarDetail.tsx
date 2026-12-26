@@ -7,7 +7,7 @@ import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
 import styles from './CarDetail.module.css'
 
-// Skeleton car page, shared by /cars/<id>, /no/cars/<id> and /pl/cars/<id>.
+// Skeleton car page, shared by /cars/<id>, /no/leiebil/<id> and /pl/samochody/<id>.
 // It proves that a car page is rendered as HTML on the server and that an unknown id is a 404.
 // Phase 3 builds the full page.
 

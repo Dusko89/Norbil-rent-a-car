@@ -14,7 +14,7 @@ type Props = { current: Locale; label: string }
 
 // The only client part of the header. Each language link points to the same page in that
 // language and keeps the dates and location:
-//   /cars/renault-clio?from=2027-06-01&loc=tivat  ->  /no/cars/renault-clio?from=2027-06-01&loc=tivat
+//   /cars/renault-clio?from=2027-06-01&loc=tivat  ->  /no/leiebil/renault-clio?from=2027-06-01&loc=tivat
 //
 // Plain <a> instead of next/link: each language has its own root layout, and Next.js does a full
 // page load between root layouts anyway.

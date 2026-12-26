@@ -29,6 +29,17 @@ export function formatDriveTime(minutes: number): string {
   return rest === 0 ? `${hours} h` : `${hours} h ${rest}`
 }
 
+// "Tue 1 Jun 2027" the way each language writes it.
+export function formatDate(locale: Locale, date: IsoDate): string {
+  return new Intl.DateTimeFormat(intlLocales[locale], {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(date))
+}
+
 // "1–8 Jun 2027" the way each language writes it. Dates have no time zone, so UTC is used on both ends.
 export function formatDateRange(locale: Locale, from: IsoDate, to: IsoDate): string {
   return new Intl.DateTimeFormat(intlLocales[locale], { dateStyle: 'medium', timeZone: 'UTC' }).formatRange(

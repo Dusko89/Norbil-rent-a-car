@@ -1,0 +1,136 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { addDays, todayInMontenegro } from '@/lib/dates'
+import { POST } from './route'
+
+// Nothing leaves the computer: fetch is replaced, and the key is invented.
+const resend = vi.fn<typeof fetch>()
+const log = vi.spyOn(console, 'error')
+
+const today = todayInMontenegro()
+const valid = {
+  locale: 'no',
+  carId: 'renault-clio',
+  loc: 'tivat',
+  from: addDays(today, 30),
+  to: addDays(today, 37),
+  fromTime: '10:00',
+  toTime: '12:00',
+  extraIds: [],
+  fullCoverage: false,
+  name: 'Test Guest',
+  email: 'guest@example.com',
+  phone: '+47 000 00 000',
+  flight: '',
+  message: '',
+  consent: true,
+  website: '',
+}
+
+function send(body: unknown, headers: Record<string, string> = {}) {
+  const json = typeof body === 'string' ? body : JSON.stringify(body)
+  return POST(
+    new Request('http://localhost/api/request', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'content-length': String(new TextEncoder().encode(json).length),
+        ...headers,
+      },
+      body: json,
+    }),
+  )
+}
+
+const sentEmails = () =>
+  resend.mock.calls.map(([url, init]) => ({
+    url,
+    headers: new Headers(init?.headers),
+    body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+  }))
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', resend)
+  vi.stubEnv('RESEND_API_KEY', 'test-key')
+  resend.mockReset().mockImplementation(async () => Response.json({ id: 'test' }))
+  log.mockReset()
+})
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+})
+
+describe('POST /api/request', () => {
+  it('sends the request to NORBIL and a confirmation to the guest', async () => {
+    const response = await send(valid)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ ok: true })
+
+    const [owner, guest] = sentEmails()
+    expect(owner).toMatchObject({
+      url: 'https://api.resend.com/emails',
+      body: { to: ['booking@norbil.me'], reply_to: 'guest@example.com' },
+    })
+    expect(guest).toMatchObject({ body: { to: ['guest@example.com'], reply_to: 'booking@norbil.me' } })
+    expect(String(guest?.body.subject)).toContain('Vi har mottatt forespørselen din')
+    expect(owner?.headers.get('authorization')).toBe('Bearer test-key')
+    // Resend refuses requests without one, and Workers do not add it.
+    expect(owner?.headers.get('user-agent')).toBeTruthy()
+  })
+
+  it('uses the same key when the same request is sent again, so nobody gets it twice', async () => {
+    await send(valid)
+    await send(valid)
+    await send({ ...valid, fullCoverage: true })
+    const keys = sentEmails().map(({ headers }) => headers.get('idempotency-key'))
+    expect(keys[0]).toBe(keys[2])
+    expect(keys[1]).toBe(keys[3])
+    expect(new Set(keys).size).toBe(4)
+  })
+
+  it('answers with error codes and sends nothing when a field is wrong', async () => {
+    const response = await send({ ...valid, email: 'guest', consent: false })
+    expect(response.status).toBe(422)
+    expect(await response.json()).toEqual({ ok: false, errors: { email: 'invalid', consent: 'required' } })
+    expect(resend).not.toHaveBeenCalled()
+  })
+
+  it('refuses a filled trap field, broken JSON, other content types and large bodies', async () => {
+    expect((await send({ ...valid, website: 'https://example.com' })).status).toBe(400)
+    expect((await send('{')).status).toBe(400)
+    expect((await send(valid, { 'content-type': 'text/plain' })).status).toBe(415)
+    expect((await send({ ...valid, message: 'a'.repeat(30_000) })).status).toBe(413)
+    expect(resend).not.toHaveBeenCalled()
+  })
+
+  it('fails, and does not write to the guest, when NORBIL did not get the request', async () => {
+    resend.mockResolvedValueOnce(Response.json({ name: 'daily_quota_exceeded' }, { status: 429 }))
+    expect((await send(valid)).status).toBe(502)
+    expect(resend).toHaveBeenCalledTimes(1)
+  })
+
+  it('still succeeds when only the guest’s confirmation fails', async () => {
+    resend.mockResolvedValueOnce(Response.json({ id: 'test' })).mockRejectedValueOnce(new Error('offline'))
+    expect((await send(valid)).status).toBe(200)
+    expect(log).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not claim success without an API key', async () => {
+    vi.stubEnv('RESEND_API_KEY', '')
+    expect((await send(valid)).status).toBe(502)
+    expect(resend).not.toHaveBeenCalled()
+  })
+
+  it('never logs personal data, even when Resend repeats it in an error', async () => {
+    resend.mockImplementation(async () =>
+      Response.json({ name: 'validation_error', message: 'Invalid: guest@example.com' }, { status: 400 }),
+    )
+    await send(valid)
+    expect(log).toHaveBeenCalled()
+    const logged = JSON.stringify(log.mock.calls)
+    expect(logged).toContain('validation_error')
+    for (const secret of ['guest@example.com', 'Test Guest', '000 00 000', 'test-key']) {
+      expect(logged).not.toContain(secret)
+    }
+  })
+})

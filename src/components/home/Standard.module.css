@@ -1,0 +1,60 @@
+/* The one dark band on the page: --action is the deep green, --reverse the light text on it. */
+.standard {
+  padding-block: var(--section-y);
+  background: var(--action);
+  color: var(--reverse);
+}
+
+.eyebrow {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--t-label);
+  font-weight: var(--w-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 22ch;
+  color: inherit;
+}
+
+.lede {
+  max-width: 56ch;
+  margin-bottom: var(--sp-7);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding-top: var(--sp-4);
+  border-top: 1px solid rgb(255 248 235 / 0.35);
+}
+
+.item h3 {
+  margin: 0 0 var(--sp-2);
+  color: inherit;
+  font-size: calc(var(--t-body) * 1.1);
+}
+
+.item p {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

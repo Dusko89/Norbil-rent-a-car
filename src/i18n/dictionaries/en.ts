@@ -37,9 +37,89 @@ export const en: Dictionary = {
     bags: 'Bags',
     transmission: 'Transmission',
     fuel: 'Fuel',
+    seatsCount: (count) => `${count} ${count === 1 ? 'seat' : 'seats'}`,
+    bagsCount: (count) => `${count} ${count === 1 ? 'bag' : 'bags'}`,
   },
   home: {
-    carsHeading: 'Cars',
+    hero: {
+      title: 'Take the scenic route.',
+      lede: 'A family-run car rental in Montenegro, with pick-up at Podgorica and Tivat airports.',
+      airports: 'Podgorica TGD · Tivat TIV',
+      badge: 'No deposit · Pay at pick-up',
+      imageAlt: 'Rijeka Crnojevića, Montenegro',
+    },
+    fleet: {
+      eyebrow: 'Our fleet',
+      title: 'Our cars. Made for these roads.',
+      lede: 'Small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
+      partnerLabel: 'Partner fleet',
+      partnerText:
+        'Need something else, or a car in peak August? We arrange it through partner fleets in Tivat and Podgorica, also with no deposit. If a partner hands over the car, you know in advance.',
+    },
+    distances: {
+      eyebrow: 'The country is small',
+      title: 'The whole country is a day trip.',
+      lede: 'Montenegro is 13 812 km². From the car park at Tivat airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
+      fromTivat: 'From Tivat airport',
+      distance: 'Distance',
+      drive: 'Drive',
+      footnote:
+        'Approximate, in normal traffic. July and August on the coast road add time — the Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
+    },
+    standard: {
+      eyebrow: 'Norsk standard',
+      title: 'A new company, so everything is written down.',
+      lede: 'We would rather show you the terms than invent five stars. Here is what the Norwegian half of the name is supposed to mean in practice.',
+      items: [
+        {
+          title: 'The full price in writing',
+          text: 'The website shows an estimate. Before you pay anything, we send the full price in writing, taxes included.',
+        },
+        {
+          title: 'In writing before you pay',
+          text: 'Excess, fuel policy and payment terms arrive in the booking email, not at the counter.',
+        },
+        {
+          title: 'Serviced on schedule',
+          text: 'Manufacturer intervals and service records kept for every car.',
+        },
+        {
+          title: 'Answers in your language',
+          text: 'Montenegrin, English and Norwegian, from the family that runs the rentals.',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Before you book',
+      title: 'The questions everyone asks.',
+      lede: 'Everything worth knowing before you book. Still unsure about something? Just ask.',
+      border: {
+        q: 'Can I drive into Albania, Bosnia or Croatia?',
+        a: (fee) =>
+          `Yes. Tell us when you book: crossing a border needs a signed paper contract with our stamp and a green card, which we prepare before handover. Cross-border fee: ${fee}, once per rental.`,
+      },
+      deposit: {
+        q: 'Is there a deposit?',
+        a: 'No. There is no deposit on any car.',
+      },
+      excess: {
+        q: 'What about excess?',
+        a: (min, max) =>
+          `Every car has basic cover with an excess of ${min} to ${max}, depending on the car; each car page shows its amount. Full coverage reduces it to €0.`,
+      },
+      licence: {
+        q: 'What licence do I need?',
+        a: 'Held for at least two years, and the driver must be 21 or over. Non-EU licences: bring an international permit alongside your own.',
+      },
+      payment: {
+        q: 'How and when do I pay?',
+        a: 'Nothing when you reserve. Card or cash at pick-up, against a contract you have already read.',
+      },
+      fuel: {
+        q: 'What about fuel?',
+        a: 'Full to full. Refuel near the return point and there is nothing left to settle.',
+      },
+    },
   },
   notFound: {
     title: 'Page not found',

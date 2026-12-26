@@ -1,6 +1,14 @@
 // Polish. Written for the site; a native speaker reviews it. /pl is published in R1.1.
 import type { Dictionary } from '../types'
 
+// Polish has three plural forms: 1 miejsce, 2–4 miejsca (also 22–24 …), 5+ miejsc (also 12–14).
+function polishPlural(count: number, one: string, few: string, many: string): string {
+  if (count === 1) return one
+  const lastDigit = count % 10
+  const lastTwo = count % 100
+  return lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14) ? few : many
+}
+
 export const pl: Dictionary = {
   meta: {
     siteDescription:
@@ -38,9 +46,89 @@ export const pl: Dictionary = {
     bags: 'Bagaże',
     transmission: 'Skrzynia biegów',
     fuel: 'Paliwo',
+    seatsCount: (count) => `${count} ${polishPlural(count, 'miejsce', 'miejsca', 'miejsc')}`,
+    bagsCount: (count) => `${count} ${polishPlural(count, 'bagaż', 'bagaże', 'bagaży')}`,
   },
   home: {
-    carsHeading: 'Samochody',
+    hero: {
+      title: 'Wybierz malowniczą trasę.',
+      lede: 'Rodzinna wypożyczalnia samochodów w Czarnogórze, z odbiorem na lotniskach w Podgoricy i Tivacie.',
+      airports: 'Podgorica TGD · Tivat TIV',
+      badge: 'Bez kaucji · Płatność przy odbiorze',
+      imageAlt: 'Rijeka Crnojevića, Czarnogóra',
+    },
+    fleet: {
+      eyebrow: 'Nasza flota',
+      title: 'Nasze samochody. Stworzone na te drogi.',
+      lede: 'Małe, oszczędne i dopasowane do tutejszej jazdy: wąskie uliczki starych miast na wybrzeżu, długie podjazdy w głębi kraju.',
+      partnerLabel: 'Flota partnerska',
+      partnerText:
+        'Potrzebujesz czegoś innego albo samochodu w szczycie sierpnia? Załatwimy to przez flotę partnerów w Tivacie i Podgoricy, również bez kaucji. Jeśli samochód przekazuje partner, wiesz o tym wcześniej.',
+    },
+    distances: {
+      eyebrow: 'Kraj jest mały',
+      title: 'Cały kraj to jednodniowa wycieczka.',
+      lede: 'Czarnogóra ma 13 812 km². Z parkingu na lotnisku w Tivacie przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
+      fromTivat: 'Z lotniska w Tivacie',
+      distance: 'Odległość',
+      drive: 'Czas jazdy',
+      footnote:
+        'Orientacyjnie, przy normalnym ruchu. W lipcu i sierpniu droga wzdłuż wybrzeża zajmuje więcej czasu — prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
+    },
+    standard: {
+      eyebrow: 'Norsk standard',
+      title: 'Nowa firma, więc wszystko jest na piśmie.',
+      lede: 'Wolimy pokazać warunki, niż wymyślać pięć gwiazdek. Tak w praktyce ma wyglądać norweska połowa naszej nazwy.',
+      items: [
+        {
+          title: 'Pełna cena na piśmie',
+          text: 'Strona pokazuje cenę szacunkową. Zanim cokolwiek zapłacisz, wyślemy pełną cenę na piśmie, z podatkami.',
+        },
+        {
+          title: 'Na piśmie przed płatnością',
+          text: 'Udział własny, zasady tankowania i warunki płatności dostaniesz w mailu z rezerwacją, nie przy ladzie.',
+        },
+        {
+          title: 'Serwis zgodnie z planem',
+          text: 'Przeglądy według zaleceń producenta i historia serwisowa każdego samochodu.',
+        },
+        {
+          title: 'Odpowiedzi w Twoim języku',
+          text: 'Po czarnogórsku, angielsku i norwesku, od rodziny, która prowadzi wypożyczalnię.',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Przed rezerwacją',
+      title: 'Pytania, które zadaje każdy.',
+      lede: 'Wszystko, co warto wiedzieć przed rezerwacją. Masz jeszcze wątpliwości? Po prostu zapytaj.',
+      border: {
+        q: 'Czy mogę pojechać do Albanii, Bośni albo Chorwacji?',
+        a: (fee) =>
+          `Tak. Powiedz nam przy rezerwacji: do przekroczenia granicy potrzebna jest podpisana papierowa umowa z naszą pieczątką i zielona karta, które przygotujemy przed przekazaniem samochodu. Opłata za przekroczenie granicy: ${fee}, jednorazowo za cały wynajem.`,
+      },
+      deposit: {
+        q: 'Czy jest kaucja?',
+        a: 'Nie. Żaden samochód nie wymaga kaucji.',
+      },
+      excess: {
+        q: 'A udział własny?',
+        a: (min, max) =>
+          `Każdy samochód ma podstawowe ubezpieczenie z udziałem własnym od ${min} do ${max}, zależnie od samochodu; strona każdego auta podaje kwotę. Pełne ubezpieczenie obniża go do 0 €.`,
+      },
+      licence: {
+        q: 'Jakiego prawa jazdy potrzebuję?',
+        a: 'Prawo jazdy musi mieć co najmniej dwa lata, a kierowca co najmniej 21 lat. Prawo jazdy spoza UE: zabierz międzynarodowe prawo jazdy razem ze swoim.',
+      },
+      payment: {
+        q: 'Jak i kiedy płacę?',
+        a: 'Nic przy rezerwacji. Kartą lub gotówką przy odbiorze, na podstawie umowy, którą już przeczytałeś.',
+      },
+      fuel: {
+        q: 'A paliwo?',
+        a: 'Pełny bak przy odbiorze i przy zwrocie. Zatankuj w pobliżu miejsca zwrotu i nie ma już nic do rozliczenia.',
+      },
+    },
   },
   notFound: {
     title: 'Nie znaleziono strony',

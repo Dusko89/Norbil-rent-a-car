@@ -21,7 +21,7 @@ export function Header({ locale }: { locale: Locale }) {
         </Link>
 
         <nav className={styles.nav} aria-label={t.a11y.mainNav}>
-          <a href={`${home}#cars`}>{t.nav.cars}</a>
+          <a href={`${home}#fleet`}>{t.nav.cars}</a>
           <a href="#contact">{t.nav.contact}</a>
         </nav>
 

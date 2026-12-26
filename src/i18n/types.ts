@@ -8,6 +8,9 @@ import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
 import type { DestinationId, PickUpPointId } from '@/data/locations'
 
+type TextItem = { readonly title: string; readonly text: string }
+type QuestionAnswer = { readonly q: string; readonly a: string }
+
 export type Dictionary = {
   readonly meta: {
     readonly siteDescription: string
@@ -46,9 +49,52 @@ export type Dictionary = {
     readonly bags: string
     readonly transmission: string
     readonly fuel: string
+    // "4 seats", "1 bag": counts need each language's plural rules.
+    readonly seatsCount: (count: number) => string
+    readonly bagsCount: (count: number) => string
   }
   readonly home: {
-    readonly carsHeading: string
+    readonly hero: {
+      readonly title: string
+      readonly lede: string
+      readonly airports: string
+      readonly badge: string
+      readonly imageAlt: string
+    }
+    readonly fleet: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly partnerLabel: string
+      readonly partnerText: string
+    }
+    readonly distances: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly fromTivat: string
+      readonly distance: string
+      readonly drive: string
+      readonly footnote: string
+    }
+    readonly standard: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly items: readonly [TextItem, TextItem, TextItem, TextItem]
+    }
+    readonly faq: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly lede: string
+      readonly border: { readonly q: string; readonly a: (fee: string) => string }
+      readonly deposit: QuestionAnswer
+      // The excess range comes from the car data, so the answer stays true when prices change.
+      readonly excess: { readonly q: string; readonly a: (min: string, max: string) => string }
+      readonly licence: QuestionAnswer
+      readonly payment: QuestionAnswer
+      readonly fuel: QuestionAnswer
+    }
   }
   readonly notFound: {
     readonly title: string

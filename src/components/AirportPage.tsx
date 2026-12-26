@@ -16,7 +16,7 @@ import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
 import { todayInMontenegro } from '@/lib/dates'
 import { lowestPricePerDay } from '@/lib/quote'
-import { pageAlternates } from '@/lib/seo'
+import { pageMetadata } from '@/lib/seo'
 import { breadcrumbData } from '@/lib/structuredData'
 import styles from './AirportPage.module.css'
 
@@ -24,13 +24,13 @@ type Props = { locale: Locale; airportId: AirportId }
 
 export function airportMetadata({ locale, airportId }: Props): Metadata {
   const t = airportTexts[airportId][locale]
-  const { path } = airports[airportId]
-  return {
+  // No price in these texts: Google keeps old descriptions for a while, and prices change by season.
+  return pageMetadata({
+    locale,
+    path: airports[airportId].path,
     title: t.metaTitle,
-    // No price here: Google keeps old descriptions for a while, and prices change by season.
     description: t.metaDescription,
-    alternates: pageAlternates(locale, path),
-  }
+  })
 }
 
 // The page of one airport. The search starts with this airport chosen, and the cars link to

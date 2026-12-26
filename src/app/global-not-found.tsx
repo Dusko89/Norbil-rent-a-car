@@ -5,6 +5,7 @@ import '@/styles/global.css'
 import { dmSans, manrope } from '@/app/fonts'
 import { LOCALES, localeConfig, localizedPath } from '@/i18n/locales'
 import { getDictionary } from '@/i18n'
+import { icons } from '@/lib/seo'
 
 // The 404 page for URLs that match no route at all. The site has three root layouts
 // (EN, NO, PL), so there is no single layout to build a 404 from; this file brings its own.
@@ -14,6 +15,7 @@ import { getDictionary } from '@/i18n'
 // Cloudflare free plan. It returns a real 404 status, and Next.js adds noindex.
 export const metadata: Metadata = {
   title: 'Page not found | NORBIL',
+  icons,
 }
 
 export default function GlobalNotFound() {

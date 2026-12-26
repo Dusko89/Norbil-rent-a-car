@@ -10,7 +10,7 @@ import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
 import { getDictionary } from '@/i18n'
-import { pageAlternates } from '@/lib/seo'
+import { pageMetadata } from '@/lib/seo'
 import { breadcrumbData } from '@/lib/structuredData'
 import styles from './CarDetail.module.css'
 
@@ -28,11 +28,12 @@ export function carMetadata(locale: Locale, id: string): Metadata {
   const car = getCarById(id)
   if (!car) return {}
   const t = getDictionary(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: `/cars/${car.id}`,
     title: formatCarName(locale, car),
     description: `${t.car.fromPerDay(formatEuro(locale, car.pricePerDay))}. ${t.carNotes[car.id]}`,
-    alternates: pageAlternates(locale, `/cars/${car.id}`),
-  }
+  })
 }
 
 export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {

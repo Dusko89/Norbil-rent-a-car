@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import sitemap from '@/app/sitemap'
 import { cars } from '@/data/cars'
-import { pageAlternates } from './seo'
+import { pageAlternates, pageMetadata } from './seo'
 
 describe('pageAlternates', () => {
   it('gives every language its full address, and English to everyone else', () => {
@@ -14,6 +14,20 @@ describe('pageAlternates', () => {
         pl: 'https://norbil.me/pl/samochody/renault-clio',
         'x-default': 'https://norbil.me/cars/renault-clio',
       },
+    })
+  })
+})
+
+describe('pageMetadata', () => {
+  it('shows the same title and description in Google and in a shared link', () => {
+    const meta = pageMetadata({ locale: 'pl', path: '/', title: 'Tytuł', description: 'Opis' })
+    expect(meta.title).toEqual({ absolute: 'Tytuł | NORBIL' })
+    expect(meta.openGraph).toMatchObject({
+      title: 'Tytuł | NORBIL',
+      description: 'Opis',
+      url: 'https://norbil.me/pl',
+      locale: 'pl_PL',
+      images: [{ url: 'https://norbil.me/og-image.jpg', width: 1200, height: 630 }],
     })
   })
 })

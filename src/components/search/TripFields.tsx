@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 import { pickUpPoints } from '@/data/locations'
 import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate, type LocalDateTime } from '@/data/pricing'
+import { CalendarIcon, PinIcon } from '@/components/icons'
 import type { Dictionary } from '@/i18n'
 import { addDays, nowInMontenegro, parseIsoDate, todayInMontenegro } from '@/lib/dates'
 import type { RentalDatesError } from '@/lib/rental'
@@ -59,9 +60,11 @@ type Props = {
   onChange: (field: TripField, value: string) => void
   // Lets the parent's grid place the wide pick-up field.
   placeClassName?: string
+  // The search shows an icon in front of each field.
+  iconClassName?: string
 }
 
-export function TripFields({ idPrefix, t, values, errors, today, onChange, placeClassName }: Props) {
+export function TripFields({ idPrefix, t, values, errors, today, onChange, placeClassName, iconClassName }: Props) {
   const s = t.search
   // The return date starts at the shortest rental after pick-up.
   const fromDate = parseIsoDate(values.from)
@@ -78,6 +81,7 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
   return (
     <>
       <div className={`${styles.field} ${placeClassName ?? ''}`}>
+        {iconClassName && <PinIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-loc`}>{s.location}</label>
         <select
           id={`${idPrefix}-loc`}
@@ -98,6 +102,7 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
       </div>
 
       <div className={styles.field}>
+        {iconClassName && <CalendarIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-from`}>{s.from}</label>
         <input
           id={`${idPrefix}-from`}
@@ -113,6 +118,7 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
       </div>
 
       <div className={styles.field}>
+        {iconClassName && <CalendarIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-to`}>{s.to}</label>
         <input
           id={`${idPrefix}-to`}

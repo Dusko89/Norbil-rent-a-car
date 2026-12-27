@@ -12,7 +12,7 @@
   gap: var(--sp-6);
 }
 
-.brand img {
+.brand > svg {
   width: 140px;
   height: auto;
 }

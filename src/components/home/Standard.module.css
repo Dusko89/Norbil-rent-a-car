@@ -1,8 +1,8 @@
-/* The one dark band on the page: --action is the deep green, --reverse the light text on it. */
+/* The one dark band on the page: --band is its colour, --on-band the light text on it. */
 .standard {
   padding-block: var(--section-y);
-  background: var(--action);
-  color: var(--reverse);
+  background: var(--band);
+  color: var(--on-band);
 }
 
 .eyebrow {

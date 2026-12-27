@@ -155,11 +155,31 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      title: 'Take the scenic route.',
+      eyebrow: 'Family-run car rental in Montenegro',
       lede: (price) =>
-        `Family-run car rental in Montenegro, from ${price} a day. No deposit, no credit card needed. We meet you at Podgorica and Tivat airports.`,
-      airports: 'Podgorica TGD · Tivat TIV',
-      badge: 'No deposit · Pay at pick-up',
+        `From ${price} a day, with no deposit. We meet you at Podgorica or Tivat airport with the keys.`,
+      trust: ['No deposit', 'No credit card needed', 'Unlimited mileage', 'Pay at pick-up'],
+      chooseScene: 'Choose a landscape',
+      scenes: {
+        coast: {
+          label: 'Coast',
+          place: 'Bay of Kotor',
+          title: { start: 'Take the scenic', marked: 'route' },
+          alt: 'Illustration of a red Renault Clio on the coast road above Perast',
+        },
+        lake: {
+          label: 'Lake',
+          place: 'Lake Skadar',
+          title: { start: 'Take it slow', marked: 'today' },
+          alt: 'Illustration of a yellow Volkswagen up! above the river bend at Pavlova Strana',
+        },
+        peaks: {
+          label: 'Peaks',
+          place: 'Durmitor',
+          title: { start: 'Stay for the', marked: 'stars' },
+          alt: 'Illustration of a silver Škoda Octavia by a lake on Durmitor at night',
+        },
+      },
       imageAlt: 'Rijeka Crnojevića, Montenegro',
     },
     fleet: {

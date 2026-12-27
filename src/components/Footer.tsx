@@ -1,6 +1,5 @@
-import Image from 'next/image'
-
 import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
+import { Logo } from '@/components/Logo'
 import { airports } from '@/data/airports'
 import { company, contact, reviewProfiles } from '@/data/company'
 import { localizedPath, type Locale } from '@/i18n/locales'
@@ -16,7 +15,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer id="contact" className={styles.footer}>
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.brand}>
-          <Image src="/brand/norbil-dark.svg" alt="NORBIL" width={150} height={36} />
+          <Logo label="NORBIL" />
           <p className={styles.signature} lang="en">
             {company.signature}
           </p>

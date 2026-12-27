@@ -4,6 +4,7 @@
 // The maps keyed by data ids (Record<CarId, string> and so on) also fail when a car,
 // an extra or a place is added to the data without text in every language.
 
+import type { SceneId } from '@/data/scenes'
 import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
 import type { DestinationId, DistanceOrigin, PickUpPointId } from '@/data/locations'
@@ -173,10 +174,23 @@ export type Dictionary = {
   }
   readonly home: {
     readonly hero: {
-      readonly title: string
+      readonly eyebrow: string
       readonly lede: (price: string) => string
-      readonly airports: string
-      readonly badge: string
+      readonly trust: readonly string[]
+      readonly chooseScene: string
+      // `marked` is the last word of the heading, the one with the brush stroke under it.
+      readonly scenes: Readonly<
+        Record<
+          SceneId,
+          {
+            readonly label: string
+            readonly place: string
+            readonly title: { readonly start: string; readonly marked: string }
+            readonly alt: string
+          }
+        >
+      >
+      // The photo on the airport pages.
       readonly imageAlt: string
     }
     readonly fleet: {

@@ -59,3 +59,68 @@ export function HeadsetIcon(props: IconProps) {
     </Icon>
   )
 }
+
+// The three landscapes in the hero.
+export function CoastIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 14C3 6 11 2 19 7c-3 0-4 1-5 3-2-1-5 0-5 2-2-.5-4 0-6 2Z" />
+      <path d="M14 10l1 8M3 19q2 2 4.5 0t4.5 0 4.5 0 4.5 0" />
+    </Icon>
+  )
+}
+
+export function LakeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 14h18l-4 5H7Z" />
+      <path d="M12 3v11M12 4l-7 8h7M15 7l4 5h-4Z" />
+    </Icon>
+  )
+}
+
+export function PeaksIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 20 10 5l4.2 8L17 9l5 11Z" />
+      <path d="m7 11 2 1 2-2 2 1" />
+    </Icon>
+  )
+}
+
+// Search fields and the trust points.
+export function PinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </Icon>
+  )
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </Icon>
+  )
+}
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+    </Icon>
+  )
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3 5 5.5v6c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5v-6Z" />
+      <path d="m9 11.8 2.2 2.2 4-4.2" />
+    </Icon>
+  )
+}

@@ -61,7 +61,7 @@ Set `NEXT_TELEMETRY_DISABLED=1` and keep Wrangler telemetry off.
 - Direction: "Scenic", approved by Dusko on 2026-12-23. Source files are in `handover.local/NORBIL-Runda-2/` (logo SVGs, `Scenic-tokeni.json`) and the PDFs next to it. The design is rebuilt as components, never copied as code.
 - `src/styles/tokens.css` is the source of truth once the tokens are moved there. CSS Modules, no Tailwind.
 - `--cta` only for the main booking action. `--action` for WhatsApp. `--spice` and `--sun` are decoration only, never for text.
-- The night palette applies only to the hero while the Durmitor scene is selected. Header, search, results and forms stay on the day palette.
+- The night palette covers the whole home page while the Durmitor scene is selected (changed by Dusko on 2026-12-27). Every other page stays on the day palette.
 - Typefaces: Manrope for headings and prices, DM Sans for text, Caveat only for signatures and postcards. Self-hosted, with their licences.
 - Rounded corners from the tokens (search 14 px, cards and buttons 9 px, car photos 4 px).
 - Logo: the Scenic mark (two peaks, road, orange sun), from the SVG files. Never retyped.

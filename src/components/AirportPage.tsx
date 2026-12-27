@@ -59,7 +59,7 @@ export function AirportPage({ locale, airportId }: Props) {
             ))}
           </ul>
         </div>
-        <div className={`wrap ${heroStyles.search}`}>
+        <div className={`wrap ${heroStyles.search}`} data-trip-search>
           <TripSearch locale={locale} path={airport.path} defaultLoc={airport.id} />
         </div>
       </section>

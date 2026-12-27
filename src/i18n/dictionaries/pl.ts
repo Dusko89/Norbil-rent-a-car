@@ -166,11 +166,31 @@ export const pl: Dictionary = {
   },
   home: {
     hero: {
-      title: 'Wybierz malowniczą trasę.',
+      eyebrow: 'Rodzinny wynajem aut w Czarnogórze',
       lede: (price) =>
-        `Rodzinna wypożyczalnia samochodów w Czarnogórze, od ${price} za dzień. Bez kaucji i bez wymaganej karty kredytowej. Czekamy na lotniskach w Podgoricy i Tivacie.`,
-      airports: 'Podgorica TGD · Tivat TIV',
-      badge: 'Bez kaucji · Płatność przy odbiorze',
+        `Od ${price} za dzień, bez kaucji. Czekamy z kluczykami na lotnisku w Podgoricy lub Tivacie.`,
+      trust: ['Bez kaucji', 'Bez karty kredytowej', 'Bez limitu kilometrów', 'Płatność przy odbiorze'],
+      chooseScene: 'Wybierz krajobraz',
+      scenes: {
+        coast: {
+          label: 'Wybrzeże',
+          place: 'Boka Kotorska',
+          title: { start: 'Wybierz malowniczą', marked: 'trasę' },
+          alt: 'Ilustracja: czerwone Renault Clio na nadmorskiej drodze nad Perastem',
+        },
+        lake: {
+          label: 'Jezioro',
+          place: 'Jezioro Szkoderskie',
+          title: { start: 'Dziś bez', marked: 'pośpiechu' },
+          alt: 'Ilustracja: żółty Volkswagen up! nad zakolem rzeki w Pavlova Strana',
+        },
+        peaks: {
+          label: 'Góry',
+          place: 'Durmitor',
+          title: { start: 'Zostań do pierwszych', marked: 'gwiazd' },
+          alt: 'Ilustracja: srebrna Škoda Octavia nad jeziorem w Durmitorze nocą',
+        },
+      },
       imageAlt: 'Rijeka Crnojevića, Czarnogóra',
     },
     fleet: {

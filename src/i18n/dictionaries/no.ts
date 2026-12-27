@@ -156,11 +156,31 @@ export const no: Dictionary = {
   },
   home: {
     hero: {
-      title: 'Ta den vakre veien.',
+      eyebrow: 'Familiedrevet leiebil i Montenegro',
       lede: (price) =>
-        `Familiedrevet bilutleie i Montenegro, fra ${price} per dag. Uten depositum og uten krav om kredittkort. Vi møter deg på flyplassene i Podgorica og Tivat.`,
-      airports: 'Podgorica TGD · Tivat TIV',
-      badge: 'Ingen depositum · Betal ved henting',
+        `Fra ${price} per dag, uten depositum. Vi møter deg med nøklene på flyplassen i Podgorica eller Tivat.`,
+      trust: ['Uten depositum', 'Uten krav om kredittkort', 'Fri kjørelengde', 'Betal ved henting'],
+      chooseScene: 'Velg landskap',
+      scenes: {
+        coast: {
+          label: 'Kysten',
+          place: 'Kotorbukta',
+          title: { start: 'Ta den vakre', marked: 'veien' },
+          alt: 'Illustrasjon av en rød Renault Clio på kystveien over Perast',
+        },
+        lake: {
+          label: 'Innsjøen',
+          place: 'Skadarsjøen',
+          title: { start: 'Ta det med ro i', marked: 'dag' },
+          alt: 'Illustrasjon av en gul Volkswagen up! over elvesvingen ved Pavlova Strana',
+        },
+        peaks: {
+          label: 'Fjellene',
+          place: 'Durmitor',
+          title: { start: 'Bli til stjernene', marked: 'lyser' },
+          alt: 'Illustrasjon av en sølvfarget Škoda Octavia ved en innsjø på Durmitor om natten',
+        },
+      },
       imageAlt: 'Rijeka Crnojevića, Montenegro',
     },
     fleet: {

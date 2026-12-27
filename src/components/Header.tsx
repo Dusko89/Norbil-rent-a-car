@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { Logo } from '@/components/Logo'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { MobileMenu, type NavItem } from '@/components/MobileMenu'
 import { ChatIcon } from '@/components/icons'
@@ -28,7 +28,7 @@ export function Header({ locale }: { locale: Locale }) {
     <header className={styles.header}>
       <div className={`wrap ${styles.bar}`}>
         <Link className={styles.logo} href={home} aria-label={t.a11y.homeLabel}>
-          <Image src="/brand/norbil-dark.svg" alt="" width={150} height={36} priority />
+          <Logo />
         </Link>
 
         <nav className={styles.nav} aria-label={t.a11y.mainNav}>

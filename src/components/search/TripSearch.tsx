@@ -3,6 +3,7 @@
 import { Suspense, useRef, useState, type FormEvent } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
+import { SearchIcon } from '@/components/icons'
 import { isPickUpPointId, type PickUpPointId } from '@/data/locations'
 import { getDictionary } from '@/i18n'
 import { localizedPath, type Locale } from '@/i18n/locales'
@@ -118,9 +119,11 @@ function SearchForm({ locale, path = '/', initial }: Props & { initial: Trip }) 
         today={today}
         onChange={onChange}
         placeClassName={styles.place}
+        iconClassName={styles.icon}
       />
 
       <button className={styles.submit} type="submit">
+        <SearchIcon />
         {s.submit}
       </button>
 

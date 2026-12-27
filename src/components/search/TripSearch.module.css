@@ -1,20 +1,80 @@
-/* A light card on the edge of the photo and the paper (Scenic). Day palette only. */
+/* A light card on the edge of the picture and the paper (Scenic). Day palette only.
+   Each field is an icon, a small label and a value; thin lines stand between the fields. */
 .search {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: var(--sp-3) var(--sp-4);
+  gap: var(--sp-3) var(--sp-5);
   align-items: start;
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5);
   background: var(--surface);
   color: var(--text);
+  border: 1px solid var(--line);
   border-radius: var(--r-search);
   filter: var(--shadow-search);
 }
 
+.search > div {
+  position: relative;
+  gap: 0;
+  padding-left: 36px;
+}
+
+.search > div + div::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--sp-1);
+  left: calc(-1 * var(--sp-3));
+  width: 1px;
+  background: var(--line);
+}
+
+.icon {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--title);
+}
+
+.search > div :is(select, input) {
+  min-height: 40px;
+  padding: 0 var(--sp-1);
+  margin-left: calc(-1 * var(--sp-1));
+  width: calc(100% + var(--sp-1));
+  border-color: transparent;
+  font-size: var(--t-body);
+  cursor: pointer;
+}
+
+/* Browsers indent the text of a select by about 4 px; this lines it up with the label. */
+.search > div select {
+  padding-left: 0;
+}
+
+/* The icon in front already says "calendar". The browser's own button is stretched, unseen, over
+   the whole field, so a tap anywhere opens the calendar. Typing a date still works. */
+.search input {
+  position: relative;
+}
+
+.search input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .submit {
-  align-self: end;
-  min-height: 48px;
-  padding: 0 var(--sp-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  align-self: center;
+  min-height: 60px;
+  padding: 0 var(--sp-7);
   background: var(--cta);
   color: var(--on-cta);
   border: 0;
@@ -24,14 +84,18 @@
   cursor: pointer;
 }
 
+.submit svg {
+  width: 22px;
+  height: 22px;
+}
+
 .submit:hover {
   background: var(--cta-hover);
 }
 
-/* Errors under a field push the inputs down; keep the button level with them. */
+/* Errors under a field make the row taller; keep the button level with the fields. */
 .search:has([aria-invalid='true']) .submit {
   align-self: start;
-  margin-top: calc(var(--t-label) * 1.5 + var(--sp-1));
 }
 
 .result {
@@ -44,10 +108,35 @@
   display: none;
 }
 
+@media (max-width: 1000px) {
+  .submit {
+    padding: 0 var(--sp-5);
+  }
+}
+
 @media (max-width: 860px) {
   .search {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: var(--sp-4);
+    gap: var(--sp-2) var(--sp-5);
+    padding: var(--sp-3);
+  }
+
+  .search > div {
+    padding-left: 28px;
+  }
+
+  .icon {
+    top: 14px;
+    width: 22px;
+    height: 22px;
+  }
+
+  /* With its label, which is part of the target, each field is over 50 px high. */
+  .search > div :is(select, input) {
+    min-height: 34px;
+    /* 16 px or more: a smaller size makes iPhones zoom in on the field. */
+    font-size: 1rem;
+    letter-spacing: -0.02em;
   }
 
   .place,
@@ -55,7 +144,28 @@
     grid-column: 1 / -1;
   }
 
-  .search:has([aria-invalid='true']) .submit {
-    margin-top: 0;
+  .place {
+    padding-bottom: var(--sp-1);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The first date starts a new row, so it needs no line in front of it. */
+  .search > .place + div::before {
+    display: none;
+  }
+
+  .submit {
+    min-height: 48px;
+  }
+}
+
+/* The narrowest phones: a full date needs its own row. */
+@media (max-width: 359px) {
+  .search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search > div + div::before {
+    display: none;
   }
 }

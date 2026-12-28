@@ -54,6 +54,13 @@ export const pl: Dictionary = {
   },
   car: {
     orSimilar: 'lub podobny',
+    from: 'Od',
+    perDay: '/ dzień',
+    noDeposit: 'Bez kaucji',
+    view: 'Zobacz auto',
+    exampleVehicle: 'Przykładowe auto',
+    illustration: 'Ilustracja',
+    totalForDays: (days) => `za ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}`,
     fromPerDay: (price) => `Od ${price} za dzień`,
     priceIsEstimate: 'Cena szacunkowa. Pełną cenę wyślemy przed rezerwacją.',
     seats: 'Miejsca',
@@ -201,11 +208,27 @@ export const pl: Dictionary = {
     },
     fleet: {
       eyebrow: 'Nasza flota',
-      title: 'Nasze samochody. Stworzone na te drogi.',
+      title: 'Wybierz auto.',
       lede: 'Małe, oszczędne i dopasowane do tutejszej jazdy: wąskie uliczki starych miast na wybrzeżu, długie podjazdy w głębi kraju.',
-      partnerLabel: 'Flota partnerska',
       partnerText:
         'Potrzebujesz czegoś innego albo samochodu w szczycie sierpnia? Załatwimy to przez flotę partnerów w Tivacie i Podgoricy, również bez kaucji. Jeśli samochód przekazuje partner, wiesz o tym wcześniej.',
+      filters: {
+        gearbox: 'Skrzynia biegów',
+        all: 'Wszystkie',
+        seats: 'Miejsca',
+        anySeats: 'Miejsca',
+        seatsFrom: (count) => `${count}+ miejsc`,
+        shown: (count) => `Liczba pokazanych samochodów: ${count}`,
+        empty: 'Żaden samochód nie pasuje do wybranych filtrów.',
+        clear: 'Wyczyść filtry',
+      },
+      pick: {
+        coast: 'Nasz wybór na wybrzeże',
+        lake: 'Nasz wybór nad jezioro',
+        peaks: 'Nasz wybór w góry',
+      },
+      askWhatsApp: 'Zapytaj na WhatsAppie',
+      whatsappMessage: 'Dzień dobry! Czy macie dostępne inne samochody?',
     },
     distances: {
       eyebrow: 'Kraj jest mały',

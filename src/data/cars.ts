@@ -45,6 +45,8 @@ type CarFields = {
   readonly fullCoveragePerDay: number
   readonly images: {
     readonly card: string
+    // A drawing of the model for the card. Without one the card shows the photo.
+    readonly cardIllustration?: string
     readonly hero: string
   }
 }
@@ -68,7 +70,9 @@ const carRecords = {
     excess: 600,
     fullCoveragePerDay: 10,
     images: {
+      // This temporary photo shows a 3-door up!; ours has 5 doors, as in the drawing.
       card: '/images/webp/card/volkswagen-up.webp',
+      cardIllustration: '/images/webp/card/volkswagen-up-illustration.webp',
       hero: '/images/webp/hero/volkswagen-up.webp',
     },
   },
@@ -87,6 +91,7 @@ const carRecords = {
     fullCoveragePerDay: 10,
     images: {
       card: '/images/webp/card/renault-clio.webp',
+      cardIllustration: '/images/webp/card/renault-clio-illustration.webp',
       hero: '/images/webp/hero/renault-clio.webp',
     },
   },
@@ -123,6 +128,7 @@ const carRecords = {
     fullCoveragePerDay: 15,
     images: {
       card: '/images/webp/card/skoda-octavia.webp',
+      cardIllustration: '/images/webp/card/skoda-octavia-illustration.webp',
       hero: '/images/webp/hero/skoda-octavia.webp',
     },
   },
@@ -184,4 +190,15 @@ export function isCarId(id: string): id is CarId {
 // Returns undefined for an unknown id, so a page can call notFound() and return a real 404.
 export function getCarById(id: string): Car | undefined {
   return cars.find((car) => car.id === id)
+}
+
+// The pictures on all car cards. Change to 'photo' to bring the photos back; nothing else changes.
+const CARD_PICTURES = 'illustration' as 'illustration' | 'photo'
+
+export type CardPicture = { readonly src: string; readonly kind: 'illustration' | 'photo' }
+
+export function cardPicture({ images }: Pick<Car, 'images'>): CardPicture {
+  return CARD_PICTURES === 'illustration' && images.cardIllustration
+    ? { src: images.cardIllustration, kind: 'illustration' }
+    : { src: images.card, kind: 'photo' }
 }

@@ -184,3 +184,35 @@ export function GoogleIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+// The facts on a car card.
+export function GearIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="5" cy="5" r="2" />
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="19" cy="5" r="2" />
+      <circle cx="5" cy="19" r="2" />
+      <circle cx="12" cy="19" r="2" />
+      <path d="M5 7v10m7-10v10m7-10v5H5" />
+    </Icon>
+  )
+}
+
+export function PersonIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4.5 21v-2a6.5 6.5 0 0 1 6.5-6h2a6.5 6.5 0 0 1 6.5 6v2" />
+    </Icon>
+  )
+}
+
+export function BagIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="6" width="16" height="14" rx="3" />
+      <path d="M9 6V3h6v3m-7 4v6m8-6v6M8 20v1m8-1v1" />
+    </Icon>
+  )
+}

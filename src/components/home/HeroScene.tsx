@@ -28,10 +28,12 @@ export function HeroScene({ eyebrow, lede, chooseScene, scenes }: Props) {
 
   // At night the whole page is dark, not only the hero. Leaving the home page brings the day back.
   useLayoutEffect(() => {
-    if (scene !== NIGHT_SCENE) return
     const page = document.documentElement
-    page.dataset.theme = 'night'
+    // The fleet's stylesheet reads this to mark the car of the chosen landscape.
+    page.dataset.scene = scene
+    if (scene === NIGHT_SCENE) page.dataset.theme = 'night'
     return () => {
+      delete page.dataset.scene
       delete page.dataset.theme
     }
   }, [scene])

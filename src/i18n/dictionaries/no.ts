@@ -46,6 +46,13 @@ export const no: Dictionary = {
   },
   car: {
     orSimilar: 'eller lignende',
+    from: 'Fra',
+    perDay: '/ dag',
+    noDeposit: 'Uten depositum',
+    view: 'Se bilen',
+    exampleVehicle: 'Eksempelbil',
+    illustration: 'Illustrasjon',
+    totalForDays: (days) => `for ${days} dager`,
     fromPerDay: (price) => `Fra ${price} per dag`,
     priceIsEstimate: 'Anslått pris. Vi sender deg full pris før du bestiller.',
     seats: 'Seter',
@@ -191,11 +198,27 @@ export const no: Dictionary = {
     },
     fleet: {
       eyebrow: 'Bilene våre',
-      title: 'Våre biler. Laget for disse veiene.',
+      title: 'Velg bil.',
       lede: 'Små, økonomiske og tilpasset kjøringen her: trange gater i gamlebyene ved kysten, lange stigninger inn i landet.',
-      partnerLabel: 'Partnerbiler',
       partnerText:
         'Trenger du noe annet, eller en bil midt i august? Vi ordner det gjennom partnere i Tivat og Podgorica, også uten depositum. Hvis en partner leverer bilen, får du vite det på forhånd.',
+      filters: {
+        gearbox: 'Girkasse',
+        all: 'Alle biler',
+        seats: 'Seter',
+        anySeats: 'Seter',
+        seatsFrom: (count) => `${count}+ seter`,
+        shown: (count) => `Viser ${count} ${count === 1 ? 'bil' : 'biler'}`,
+        empty: 'Ingen biler passer til valgene dine.',
+        clear: 'Nullstill',
+      },
+      pick: {
+        coast: 'Vårt valg for kysten',
+        lake: 'Vårt valg for innsjøen',
+        peaks: 'Vårt valg for fjellet',
+      },
+      askWhatsApp: 'Spør oss på WhatsApp',
+      whatsappMessage: 'Hei! Har dere flere biler å velge mellom?',
     },
     distances: {
       eyebrow: 'Landet er lite',

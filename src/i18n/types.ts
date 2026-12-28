@@ -61,6 +61,14 @@ export type Dictionary = {
   }
   readonly car: {
     readonly orSimilar: string
+    readonly from: string
+    readonly perDay: string
+    readonly noDeposit: string
+    readonly view: string
+    readonly exampleVehicle: string
+    readonly illustration: string
+    // Follows a total: "€245 for 7 days".
+    readonly totalForDays: (days: number) => string
     readonly fromPerDay: (price: string) => string
     readonly priceIsEstimate: string
     readonly seats: string
@@ -200,8 +208,20 @@ export type Dictionary = {
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
-      readonly partnerLabel: string
       readonly partnerText: string
+      readonly filters: {
+        readonly gearbox: string
+        readonly all: string
+        readonly seats: string
+        readonly anySeats: string
+        readonly seatsFrom: (count: number) => string
+        readonly shown: (count: number) => string
+        readonly empty: string
+        readonly clear: string
+      }
+      readonly pick: Readonly<Record<SceneId, string>>
+      readonly askWhatsApp: string
+      readonly whatsappMessage: string
     }
     readonly distances: {
       readonly eyebrow: string

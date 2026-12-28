@@ -45,6 +45,13 @@ export const en: Dictionary = {
   },
   car: {
     orSimilar: 'or similar',
+    from: 'From',
+    perDay: '/ day',
+    noDeposit: 'No deposit',
+    view: 'View car',
+    exampleVehicle: 'Example vehicle',
+    illustration: 'Illustration',
+    totalForDays: (days) => `for ${days} days`,
     fromPerDay: (price) => `From ${price} per day`,
     priceIsEstimate: 'Estimated price. We send you the full price before you book.',
     seats: 'Seats',
@@ -190,11 +197,27 @@ export const en: Dictionary = {
     },
     fleet: {
       eyebrow: 'Our fleet',
-      title: 'Our cars. Made for these roads.',
+      title: 'Choose your car.',
       lede: 'Looking for car hire in Montenegro? Our cars are small, economical and suited to the driving here: narrow old-town lanes on the coast, long climbs inland.',
-      partnerLabel: 'Partner fleet',
       partnerText:
         'Need something else, or a car in peak August? We arrange it through partner fleets in Tivat and Podgorica, also with no deposit. If a partner hands over the car, you know in advance.',
+      filters: {
+        gearbox: 'Gearbox',
+        all: 'All cars',
+        seats: 'Seats',
+        anySeats: 'Seats',
+        seatsFrom: (count) => `${count}+ seats`,
+        shown: (count) => `${count} ${count === 1 ? 'car' : 'cars'} shown`,
+        empty: 'No cars match those filters.',
+        clear: 'Clear filters',
+      },
+      pick: {
+        coast: 'Our pick for the coast',
+        lake: 'Our pick for the lake',
+        peaks: 'Our pick for the mountains',
+      },
+      askWhatsApp: 'Ask us on WhatsApp',
+      whatsappMessage: 'Hi! Do you have any other cars available?',
     },
     distances: {
       eyebrow: 'The country is small',

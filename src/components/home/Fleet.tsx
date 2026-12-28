@@ -1,14 +1,7 @@
 import Image from 'next/image'
 
-import {
-  BagIcon,
-  CheckIcon,
-  CoastIcon,
-  GearIcon,
-  LakeIcon,
-  PeaksIcon,
-  PersonIcon,
-} from '@/components/icons'
+import { CarSpecs } from '@/components/CarSpecs'
+import { CoastIcon, LakeIcon, PeaksIcon } from '@/components/icons'
 import { TripLink } from '@/components/search/TripLink'
 import { cardPicture, cars, type Car } from '@/data/cars'
 import { contact } from '@/data/company'
@@ -101,25 +94,7 @@ function CarCard({ locale, car, defaultLoc, showPick }: CardProps) {
             {car.model} <span className={styles.similar}>{t.car.orSimilar}</span>
           </TripLink>
         </h3>
-        <ul className={styles.specs}>
-          {/* The gearbox stands out: guests have mistaken a manual for an automatic before. */}
-          <li className={styles.gearbox}>
-            <GearIcon />
-            {t.transmissions[car.transmission]}
-          </li>
-          <li>
-            <PersonIcon />
-            {t.car.seatsCount(car.seats)}
-          </li>
-          <li>
-            <BagIcon />
-            {t.car.bagsCount(car.bags)}
-          </li>
-          <li>
-            <CheckIcon />
-            {t.car.noDeposit}
-          </li>
-        </ul>
+        <CarSpecs locale={locale} car={car} />
         <p className={styles.note}>{t.carNotes[car.id]}</p>
       </div>
 

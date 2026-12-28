@@ -172,6 +172,22 @@
   font-weight: var(--w-strong);
 }
 
+.before {
+  padding: var(--sp-4);
+  background: var(--paper);
+  border-radius: var(--r-button);
+  font-size: var(--t-small);
+}
+
+.before h3 {
+  margin: 0 0 var(--sp-1);
+  font-size: 1rem;
+}
+
+.before p {
+  margin: 0;
+}
+
 .send {
   display: grid;
 }
@@ -238,12 +254,44 @@
   font-weight: var(--w-strong);
 }
 
-/* On narrow phones two date fields side by side cut the date off; stack them instead. */
+/* Two fields side by side need every pixel on a phone. The browser's calendar button is stretched,
+   unseen, over the date field, as in the search: the date fits and a tap anywhere opens it. */
 @media (max-width: 420px) {
   .panel {
     padding: var(--sp-4);
   }
 
+  .fields {
+    gap: var(--sp-3) var(--sp-2);
+  }
+
+  /* 16 px or more: a smaller size makes iPhones zoom in on the field. */
+  .fields :is(input, select) {
+    padding-inline: var(--sp-2);
+    font-size: 1rem;
+  }
+
+  .fields input[type='date'] {
+    position: relative;
+  }
+
+  .fields input[type='date']::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Guest details need the full width: an email does not fit in half a phone. */
+  .guest .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The narrowest phones: a full date needs its own row. */
+@media (max-width: 359px) {
   .fields {
     grid-template-columns: minmax(0, 1fr);
   }

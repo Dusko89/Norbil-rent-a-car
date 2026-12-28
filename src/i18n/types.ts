@@ -126,6 +126,9 @@ export type Dictionary = {
     readonly flight: string
     readonly message: string
     // One sentence with two links in it.
+    // What a guest gets if the car has to change; the same rule as in section 5 of the Terms.
+    readonly beforeTitle: string
+    readonly beforeText: string
     readonly consent: {
       readonly before: string
       readonly privacy: string
@@ -176,8 +179,6 @@ export type Dictionary = {
     readonly driverRule: string
     readonly payment: string
     readonly paymentRule: string
-    readonly pricesTitle: string
-    readonly pricesNote: string
     readonly fullCoverage: string
     readonly perDay: (price: string) => string
     readonly perRental: (price: string) => string

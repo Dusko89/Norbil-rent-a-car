@@ -96,7 +96,7 @@ export const en: Dictionary = {
     optional: 'optional',
     fromTime: 'Pick-up time',
     toTime: 'Return time',
-    chooseTime: 'Choose a time',
+    chooseTime: 'Select time',
     earlyMorning: 'Early morning',
     graceNote: 'A return up to 2 hours later than the pick-up time does not add a day.',
     tooSoonHelp: (hours) =>
@@ -106,6 +106,9 @@ export const en: Dictionary = {
     phone: 'Phone number',
     flight: 'Flight number',
     message: 'Message',
+    beforeTitle: 'Before you send',
+    beforeText:
+      'If we need to change your car after your booking is confirmed, you’ll get the same or a higher category, the same transmission and at least the same number of seats. Boot space varies by model. Tell us if you’re bringing a pushchair or bulky luggage so we can check.',
     consent: {
       before: 'I have read the ',
       privacy: 'Privacy Policy',
@@ -156,8 +159,6 @@ export const en: Dictionary = {
     driverRule: '21 or over, licence held for 2 years',
     payment: 'Payment',
     paymentRule: 'Nothing now; card or cash at pick-up',
-    pricesTitle: 'Optional extras',
-    pricesNote: 'You choose extras when you send your request.',
     fullCoverage: 'Full coverage',
     perDay: (price) => `${price} per day`,
     perRental: (price) => `${price} per rental`,

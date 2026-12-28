@@ -105,7 +105,7 @@ export const pl: Dictionary = {
     optional: 'opcjonalnie',
     fromTime: 'Godzina odbioru',
     toTime: 'Godzina zwrotu',
-    chooseTime: 'Wybierz godzinę',
+    chooseTime: 'Wybierz',
     earlyMorning: 'Wcześnie rano',
     graceNote: 'Zwrot do 2 godzin później niż godzina odbioru nie dolicza kolejnego dnia.',
     tooSoonHelp: (hours) =>
@@ -115,6 +115,9 @@ export const pl: Dictionary = {
     phone: 'Numer telefonu',
     flight: 'Numer lotu',
     message: 'Wiadomość',
+    beforeTitle: 'Zanim wyślesz',
+    beforeText:
+      'Jeśli po potwierdzeniu rezerwacji będziemy musieli zmienić samochód, dostaniesz auto tej samej lub wyższej klasy, z taką samą skrzynią biegów i co najmniej taką samą liczbą miejsc. Pojemność bagażnika zależy od modelu. Daj znać, jeśli zabierasz wózek lub duży bagaż, a sprawdzimy, czy się zmieści.',
     consent: {
       before: 'Znam treść ',
       privacy: 'polityki prywatności',
@@ -167,8 +170,6 @@ export const pl: Dictionary = {
     driverRule: 'Co najmniej 21 lat, prawo jazdy od 2 lat',
     payment: 'Płatność',
     paymentRule: 'Nic teraz; kartą lub gotówką przy odbiorze',
-    pricesTitle: 'Dodatki do wyboru',
-    pricesNote: 'Dodatki wybierasz, wysyłając zapytanie.',
     fullCoverage: 'Pełne ubezpieczenie',
     perDay: (price) => `${price} za dzień`,
     perRental: (price) => `${price} za wynajem`,

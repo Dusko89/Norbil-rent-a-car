@@ -107,6 +107,9 @@ export const no: Dictionary = {
     phone: 'Telefonnummer',
     flight: 'Flightnummer',
     message: 'Melding',
+    beforeTitle: 'Før du sender',
+    beforeText:
+      'Hvis vi må bytte bilen etter at bestillingen din er bekreftet, får du en bil i samme eller høyere kategori, med samme type girkasse og minst like mange seter. Bagasjeplassen varierer fra modell til modell. Si fra om du har med barnevogn eller stor bagasje, så sjekker vi.',
     consent: {
       before: 'Jeg har lest ',
       privacy: 'personvernerklæringen',
@@ -157,8 +160,6 @@ export const no: Dictionary = {
     driverRule: 'Minst 21 år, førerkort i minst 2 år',
     payment: 'Betaling',
     paymentRule: 'Ingenting nå; kort eller kontant ved henting',
-    pricesTitle: 'Tillegg du kan velge',
-    pricesNote: 'Du velger tillegg når du sender forespørselen.',
     fullCoverage: 'Full dekning',
     perDay: (price) => `${price} per dag`,
     perRental: (price) => `${price} per leieforhold`,

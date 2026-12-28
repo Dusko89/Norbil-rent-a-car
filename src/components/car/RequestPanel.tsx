@@ -418,6 +418,11 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
         <GuestFields locale={locale} t={t} values={guest} errors={guestErrors} onChange={onGuestChange} />
       </div>
 
+      <section className={styles.before} aria-labelledby="before-title">
+        <h3 id="before-title">{r.beforeTitle}</h3>
+        <p>{r.beforeText}</p>
+      </section>
+
       <div className={styles.send}>
         {needsCheck && (
           <div className={checkIsInteractive ? styles.check : undefined}>

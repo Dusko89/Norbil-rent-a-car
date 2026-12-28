@@ -26,7 +26,25 @@
   align-items: start;
 }
 
+.picture {
+  position: relative;
+}
+
+/* The same label as on the cards. */
+.pictureNote {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  padding: 3px 9px;
+  color: #133831;
+  background: #fff7e7f2;
+  border-radius: 3px;
+  font-size: var(--t-label);
+  font-weight: var(--w-label);
+}
+
 .photo {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -62,16 +80,19 @@
   font-size: var(--t-h2);
 }
 
-.gearbox {
-  display: inline-block;
-  padding: 2px var(--sp-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  font-size: var(--t-small);
-  font-weight: var(--w-strong);
+/* Same colour as the name, so it does not read like small print. */
+.similar {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: var(--w-label);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
-.spec,
+.intro > ul {
+  margin-bottom: var(--sp-4);
+}
+
 .muted {
   color: var(--muted);
   font-size: var(--t-small);
@@ -152,10 +173,6 @@
 .terms dd {
   margin: 0;
   font-weight: var(--w-strong);
-}
-
-.block .muted {
-  margin: var(--sp-4) 0 0;
 }
 
 @media (max-width: 1000px) {

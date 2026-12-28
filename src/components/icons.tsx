@@ -234,6 +234,15 @@ export function PersonIcon(props: IconProps) {
   )
 }
 
+export function FuelIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M8 7h3v3H8Z" />
+      <path d="M14 12h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.75 1.75 0 0 0 3.5 0V8.5L17.5 5.5" />
+    </Icon>
+  )
+}
+
 export function BagIcon(props: IconProps) {
   return (
     <Icon {...props}>

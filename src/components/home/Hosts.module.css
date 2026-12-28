@@ -1,0 +1,122 @@
+/* White text on a darkened photo, the same by day and by night, so these colours are not tokens. */
+.hosts {
+  position: relative;
+  isolation: isolate;
+  /* The photo runs down to the footer, without the usual gap above it. */
+  margin-bottom: calc(-1 * var(--section-y));
+  padding-block: clamp(60px, 6vw, 118px);
+  background: #082931;
+  color: #fff;
+}
+
+.hosts img,
+.hosts::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hosts img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.hosts::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #041d20eb 0%, #052026c9 25%, #05202699 44%, transparent 78%);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--sp-3);
+  color: #ffd285;
+  font-size: 0.87rem;
+  font-weight: var(--w-strong);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 3px;
+  background: var(--spice);
+  border-radius: 90% 50% 80% 30%;
+  transform: rotate(-6deg);
+}
+
+.hosts h2 {
+  max-width: 13em;
+  margin: 0 0 22px;
+  color: #fff6df;
+}
+
+.text {
+  max-width: 29em;
+  margin: 0 0 var(--sp-3);
+  font-size: clamp(1.05rem, 1.35vw, 1.45rem);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: var(--sp-2);
+  color: #ffda91;
+  font-weight: var(--w-strong);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.link:focus-visible {
+  outline-color: #ffda91;
+}
+
+.link svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* On a tablet the text reaches further into the photo. */
+@media (max-width: 1100px) {
+  .hosts::before {
+    background: linear-gradient(90deg, #041d20eb 0%, #052026d9 45%, #05202699 70%, transparent 100%);
+  }
+}
+
+/* On a phone the photo shows at the top and the text stands on the dark part below it. */
+@media (max-width: 760px) {
+  .hosts {
+    padding-block: 186px 40px;
+  }
+
+  .hosts::before {
+    background: linear-gradient(180deg, transparent, #041d20bd 41%, #041d20f0 90%);
+  }
+
+  .hosts img {
+    object-position: 59% center;
+  }
+
+  .hosts h2 {
+    margin-bottom: 16px;
+  }
+
+  .text {
+    font-size: 1rem;
+  }
+}

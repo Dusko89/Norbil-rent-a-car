@@ -8,6 +8,7 @@ import { Distances } from './Distances'
 import { Faq } from './Faq'
 import { Fleet } from './Fleet'
 import { HomeHero } from './HomeHero'
+import { Hosts } from './Hosts'
 import { PickUpPoints } from './PickUpPoints'
 import { Postcards } from './Postcards'
 import { Reviews } from './Reviews'
@@ -35,6 +36,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Distances locale={locale} />
       <Standard t={t.home.standard} />
       <Faq locale={locale} />
+      <Hosts t={t.home.hosts} />
     </SceneProvider>
   )
 }

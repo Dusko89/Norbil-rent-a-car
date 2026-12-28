@@ -332,6 +332,17 @@ export const en: Dictionary = {
       close: 'Close',
       failed: 'The picture did not load. Close the postcard and open it again.',
     },
+    hosts: {
+      eyebrow: 'A note from us',
+      title: 'Meet your hosts.',
+      pictureAlt: 'The bend in the river at Pavlova Strana',
+      paragraphs: [
+        'We’re the Drakić family. We live between Norway and Montenegro and run NORBIL together. You can reach us throughout your rental, day or night.',
+        'Landing around lunchtime? Ask us where we’d stop on the way from the airport. We have a few favourites.',
+      ],
+      button: 'Ask us on WhatsApp',
+      whatsappMessage: 'Hi! Could you recommend a stop on my drive?',
+    },
     faq: {
       more: 'More questions',
       fewer: 'Fewer questions',

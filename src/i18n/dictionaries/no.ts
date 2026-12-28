@@ -333,6 +333,17 @@ export const no: Dictionary = {
       close: 'Lukk',
       failed: 'Bildet ble ikke lastet inn. Lukk postkortet og åpne det igjen.',
     },
+    hosts: {
+      eyebrow: 'En hilsen fra oss',
+      title: 'Møt vertene dine.',
+      pictureAlt: 'Elvesvingen ved Pavlova Strana',
+      paragraphs: [
+        'Vi er familien Drakić. Vi bor både i Norge og Montenegro og driver NORBIL sammen. Du kan nå oss gjennom hele leieperioden, dag og natt.',
+        'Lander du rundt lunsjtid? Spør oss hvor vi ville stoppet på vei fra flyplassen. Vi har noen favoritter.',
+      ],
+      button: 'Spør oss på WhatsApp',
+      whatsappMessage: 'Hei! Har dere tips til et fint stopp på veien?',
+    },
     faq: {
       more: 'Flere spørsmål',
       fewer: 'Færre spørsmål',

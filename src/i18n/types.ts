@@ -293,6 +293,14 @@ export type Dictionary = {
       readonly close: string
       readonly failed: string
     }
+    readonly hosts: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly pictureAlt: string
+      readonly paragraphs: readonly string[]
+      readonly button: string
+      readonly whatsappMessage: string
+    }
     readonly faq: {
       readonly more: string
       readonly fewer: string

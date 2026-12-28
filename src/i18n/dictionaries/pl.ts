@@ -343,6 +343,17 @@ export const pl: Dictionary = {
       close: 'Zamknij',
       failed: 'Obrazek się nie wczytał. Zamknij pocztówkę i otwórz ją ponownie.',
     },
+    hosts: {
+      eyebrow: 'Słowo od nas',
+      title: 'Poznaj swoich gospodarzy.',
+      pictureAlt: 'Zakole rzeki w Pavlova Strana',
+      paragraphs: [
+        'Jesteśmy rodziną Drakić. Żyjemy między Norwegią a Czarnogórą i razem prowadzimy NORBIL. Możesz się z nami skontaktować przez cały okres wynajmu, w dzień i w nocy.',
+        'Lądujesz w porze obiadu? Zapytaj, gdzie sami zatrzymalibyśmy się w drodze z lotniska. Mamy kilka ulubionych miejsc.',
+      ],
+      button: 'Zapytaj nas na WhatsAppie',
+      whatsappMessage: 'Dzień dobry! Czy możecie polecić miejsce na postój po drodze?',
+    },
     faq: {
       more: 'Więcej pytań',
       fewer: 'Mniej pytań',

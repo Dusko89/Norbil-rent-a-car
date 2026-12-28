@@ -1,0 +1,18 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Receives the email sent to booking@norbil.me. It is separate from the website, so deploying
+  // one never touches the other.
+  "name": "norbil-booking-mail",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  // It has no web address: only Email Routing can start it.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Secrets, set in Cloudflare and never written here:
+  //   FORWARD_TO      the mailbox that receives the email (a verified Email Routing address)
+  //   RESEND_API_KEY  a key with "Sending access" for norbil.me only
+  "observability": {
+    "enabled": true
+  }
+}

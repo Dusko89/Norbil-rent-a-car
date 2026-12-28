@@ -12,8 +12,7 @@ export type EmailContent = {
   readonly before: readonly string[]
   // The one sentence that must not be missed.
   readonly important?: string
-  readonly tableTitle: string
-  readonly rows: readonly EmailRow[]
+  readonly table?: { readonly title: string; readonly rows: readonly EmailRow[] }
   readonly after: readonly string[]
   readonly signature?: string
 }
@@ -36,7 +35,7 @@ export function renderEmail(content: EmailContent): Email {
   return { subject: content.subject, html: renderHtml(content), text: renderText(content) }
 }
 
-function renderHtml({ lang, subject, before, important, tableTitle, rows, after, signature }: EmailContent): string {
+function renderHtml({ lang, subject, before, important, table, after, signature }: EmailContent): string {
   // Everything passes through here, so nothing a guest typed can become HTML.
   const safe = (value: string) => escapeHtml(value).replaceAll('\n', '<br>')
   const paragraph = (value: string, style = '') => `<p style="margin:0 0 16px;${style}">${safe(value)}</p>`
@@ -55,15 +54,19 @@ function renderHtml({ lang, subject, before, important, tableTitle, rows, after,
 <p style="margin:0 0 24px;color:${color.title};font-size:20px;font-weight:bold;">NORBIL</p>
 ${before.map((text) => paragraph(text)).join('\n')}
 ${important ? paragraph(important, 'font-weight:bold;') : ''}
-<h1 style="margin:24px 0 8px;color:${color.title};font-size:18px;">${safe(tableTitle)}</h1>
+${
+  table
+    ? `<h1 style="margin:24px 0 8px;color:${color.title};font-size:18px;">${safe(table.title)}</h1>
 <table style="width:100%;table-layout:fixed;margin:0 0 16px;border-collapse:collapse;">
-${rows
+${table.rows
   .map(
     ([label, value]) =>
       `<tr><th scope="row" style="${cell}width:40%;padding-right:16px;color:${color.muted};font-weight:normal;text-align:left;">${safe(label)}</th><td style="${cell}font-weight:bold;">${safe(value)}</td></tr>`,
   )
   .join('\n')}
-</table>
+</table>`
+    : ''
+}
 ${after.map((text) => paragraph(text)).join('\n')}
 ${signature ? paragraph(signature) : ''}
 <p style="margin:24px 0 0;color:${color.muted};font-size:13px;">${safe(footer.join('\n'))}</p>
@@ -77,11 +80,11 @@ const footer = [
   `${company.legalName} · ${company.url.replace('https://', '')} · ${contact.email}`,
 ]
 
-function renderText({ before, important, tableTitle, rows, after, signature }: EmailContent): string {
+function renderText({ before, important, table, after, signature }: EmailContent): string {
   return [
     ...before,
     important,
-    `${tableTitle}\n${rows.map(([label, value]) => `${label}: ${value}`).join('\n')}`,
+    table && `${table.title}\n${table.rows.map(([label, value]) => `${label}: ${value}`).join('\n')}`,
     ...after,
     signature,
     `--\n${footer.join('\n')}`,

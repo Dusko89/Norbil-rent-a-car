@@ -25,8 +25,10 @@ export function guestEmail({ request, quote }: CheckedRequest): Email {
     subject: e.subject(car, formatDateRange(locale, request.from, request.to)),
     before: [e.greeting(greetingName(request.name)), e.received],
     important: e.notConfirmed,
-    tableTitle: e.summary,
-    rows: [[e.car, car], ...tripRows(request, locale), ...priceRows(quote, locale)],
+    table: {
+      title: e.summary,
+      rows: [[e.car, car], ...tripRows(request, locale), ...priceRows(quote, locale)],
+    },
     after: [e.estimate, e.questions(contact.phone.display), e.notYou],
     signature: contact.person,
   })
@@ -41,18 +43,20 @@ export function ownerEmail({ request, quote }: CheckedRequest): Email {
     lang: localeConfig[locale].htmlLang,
     subject: `New request: ${model}, ${formatDateRange(locale, request.from, request.to)}, ${request.name}`,
     before: ['A new rental request from the website. Reply to this email to answer the guest.'],
-    tableTitle: 'Request',
-    rows: [
-      ['Name', request.name],
-      ['Email', request.email],
-      ['Phone', request.phone],
-      ['Language', localeConfig[request.locale].nativeName],
-      ['Car', model],
-      ...tripRows(request, locale),
-      ['Flight', request.flight ?? '–'],
-      ...priceRows(quote, locale),
-      ['Message', request.message ?? '–'],
-    ],
+    table: {
+      title: 'Request',
+      rows: [
+        ['Name', request.name],
+        ['Email', request.email],
+        ['Phone', request.phone],
+        ['Language', localeConfig[request.locale].nativeName],
+        ['Car', model],
+        ...tripRows(request, locale),
+        ['Flight', request.flight ?? '–'],
+        ...priceRows(quote, locale),
+        ['Message', request.message ?? '–'],
+      ],
+    },
     after: ['The guest received an automatic email that says the reservation is not confirmed yet.'],
   })
 }

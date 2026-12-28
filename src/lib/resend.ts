@@ -14,11 +14,13 @@ type Message = {
   readonly email: Email
   // Resend sends one email per key within 24 hours, however often the guest presses "Send".
   readonly idempotencyKey: string
+  // Extra headers of the email itself.
+  readonly headers?: Readonly<Record<string, string>>
 }
 
 // Returns false instead of throwing. The log holds only a status and Resend's error name; its
 // error message can repeat an email address, so it is never logged.
-export async function sendEmail({ to, replyTo, email, idempotencyKey }: Message): Promise<boolean> {
+export async function sendEmail({ to, replyTo, email, idempotencyKey, headers }: Message): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.error('Email not sent: RESEND_API_KEY is not set')
@@ -42,6 +44,7 @@ export async function sendEmail({ to, replyTo, email, idempotencyKey }: Message)
         subject: email.subject,
         html: email.html,
         text: email.text,
+        headers,
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })

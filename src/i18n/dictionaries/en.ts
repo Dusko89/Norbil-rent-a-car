@@ -197,7 +197,6 @@ export const en: Dictionary = {
           alt: 'Illustration of a silver Škoda Octavia by a lake on Durmitor at night',
         },
       },
-      imageAlt: 'Rijeka Crnojevića, Montenegro',
     },
     fleet: {
       eyebrow: 'Our fleet',

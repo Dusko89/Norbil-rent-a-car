@@ -13,6 +13,8 @@ export type AirportText = {
   readonly title: string
   readonly lede: (price: string) => string
   readonly trust: readonly string[]
+  // The place in the drawing, so nobody takes it for the airport.
+  readonly picture: { readonly place: string; readonly alt: string }
   readonly pickUp: { readonly title: string; readonly steps: readonly { readonly title: string; readonly text: string }[] }
   readonly dropOff: { readonly title: string; readonly text: string }
   readonly deposit: { readonly title: string; readonly text: (excess: string) => string }
@@ -31,6 +33,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
         'Rent a car at Podgorica Airport with no deposit and no credit card needed. We meet you at arrivals, wait if your flight is late, and you pay at pick-up.',
       title: 'Car rental at Podgorica Airport, no deposit',
       lede: (price) => `From ${price} a day. No deposit, no credit card needed, and nothing to pay until you have the car.`,
+      picture: { place: 'Tara Canyon', alt: 'Illustration of a copper Volkswagen Touran on the road by the Tara bridge' },
       trust: ['Podgorica TGD', 'Day and night', 'Free cancellation'],
       pickUp: {
         title: 'How pick-up works',
@@ -70,6 +73,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
         'Lei bil på Podgorica flyplass uten depositum. Du trenger ikke kredittkort. Vi møter deg ved ankomst, venter hvis flyet er forsinket, og du betaler ved henting.',
       title: 'Leiebil på Podgorica flyplass, uten depositum',
       lede: (price) => `Fra ${price} per dag. Uten depositum, uten krav om kredittkort, og du betaler ingenting før du får bilen.`,
+      picture: { place: 'Tara-canyonet', alt: 'Illustrasjon av en kobberfarget Volkswagen Touran på veien ved Tara-broen' },
       trust: ['Podgorica TGD', 'Dag og natt', 'Gratis avbestilling'],
       pickUp: {
         title: 'Slik henter du bilen',
@@ -109,6 +113,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
         'Wynajem auta na lotnisku w Podgoricy bez kaucji i bez karty kredytowej. Czekamy na Ciebie przy przylotach, także gdy lot się opóźni. Płacisz przy odbiorze.',
       title: 'Wynajem auta na lotnisku w Podgoricy, bez kaucji',
       lede: (price) => `Od ${price} za dzień. Bez kaucji, bez wymaganej karty kredytowej i bez żadnych opłat przed odbiorem samochodu.`,
+      picture: { place: 'Kanion Tary', alt: 'Ilustracja: miedziany Volkswagen Touran na drodze przy moście na Tarze' },
       trust: ['Podgorica TGD', 'W dzień i w nocy', 'Bezpłatne odwołanie'],
       pickUp: {
         title: 'Jak wygląda odbiór',
@@ -151,6 +156,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       title: 'Car rental at Tivat Airport, no deposit',
       lede: (price) =>
         `From ${price} a day. Land by the bay, meet us at the airport and drive to the old town of Kotor in about 15 minutes.`,
+      picture: { place: 'Sveti Stefan', alt: 'Illustration of a blue Škoda Fabia Combi on the coast road above Sveti Stefan' },
       trust: ['Tivat TIV', 'We meet every flight you book with us', 'Free cancellation'],
       pickUp: {
         title: 'From the plane to the coast road',
@@ -216,6 +222,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       title: 'Leiebil på Tivat flyplass, uten depositum',
       lede: (price) =>
         `Fra ${price} per dag. Land ved bukta, møt oss på flyplassen og kjør til gamlebyen i Kotor på rundt 15 minutter.`,
+      picture: { place: 'Sveti Stefan', alt: 'Illustrasjon av en blå Škoda Fabia Combi på kystveien over Sveti Stefan' },
       trust: ['Tivat TIV', 'Vi møter alle fly du bestiller bil til', 'Gratis avbestilling'],
       pickUp: {
         title: 'Fra flyet til kystveien',
@@ -281,6 +288,7 @@ export const airportTexts: Record<AirportId, Record<Locale, AirportText>> = {
       title: 'Wynajem auta na lotnisku w Tivacie, bez kaucji',
       lede: (price) =>
         `Od ${price} za dzień. Lądujesz nad zatoką, spotykasz nas na lotnisku i w około 15 minut dojeżdżasz do starego miasta w Kotorze.`,
+      picture: { place: 'Sveti Stefan', alt: 'Ilustracja: niebieska Škoda Fabia Combi na drodze nad Sveti Stefan' },
       trust: ['Tivat TIV', 'Czekamy na każdy lot z rezerwacją u nas', 'Bezpłatne odwołanie'],
       pickUp: {
         title: 'Z samolotu na drogę wzdłuż wybrzeża',

@@ -204,7 +204,6 @@ export type Dictionary = {
         >
       >
       // The photo on the airport pages.
-      readonly imageAlt: string
     }
     readonly fleet: {
       readonly eyebrow: string

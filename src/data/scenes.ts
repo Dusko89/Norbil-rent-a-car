@@ -42,7 +42,10 @@ export function routeMapUrl(id: SceneId): string {
 
 const WIDTHS = [800, 1280, 1920] as const
 
-export function scenePicture(id: SceneId) {
+// The drawings on top of the airport pages, stored next to the three scenes.
+export type AirportPicture = 'tara' | 'sveti-stefan'
+
+export function scenePicture(id: SceneId | AirportPicture) {
   return {
     src: `/images/scenes/${id}-1280.webp`,
     srcSet: WIDTHS.map((width) => `/images/scenes/${id}-${width}.webp ${width}w`).join(', '),

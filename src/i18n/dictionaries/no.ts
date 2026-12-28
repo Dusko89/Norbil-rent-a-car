@@ -198,7 +198,6 @@ export const no: Dictionary = {
           alt: 'Illustrasjon av en sølvfarget Škoda Octavia ved en innsjø på Durmitor om natten',
         },
       },
-      imageAlt: 'Rijeka Crnojevića, Montenegro',
     },
     fleet: {
       eyebrow: 'Bilene våre',

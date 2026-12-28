@@ -208,7 +208,6 @@ export const pl: Dictionary = {
           alt: 'Ilustracja: srebrna Škoda Octavia nad jeziorem w Durmitorze nocą',
         },
       },
-      imageAlt: 'Rijeka Crnojevića, Czarnogóra',
     },
     fleet: {
       eyebrow: 'Nasza flota',

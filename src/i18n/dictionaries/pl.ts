@@ -268,11 +268,29 @@ export const pl: Dictionary = {
     concierge: {
       eyebrow: 'NORBIL Concierge · W cenie wynajmu',
       title: 'Zapytaj, dokąd my byśmy pojechali.',
-      text: 'Napisz, gdzie się zatrzymujesz i na co masz ochotę. Podzielimy się kilkoma pomysłami, a jeśli chcesz, pomożemy zarezerwować. Restauracji, skiperowi lub biuru płacisz bezpośrednio.',
-      signature: 'Rodzina Drakić',
-      contactNote: 'Pisz do nas o każdej porze po lokalne wskazówki. W pilnej sprawie dotyczącej wynajmu dzwoń do nas 24/7.',
+      pictureAlt: 'Stolik dla dwojga nad wodą w Peraście',
+      chooseTopic: 'W czym możemy pomóc?',
+      topics: [
+        {
+          label: 'Kolacja',
+          note: 'Stolik nad wodą czy spokojna konoba na wzgórzach? Napisz, gdzie się zatrzymujesz i co lubisz jeść. Zaproponujemy miejsce i możemy zarezerwować stolik.',
+          whatsappMessage: 'Dzień dobry! Czy pomogą nam Państwo znaleźć miejsce na kolację? Zatrzymujemy się w: ',
+        },
+        {
+          label: 'Rejs łodzią',
+          note: 'Spokojny poranek na jeziorze czy kąpiel w zatoce? Napisz, kiedy i w ile osób chcecie popłynąć. Skontaktujemy Was z lokalnym skiperem albo sprawdzimy godziny rejsów.',
+          whatsappMessage: 'Dzień dobry! Czy pomogą nam Państwo zaplanować rejs łodzią? Termin i liczba osób: ',
+        },
+        {
+          label: 'Z dziećmi',
+          note: 'Szukasz plaży z cieniem i miejsca na obiad w pobliżu? Napisz, w jakim wieku są dzieci i jak daleko chcecie jechać. Zaproponujemy kilka wygodnych przystanków.',
+          whatsappMessage: 'Dzień dobry! Co polecają Państwo na dzień z dziećmi? Wiek dzieci: ',
+        },
+      ],
       button: 'Zapytaj na WhatsAppie',
-      whatsappMessage: 'Dzień dobry! Prosimy o kilka lokalnych wskazówek. Zatrzymujemy się w: ',
+      terms: 'Nasza pomoc jest w cenie każdego wynajmu. Restauracji, skiperowi lub biuru płacisz bezpośrednio.',
+      contactNote: 'Pisz do nas o każdej porze po lokalne wskazówki. W pilnej sprawie dotyczącej wynajmu dzwoń do nas 24/7.',
+      signature: 'Rodzina Drakić',
     },
     faq: {
       eyebrow: 'Przed rezerwacją',

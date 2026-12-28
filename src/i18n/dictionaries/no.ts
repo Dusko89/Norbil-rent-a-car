@@ -258,11 +258,29 @@ export const no: Dictionary = {
     concierge: {
       eyebrow: 'NORBIL Concierge · Inkludert i leien',
       title: 'Spør oss hvor vi ville dratt.',
-      text: 'Fortell oss hvor dere bor og hva dere har lyst til å gjøre. Vi deler noen ideer og hjelper gjerne med å bestille. Restauranten, skipperen eller byrået betaler du direkte.',
-      signature: 'Familien Drakić',
-      contactNote: 'Send oss en melding når som helst for lokale tips. Trenger du rask hjelp med leiebilen, ring oss døgnet rundt.',
+      pictureAlt: 'Et bord for to ved vannet i Perast',
+      chooseTopic: 'Hva kan vi hjelpe med?',
+      topics: [
+        {
+          label: 'Middag',
+          note: 'Et bord ved vannet eller en rolig konoba i åsene? Fortell oss hvor dere bor og hva dere liker å spise. Vi foreslår et sted og kan bestille bord for dere.',
+          whatsappMessage: 'Hei! Kan dere hjelpe oss å finne et sted å spise middag? Vi bor i: ',
+        },
+        {
+          label: 'Båttur',
+          note: 'En rolig morgen på innsjøen eller en svømmetur i bukta? Fortell oss når dere vil dra og hvor mange dere er. Vi setter dere i kontakt med en lokal skipper eller sjekker avganger for dere.',
+          whatsappMessage: 'Hei! Kan dere hjelpe oss med å planlegge en båttur? Datoer og antall personer: ',
+        },
+        {
+          label: 'Med barn',
+          note: 'Trenger dere en strand med skygge og et lunsjsted i nærheten? Fortell oss hvor gamle barna er og hvor langt dere vil kjøre, så foreslår vi noen enkle stopp.',
+          whatsappMessage: 'Hei! Har dere tips til en dagstur med barn? Barnas alder: ',
+        },
+      ],
       button: 'Spør oss på WhatsApp',
-      whatsappMessage: 'Hei! Vi vil gjerne ha noen lokale tips. Vi bor i: ',
+      terms: 'Hjelpen vår er inkludert i leien. Restauranten, skipperen eller byrået betaler dere direkte.',
+      contactNote: 'Send oss en melding når som helst for lokale tips. Trenger du rask hjelp med leiebilen, ring oss døgnet rundt.',
+      signature: 'Familien Drakić',
     },
     faq: {
       eyebrow: 'Før du bestiller',

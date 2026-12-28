@@ -245,11 +245,18 @@ export type Dictionary = {
     readonly concierge: {
       readonly eyebrow: string
       readonly title: string
-      readonly text: string
-      readonly signature: string
-      readonly contactNote: string
+      readonly pictureAlt: string
+      readonly chooseTopic: string
+      // What the guest can ask for. The first one is shown when the page opens.
+      readonly topics: readonly {
+        readonly label: string
+        readonly note: string
+        readonly whatsappMessage: string
+      }[]
       readonly button: string
-      readonly whatsappMessage: string
+      readonly terms: string
+      readonly contactNote: string
+      readonly signature: string
     }
     readonly faq: {
       readonly eyebrow: string

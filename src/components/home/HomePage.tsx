@@ -15,7 +15,7 @@ export function homeMetadata(locale: Locale): Metadata {
   return pageMetadata({ locale, path: '/', title: homeTitle, description: siteDescription })
 }
 
-// The home page, in the order of the live site. The Electric section is gone: there are no
+// The home page, in the order agreed for the Scenic design. The Electric section is gone: there are no
 // electric cars, and the site must not imply otherwise.
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
@@ -24,9 +24,9 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <HomeHero locale={locale} t={t.home.hero} />
       <Fleet locale={locale} />
+      <Concierge t={t.home.concierge} />
       <Distances locale={locale} />
       <Standard t={t.home.standard} />
-      <Concierge t={t.home.concierge} />
       <Faq locale={locale} />
     </>
   )

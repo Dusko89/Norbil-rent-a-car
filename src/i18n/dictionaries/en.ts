@@ -257,11 +257,29 @@ export const en: Dictionary = {
     concierge: {
       eyebrow: 'NORBIL Concierge · Included with your rental',
       title: 'Ask us where we’d go.',
-      text: 'Tell us where you’re staying and what you feel like doing. We’ll share a few ideas and, if you’d like, help you book. You pay the restaurant, skipper or agency directly.',
-      signature: 'The Drakić family',
-      contactNote: 'Message us anytime for local tips. For urgent help with your rental, call us 24/7.',
+      pictureAlt: 'A table for two by the water in Perast',
+      chooseTopic: 'What can we help with?',
+      topics: [
+        {
+          label: 'Dinner',
+          note: 'A table by the water, or a quiet konoba in the hills? Tell us where you’re staying and what you like to eat. We’ll suggest a place and can book a table for you.',
+          whatsappMessage: 'Hi! Could you help us find a place for dinner? We are staying in: ',
+        },
+        {
+          label: 'Boat trip',
+          note: 'A slow morning on the lake or a swim in the bay? Tell us your dates and group size. We’ll put you in touch with a local skipper or check departures for you.',
+          whatsappMessage: 'Hi! Could you help us plan a boat trip? Our dates and group size: ',
+        },
+        {
+          label: 'With kids',
+          note: 'Need a beach with shade and somewhere nearby for lunch? Tell us how old the kids are and how far you’d like to drive. We’ll suggest a few easy stops.',
+          whatsappMessage: 'Hi! Could you recommend a day out with kids? Their ages: ',
+        },
+      ],
       button: 'Ask us on WhatsApp',
-      whatsappMessage: 'Hi! We would love a few local tips. We are staying in: ',
+      terms: 'Our help is included with every rental. You pay the restaurant, skipper or agency directly.',
+      contactNote: 'Message us anytime for local tips. For urgent help with your rental, call us 24/7.',
+      signature: 'The Drakić family',
     },
     faq: {
       eyebrow: 'Before you book',

@@ -16,6 +16,7 @@ export const no: Dictionary = {
   nav: {
     cars: 'Bilene våre',
     concierge: 'Concierge',
+    trips: 'Kjøreturer',
     distances: 'Hentesteder',
     faq: 'Spørsmål',
     contact: 'Kontakt',
@@ -177,19 +178,23 @@ export const no: Dictionary = {
       reviews: (count) => `${count} anmeldelser`,
       reviewsLabel: (score, count) => `Google-vurdering ${score} av 5, ${count} anmeldelser`,
       chooseScene: 'Velg landskap',
+      seeTheDrive: 'Se turen',
       scenes: {
         coast: {
           label: 'Kysten',
+          place: 'Kotorbukta',
           title: { start: 'Ta den vakre', marked: 'veien' },
           alt: 'Illustrasjon av en rød Renault Clio på kystveien over Perast',
         },
         lake: {
           label: 'Innsjøen',
+          place: 'Skadarsjøen',
           title: { start: 'Ta det med ro i', marked: 'dag' },
           alt: 'Illustrasjon av en gul Volkswagen up! over elvesvingen ved Pavlova Strana',
         },
         peaks: {
           label: 'Fjellene',
+          place: 'Durmitor',
           title: { start: 'Bli til stjernene', marked: 'lyser' },
           alt: 'Illustrasjon av en sølvfarget Škoda Octavia ved en innsjø på Durmitor om natten',
         },
@@ -289,6 +294,35 @@ export const no: Dictionary = {
       terms: 'Hjelpen vår er inkludert i leien. Restauranten, skipperen eller byrået betaler dere direkte.',
       contactNote: 'Send oss en melding når som helst for lokale tips. Trenger du rask hjelp med leiebilen, ring oss døgnet rundt.',
       signature: 'Familien Drakić',
+    },
+    postcards: {
+      eyebrow: 'Våre favoritturer',
+      title: 'Postkort hjemmefra.',
+      country: 'Montenegro',
+      drives: {
+        coast: {
+          title: 'Morgen i Perast',
+          text: 'Dra tidlig fra Tivat. Kjøp varm burek i Kotor og følg vannet til Perast. Parker i utkanten og gå det siste stykket. Bestill en kaffe ved kaia og se båtene krysse over til øyene.',
+          carReason: 'Enkel å parkere når det er trangt langs bukta.',
+        },
+        lake: {
+          title: 'En sving i elva',
+          text: 'Kjør fra Podgorica til Pavlova Strana. Her ser du elvesvingen på bildet. Fortsett til Rijeka Crnojevića, spis lunsj ved den gamle steinbrua og bytt ut bilen med en trebåt.',
+          carReason: 'Liten og smidig i de smale svingene ned til elva.',
+        },
+        peaks: {
+          title: 'Kveld på Durmitor',
+          text: 'Sett av dagen til turen fra Nikšić til Žabljak. Parker ved Crno jezero og gå gjennom furuskogen mens det er lyst. Tilbake på hytta tar du på en genser og tar med tekoppen ut. Se opp.',
+          carReason: 'God plass til fjellsko, varme klær og all bagasjen.',
+        },
+      },
+      openMap: 'Se ruten i Google Maps',
+      write: 'Skriv et postkort',
+      message: 'Din hilsen',
+      greeting: 'Skulle ønske du var her!',
+      save: 'Lagre postkort',
+      close: 'Lukk',
+      failed: 'Bildet ble ikke lastet inn. Lukk postkortet og åpne det igjen.',
     },
     faq: {
       eyebrow: 'Før du bestiller',

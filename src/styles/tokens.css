@@ -9,6 +9,7 @@
   - --action, --reverse: WhatsApp only.
   - --spice, --sun: decoration only (brush stroke, sun in the logo). Never for text.
   - --band, --on-band: the one dark band on the page.
+  - --mist: the background of the postcards section.
   - The night palette covers the whole home page while the Durmitor scene is selected
     (HeroScene sets data-theme="night" on <html>). Every other page uses the day palette.
 */
@@ -20,6 +21,7 @@
   --header: #fff2dc;
   --paper: #fff8eb;
   --surface: #fffdf6;
+  --mist: #eeeada;
   --title: #093934;
   --text: #073835;
   --muted: #415a52;
@@ -115,6 +117,7 @@
   --header: #041b30;
   --paper: #071c32;
   --surface: #102e41;
+  --mist: #10283b;
   --title: #fff4d8;
   --text: #fff4d8;
   --muted: #c6d9d7;

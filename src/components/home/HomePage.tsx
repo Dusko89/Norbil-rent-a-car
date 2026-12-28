@@ -8,7 +8,9 @@ import { Distances } from './Distances'
 import { Faq } from './Faq'
 import { Fleet } from './Fleet'
 import { HomeHero } from './HomeHero'
+import { Postcards } from './Postcards'
 import { Reviews } from './Reviews'
+import { SceneProvider } from './SceneProvider'
 import { Standard } from './Standard'
 
 export function homeMetadata(locale: Locale): Metadata {
@@ -22,14 +24,15 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
 
   return (
-    <>
+    <SceneProvider>
       <HomeHero locale={locale} t={t.home.hero} />
       <Fleet locale={locale} />
       <Reviews locale={locale} />
       <Concierge t={t.home.concierge} />
+      <Postcards locale={locale} />
       <Distances locale={locale} />
       <Standard t={t.home.standard} />
       <Faq locale={locale} />
-    </>
+    </SceneProvider>
   )
 }

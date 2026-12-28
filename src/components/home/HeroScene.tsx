@@ -1,61 +1,28 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
-
-import { CoastIcon, LakeIcon, PeaksIcon } from '@/components/icons'
-import { DEFAULT_SCENE, NIGHT_SCENE, SCENE_IDS, scenePicture, type SceneId } from '@/data/scenes'
+import { ChevronIcon, PinIcon } from '@/components/icons'
+import { NIGHT_SCENE, SCENE_IDS, scenePicture } from '@/data/scenes'
 import type { Dictionary } from '@/i18n'
 import styles from './HeroScene.module.css'
+import { useScene } from './SceneProvider'
+import { SceneSwitcher } from './SceneSwitcher'
 import { Birds, NightSky } from './Sky'
-
-const ICONS = { coast: CoastIcon, lake: LakeIcon, peaks: PeaksIcon }
 
 type HeroText = Dictionary['home']['hero']
 type Props = {
   eyebrow: string
   lede: string
   chooseScene: string
+  seeTheDrive: string
   scenes: HeroText['scenes']
 }
 
 // The heading, the illustration and the buttons that change it. The first scene is in the raw
-// HTML and visible on first paint. Another picture is downloaded only when the guest picks it.
+// HTML and visible on first paint. The choice itself lives in SceneProvider.
 // The search is outside this component, so changing the scene never touches what they typed.
-export function HeroScene({ eyebrow, lede, chooseScene, scenes }: Props) {
-  const [{ scene, previous }, setShown] = useState<{ scene: SceneId; previous?: SceneId }>({ scene: DEFAULT_SCENE })
-  const latestChoice = useRef<SceneId>(DEFAULT_SCENE)
+export function HeroScene({ eyebrow, lede, chooseScene, seeTheDrive, scenes }: Props) {
+  const { scene, previous } = useScene()
   const { title, alt } = scenes[scene]
-
-  // At night the whole page is dark, not only the hero. Leaving the home page brings the day back.
-  useLayoutEffect(() => {
-    const page = document.documentElement
-    // The fleet's stylesheet reads this to mark the car of the chosen landscape.
-    page.dataset.scene = scene
-    if (scene === NIGHT_SCENE) page.dataset.theme = 'night'
-    return () => {
-      delete page.dataset.scene
-      delete page.dataset.theme
-    }
-  }, [scene])
-
-  async function show(id: SceneId) {
-    latestChoice.current = id
-    const { src, srcSet, sizes } = scenePicture(id)
-    const image = new Image()
-    image.sizes = sizes
-    image.srcset = srcSet
-    image.src = src
-    try {
-      await image.decode()
-    } catch {
-      // The picture did not arrive: keep the current scene. Pressing the button tries again.
-      return
-    }
-    // A slow picture must not replace one the guest picked after it.
-    if (latestChoice.current === id) {
-      setShown((shown) => (shown.scene === id ? shown : { scene: id, previous: shown.scene }))
-    }
-  }
 
   return (
     <div className={styles.scene} data-scene={scene}>
@@ -89,23 +56,16 @@ export function HeroScene({ eyebrow, lede, chooseScene, scenes }: Props) {
         <div className={`${styles.canvas} ${styles.sky}`}>{scene === NIGHT_SCENE ? <NightSky /> : <Birds />}</div>
       </figure>
 
-      <div className={`wrap ${styles.switcher}`} role="group" aria-label={chooseScene}>
-        {SCENE_IDS.map((id) => {
-          const SceneIcon = ICONS[id]
-          return (
-            <button
-              key={id}
-              type="button"
-              className={styles.choice}
-              aria-pressed={id === scene}
-              onClick={() => void show(id)}
-            >
-              <SceneIcon className={styles.icon} />
-              {scenes[id].label}
-            </button>
-          )
-        })}
+      <div className={`wrap ${styles.switcher}`}>
+        <SceneSwitcher label={chooseScene} scenes={scenes} />
       </div>
+
+      {/* Opens the postcard of the same drive. Only the postcard offers the map. */}
+      <a className={styles.drive} href="#trips">
+        <PinIcon />
+        {scenes[scene].place} <span>{seeTheDrive}</span>
+        <ChevronIcon />
+      </a>
     </div>
   )
 }

@@ -133,49 +133,14 @@
 }
 
 .switcher {
-  display: flex;
-  gap: var(--sp-2);
+  --choice-background: rgb(var(--veil) / 0.8);
+  --choice-flex: 1;
   padding-top: var(--sp-3);
 }
 
-.choice {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 var(--sp-2);
-  background: rgb(var(--veil) / 0.8);
-  color: var(--title);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  font-size: var(--t-small);
-  font-weight: var(--w-nav);
-  cursor: pointer;
-}
-
-.choice:hover {
-  border-color: var(--spice);
-}
-
-.choice[aria-pressed='true'] {
-  background: var(--title);
-  color: var(--header);
-  border-color: var(--title);
-}
-
-.icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-}
-
-/* The narrowest phones: the words matter more than the small drawings. */
-@media (max-width: 359px) {
-  .icon {
-    display: none;
-  }
+/* The place in the picture. On a phone there is no room for it on the first screen. */
+.drive {
+  display: none;
 }
 
 /* Small phones: heading, search and the first points fit on one screen. */
@@ -293,22 +258,48 @@
   }
 
   .switcher {
-    gap: 10px;
+    --choice-flex: none;
     padding-top: min(2.05vw, 40px);
   }
 
-  .choice {
-    flex: none;
-    gap: var(--sp-2);
-    min-height: clamp(44px, 3.54vw, 60px);
-    padding: 0 max(1.26vw, 15px);
-    font-size: clamp(1rem, 1.12vw, 1.3rem);
+  .drive {
+    position: absolute;
+    right: max(var(--gutter), (100% - var(--wrap)) / 2);
+    bottom: calc(var(--search-overlap) + 16px);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--surface);
+    border-radius: var(--r-pill);
+    color: var(--title);
+    font-size: 1rem;
+    font-weight: var(--w-nav);
     letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .icon {
-    width: 23px;
-    height: 23px;
+  .drive span {
+    margin-left: 8px;
+    color: var(--accent);
+  }
+
+  .drive:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .drive svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+  }
+
+  .drive svg:last-child {
+    width: 16px;
+    transform: rotate(-90deg);
   }
 }
 
@@ -333,18 +324,6 @@
 
 /* The new picture is wiped over the old one and the stroke is drawn, only for guests who have not asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .choice {
-    transition: transform var(--dur-fast);
-  }
-
-  .choice:hover {
-    transform: translateY(-3px);
-  }
-
-  .choice:hover .icon {
-    animation: sway 0.65s ease-in-out;
-  }
-
   .layer[data-state='entering'] {
     animation: wipe 0.76s cubic-bezier(0.23, 0.76, 0.24, 1);
   }
@@ -368,14 +347,5 @@
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-
-@keyframes sway {
-  33% {
-    transform: rotate(-13deg);
-  }
-  66% {
-    transform: rotate(8deg);
   }
 }

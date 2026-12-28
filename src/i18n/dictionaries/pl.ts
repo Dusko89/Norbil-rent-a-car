@@ -24,6 +24,7 @@ export const pl: Dictionary = {
   nav: {
     cars: 'Nasze auta',
     concierge: 'Concierge',
+    trips: 'Trasy',
     distances: 'Miejsca odbioru',
     faq: 'Pytania',
     contact: 'Kontakt',
@@ -187,19 +188,23 @@ export const pl: Dictionary = {
       reviews: (count) => `${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
       reviewsLabel: (score, count) => `Ocena w Google ${score} na 5, ${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
       chooseScene: 'Wybierz krajobraz',
+      seeTheDrive: 'Zobacz trasę',
       scenes: {
         coast: {
           label: 'Wybrzeże',
+          place: 'Zatoka Kotorska',
           title: { start: 'Wybierz malowniczą', marked: 'trasę' },
           alt: 'Ilustracja: czerwone Renault Clio na nadmorskiej drodze nad Perastem',
         },
         lake: {
           label: 'Jezioro',
+          place: 'Jezioro Szkoderskie',
           title: { start: 'Dziś bez', marked: 'pośpiechu' },
           alt: 'Ilustracja: żółty Volkswagen up! nad zakolem rzeki w Pavlova Strana',
         },
         peaks: {
           label: 'Góry',
+          place: 'Durmitor',
           title: { start: 'Zostań do pierwszych', marked: 'gwiazd' },
           alt: 'Ilustracja: srebrna Škoda Octavia nad jeziorem w Durmitorze nocą',
         },
@@ -299,6 +304,35 @@ export const pl: Dictionary = {
       terms: 'Nasza pomoc jest w cenie każdego wynajmu. Restauracji, skiperowi lub biuru płacisz bezpośrednio.',
       contactNote: 'Pisz do nas o każdej porze po lokalne wskazówki. W pilnej sprawie dotyczącej wynajmu dzwoń do nas 24/7.',
       signature: 'Rodzina Drakić',
+    },
+    postcards: {
+      eyebrow: 'Nasze ulubione trasy',
+      title: 'Pocztówki z domu.',
+      country: 'Czarnogóra',
+      drives: {
+        coast: {
+          title: 'Poranek w Peraście',
+          text: 'Wyjedź z Tivatu wcześnie rano. W Kotorze kup ciepły burek, a potem jedź wzdłuż wody do Perastu. Zaparkuj na skraju miasteczka i ostatni odcinek przejdź pieszo. Zamów kawę przy stoliku nad wodą i popatrz na łodzie płynące na wyspy.',
+          carReason: 'Łatwo nim zaparkować, gdy nad zatoką trafi się mała luka.',
+        },
+        lake: {
+          title: 'Zakole rzeki',
+          text: 'Z Podgoricy jedź do Pavlovej Strany. To właśnie zakole rzeki widać na obrazku. Potem jedź dalej do Rijeki Crnojevicia na obiad przy starym kamiennym moście i zamień auto na drewnianą łódź.',
+          carReason: 'Mały i zwinny na wąskich zakrętach w drodze nad rzekę.',
+        },
+        peaks: {
+          title: 'Zmierzch w Durmitorze',
+          text: 'Na drogę z Nikšicia do Žabljaka przeznacz cały dzień. Zostaw auto na parkingu przy Czarnym Jeziorze i przejdź się przez sosnowy las, póki jest jasno. Po powrocie do domku włóż sweter i wyjdź z herbatą na zewnątrz. Spójrz w górę.',
+          carReason: 'Zmieszczą się górskie buty, ciepłe ubrania i wszystkie bagaże.',
+        },
+      },
+      openMap: 'Otwórz trasę w Google Maps',
+      write: 'Napisz pocztówkę',
+      message: 'Twoja wiadomość',
+      greeting: 'Szkoda, że Cię tu nie ma!',
+      save: 'Zapisz pocztówkę',
+      close: 'Zamknij',
+      failed: 'Obrazek się nie wczytał. Zamknij pocztówkę i otwórz ją ponownie.',
     },
     faq: {
       eyebrow: 'Przed rezerwacją',

@@ -18,6 +18,28 @@ export const SCENE_CAR: Readonly<Record<SceneId, CarId>> = {
   peaks: 'skoda-octavia',
 }
 
+// The drive on the back of each postcard. Place names are the same in every language.
+export const SCENE_STOPS: Readonly<Record<SceneId, readonly [string, string, string]>> = {
+  coast: ['Tivat', 'Kotor', 'Perast'],
+  lake: ['Podgorica', 'Pavlova Strana', 'Rijeka Crnojevića'],
+  peaks: ['Nikšić', 'Žabljak', 'Crno jezero'],
+}
+
+// Google Maps finds the lake itself, where nobody can drive, so the route ends at its car park.
+const MAP_NAMES: Readonly<Record<string, string>> = { 'Crno jezero': 'Parking Crno jezero Žabljak' }
+
+export function routeMapUrl(id: SceneId): string {
+  const [origin, waypoints, destination] = SCENE_STOPS[id].map((stop) => `${MAP_NAMES[stop] ?? stop}, Montenegro`)
+  const query = new URLSearchParams({
+    api: '1',
+    origin: origin ?? '',
+    waypoints: waypoints ?? '',
+    destination: destination ?? '',
+    travelmode: 'driving',
+  })
+  return `https://www.google.com/maps/dir/?${query}`
+}
+
 const WIDTHS = [800, 1280, 1920] as const
 
 export function scenePicture(id: SceneId) {

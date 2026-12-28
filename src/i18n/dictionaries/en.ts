@@ -15,6 +15,7 @@ export const en: Dictionary = {
   nav: {
     cars: 'Our cars',
     concierge: 'Concierge',
+    trips: 'Road trips',
     distances: 'Pick-up points',
     faq: 'FAQ',
     contact: 'Contact',
@@ -176,19 +177,23 @@ export const en: Dictionary = {
       reviews: (count) => `${count} reviews`,
       reviewsLabel: (score, count) => `Google rating ${score} out of 5, ${count} reviews`,
       chooseScene: 'Choose a landscape',
+      seeTheDrive: 'See the drive',
       scenes: {
         coast: {
           label: 'Coast',
+          place: 'Bay of Kotor',
           title: { start: 'Take the scenic', marked: 'route' },
           alt: 'Illustration of a red Renault Clio on the coast road above Perast',
         },
         lake: {
           label: 'Lake',
+          place: 'Lake Skadar',
           title: { start: 'Take it slow', marked: 'today' },
           alt: 'Illustration of a yellow Volkswagen up! above the river bend at Pavlova Strana',
         },
         peaks: {
           label: 'Peaks',
+          place: 'Durmitor',
           title: { start: 'Stay for the', marked: 'stars' },
           alt: 'Illustration of a silver Škoda Octavia by a lake on Durmitor at night',
         },
@@ -288,6 +293,35 @@ export const en: Dictionary = {
       terms: 'Our help is included with every rental. You pay the restaurant, skipper or agency directly.',
       contactNote: 'Message us anytime for local tips. For urgent help with your rental, call us 24/7.',
       signature: 'The Drakić family',
+    },
+    postcards: {
+      eyebrow: 'Our favourite drives',
+      title: 'Postcards from home.',
+      country: 'Montenegro',
+      drives: {
+        coast: {
+          title: 'Morning in Perast',
+          text: 'Leave Tivat early. Stop in Kotor for warm burek, then follow the water to Perast. Park at the edge of town and walk the last stretch. Order coffee at a table by the water and watch the boats cross to the islands.',
+          carReason: 'Easy to park when you spot a little gap by the bay.',
+        },
+        lake: {
+          title: 'A bend in the river',
+          text: 'From Podgorica, take the road to Pavlova Strana. That bend in the river is the one in the picture. Keep going to Rijeka Crnojevića for lunch by the old stone bridge, then swap the car for a wooden boat.',
+          carReason: 'Small enough for the narrow bends on the way to the river.',
+        },
+        peaks: {
+          title: 'Nightfall on Durmitor',
+          text: 'Make a day of the drive from Nikšić to Žabljak. Leave the car at the Black Lake car park and walk through the pines while it’s still light. Back at your cabin, put on a jumper and take your tea outside. Look up.',
+          carReason: 'Room for muddy boots, warm layers and everyone’s bags.',
+        },
+      },
+      openMap: 'Open route in Google Maps',
+      write: 'Write a postcard',
+      message: 'Your message',
+      greeting: 'Wish you were here!',
+      save: 'Save postcard',
+      close: 'Close',
+      failed: 'The picture did not load. Close the postcard and open it again.',
     },
     faq: {
       eyebrow: 'Before you book',

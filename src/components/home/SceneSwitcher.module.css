@@ -1,0 +1,91 @@
+/* The section around it may set --choice-background and --choice-flex. */
+.switcher {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.choice {
+  display: inline-flex;
+  flex: var(--choice-flex, none);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  background: var(--choice-background, transparent);
+  color: var(--title);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  font-size: var(--t-small);
+  font-weight: var(--w-nav);
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--spice);
+}
+
+.choice[aria-pressed='true'] {
+  background: var(--title);
+  color: var(--header);
+  border-color: var(--title);
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* The narrowest phones: the words matter more than the small drawings. */
+@media (max-width: 359px) {
+  .choice {
+    padding: 0 var(--sp-2);
+  }
+
+  .icon {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .switcher {
+    gap: 10px;
+  }
+
+  .choice {
+    gap: var(--sp-2);
+    min-height: clamp(44px, 3.54vw, 60px);
+    padding: 0 max(1.26vw, 15px);
+    font-size: clamp(1rem, 1.12vw, 1.3rem);
+    letter-spacing: -0.02em;
+  }
+
+  .icon {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice {
+    transition: transform var(--dur-fast);
+  }
+
+  .choice:hover {
+    transform: translateY(-3px);
+  }
+
+  .choice:hover .icon {
+    animation: sway 0.65s ease-in-out;
+  }
+}
+
+@keyframes sway {
+  33% {
+    transform: rotate(-13deg);
+  }
+  66% {
+    transform: rotate(8deg);
+  }
+}

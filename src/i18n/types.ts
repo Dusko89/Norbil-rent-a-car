@@ -27,6 +27,7 @@ export type Dictionary = {
   readonly nav: {
     readonly cars: string
     readonly concierge: string
+    readonly trips: string
     readonly distances: string
     readonly faq: string
     readonly contact: string
@@ -190,12 +191,14 @@ export type Dictionary = {
       readonly reviews: (count: number) => string
       readonly reviewsLabel: (score: string, count: number) => string
       readonly chooseScene: string
+      readonly seeTheDrive: string
       // `marked` is the last word of the heading, the one with the brush stroke under it.
       readonly scenes: Readonly<
         Record<
           SceneId,
           {
             readonly label: string
+            readonly place: string
             readonly title: { readonly start: string; readonly marked: string }
             readonly alt: string
           }
@@ -265,6 +268,21 @@ export type Dictionary = {
       readonly terms: string
       readonly contactNote: string
       readonly signature: string
+    }
+    readonly postcards: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly country: string
+      readonly drives: Readonly<
+        Record<SceneId, { readonly title: string; readonly text: string; readonly carReason: string }>
+      >
+      readonly openMap: string
+      readonly write: string
+      readonly message: string
+      readonly greeting: string
+      readonly save: string
+      readonly close: string
+      readonly failed: string
     }
     readonly faq: {
       readonly eyebrow: string

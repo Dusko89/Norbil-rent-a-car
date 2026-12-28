@@ -20,6 +20,7 @@ export function HomeHero({ locale, t }: { locale: Locale; t: Dictionary['home'][
         eyebrow={t.eyebrow}
         lede={t.lede(formatEuro(locale, lowestPricePerDay(todayInMontenegro())))}
         chooseScene={t.chooseScene}
+        seeTheDrive={t.seeTheDrive}
         scenes={t.scenes}
       />
       <div className={`wrap ${styles.search}`} data-trip-search>

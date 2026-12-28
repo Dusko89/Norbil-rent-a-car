@@ -92,6 +92,16 @@ export function PeaksIcon(props: IconProps) {
   )
 }
 
+// "Write a postcard".
+export function PostcardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m2 6 10 8L22 6M2 19l7-7m6 0 7 7" />
+    </Icon>
+  )
+}
+
 // Search fields and the trust points.
 export function PinIcon(props: IconProps) {
   return (

@@ -1,19 +1,32 @@
+/* Dark by day and by night. The tokens are changed for everything inside, so the logo, links and
+   focus outline take the light colours too. */
 .footer {
+  --text: var(--on-band);
+  --title: var(--on-band);
+  --muted: #c1d2d2;
+  --accent: #f0ca7d;
+  --line: #ffffff38;
+  --focus: var(--on-band);
+
   margin-top: var(--section-y);
-  padding-block: var(--sp-8);
-  background: var(--header);
-  border-top: 1px solid var(--line);
-  font-size: var(--t-small);
+  /* Room at the bottom for the round contact button. */
+  padding-block: 65px 100px;
+  background: var(--band);
+  color: var(--text);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: var(--sp-6);
+.main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-6) clamp(30px, 7vw, 116px);
+}
+
+.brand {
+  margin-right: auto;
 }
 
 .brand > svg {
-  width: 140px;
+  width: 190px;
   height: auto;
 }
 
@@ -24,103 +37,81 @@
   content-visibility: auto;
   contain-intrinsic-block-size: auto 2.5rem;
   padding: 4px;
-  font-family: var(--font-script);
-  font-size: var(--t-script);
-  font-weight: 500;
   color: var(--accent);
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.heading {
-  margin-bottom: var(--sp-3);
-  font-size: var(--t-body);
-  letter-spacing: 0;
-}
-
-.list {
-  display: grid;
-  gap: var(--sp-2);
+.footer ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list li {
+/* Padding gives a comfortable touch target (WCAG 2.5.8) without changing the look. */
+.footer a {
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.legal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-2);
-}
-
-.list svg {
-  width: 18px;
-  height: 18px;
+  gap: var(--sp-1) 25px;
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
+  font-size: 0.88rem;
 }
 
-.list a {
-  display: inline-block;
-  padding-block: var(--sp-1);
-}
-
-.note,
-.legal {
-  color: var(--muted);
-}
-
-.address {
+.legal address {
   font-style: normal;
 }
 
-.legal {
-  margin-top: var(--sp-3);
+.legal p {
+  margin: 0 auto 0 0;
 }
 
-.legalLinks {
+.number {
+  white-space: nowrap;
+}
+
+.legal ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
-  margin-top: var(--sp-3);
-  padding: 0;
-  list-style: none;
+  gap: 25px;
 }
 
-.airports {
-  margin: var(--sp-3) 0 0;
-  padding: 0;
-  list-style: none;
+.legal a {
+  color: inherit;
 }
 
-.airports a {
-  display: inline-block;
-  padding-block: var(--sp-1);
-}
+@media (max-width: 860px) {
+  .footer {
+    padding-top: 48px;
+  }
 
-/* Opens Google's review form for NORBIL in a new tab. */
-.review {
-  display: inline-block;
-  margin-top: var(--sp-3);
-  padding-block: var(--sp-1);
-  font-weight: var(--w-nav);
-}
-
-/* Comfortable touch target (WCAG 2.5.8) without changing the look. */
-.legalLinks a {
-  display: inline-block;
-  padding-block: var(--sp-1);
-}
-
-@media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
+  .main {
+    flex-wrap: wrap;
+    gap: 26px 48px;
   }
 
   .brand {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
+    width: 100%;
   }
 }

@@ -1,7 +1,7 @@
 .contact {
   position: fixed;
   right: var(--gutter);
-  bottom: var(--gutter);
+  bottom: min(var(--gutter), 32px);
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,10 @@
   border-radius: 50%;
   background: var(--action);
   color: var(--reverse);
-  box-shadow: var(--shadow-card);
+  /* The ring keeps the button visible on the dark bands, which have its colour. */
+  box-shadow:
+    0 0 0 2px var(--reverse),
+    var(--shadow-card);
   cursor: pointer;
 }
 

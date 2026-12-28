@@ -32,7 +32,6 @@ export const en: Dictionary = {
   },
   footer: {
     contact: 'Contact',
-    company: 'Company',
     phoneNorwegian: 'In Norwegian',
     taxId: 'Tax ID (PIB)',
     registrationNumber: 'Registration no.',

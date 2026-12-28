@@ -33,7 +33,6 @@ export const no: Dictionary = {
   },
   footer: {
     contact: 'Kontakt',
-    company: 'Selskap',
     phoneNorwegian: 'På norsk',
     taxId: 'Skattenummer (PIB)',
     registrationNumber: 'Registreringsnr.',

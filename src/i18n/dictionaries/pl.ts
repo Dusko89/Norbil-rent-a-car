@@ -41,7 +41,6 @@ export const pl: Dictionary = {
   },
   footer: {
     contact: 'Kontakt',
-    company: 'Firma',
     phoneNorwegian: 'Po norwesku',
     taxId: 'Numer podatkowy (PIB)',
     registrationNumber: 'Nr rejestrowy',

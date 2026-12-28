@@ -46,7 +46,6 @@ export type Dictionary = {
   }
   readonly footer: {
     readonly contact: string
-    readonly company: string
     readonly phoneNorwegian: string
     readonly taxId: string
     readonly registrationNumber: string

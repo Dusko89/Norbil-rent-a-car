@@ -4,6 +4,7 @@
 import { contact } from '@/data/company'
 import { guestEmail, ownerEmail } from '@/emails/requestEmails'
 import { nowInMontenegro } from '@/lib/dates'
+import { sha256 } from '@/lib/hash'
 import { parseRentalRequest } from '@/lib/request'
 import { sendEmail } from '@/lib/resend'
 import { isHuman } from '@/lib/turnstile'
@@ -59,7 +60,6 @@ function fail(status: number): Response {
 }
 
 // The same request always gives the same id, so a second try after a slow answer is recognised.
-async function fingerprint(request: object): Promise<string> {
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(request)))
-  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('')
+function fingerprint(request: object): Promise<string> {
+  return sha256(JSON.stringify(request))
 }

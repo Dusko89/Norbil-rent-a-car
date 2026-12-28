@@ -234,6 +234,8 @@ export type Dictionary = {
       readonly lake: string
     }
     readonly distances: {
+      readonly more: string
+      readonly fewer: string
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
@@ -292,9 +294,10 @@ export type Dictionary = {
       readonly failed: string
     }
     readonly faq: {
+      readonly more: string
+      readonly fewer: string
       readonly eyebrow: string
       readonly title: string
-      readonly lede: string
       readonly border: { readonly q: string; readonly a: (fee: string) => string }
       readonly deposit: QuestionAnswer
       // The excess range comes from the car data, so the answer stays true when prices change.
@@ -306,6 +309,7 @@ export type Dictionary = {
       readonly returnElsewhere: QuestionAnswer
       readonly minimum: { readonly q: string; readonly a: (days: number) => string }
       readonly fuel: QuestionAnswer
+      readonly route: QuestionAnswer
     }
   }
   readonly notFound: {

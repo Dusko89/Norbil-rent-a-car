@@ -233,6 +233,8 @@ export const no: Dictionary = {
       lake: 'Skadarsjøen',
     },
     distances: {
+      more: 'Vis alle stedene',
+      fewer: 'Vis færre steder',
       eyebrow: 'Landet er lite',
       title: 'Hele landet er en dagstur.',
       lede: 'Montenegro er 13 812 km². Fra begge flyplassene kan du være ved Adriaterhavet, inne i et canyon eller over en isbresjø før lunsj. Derfor lønner det seg å leie bil her i stedet for å kjøpe turer.',
@@ -332,9 +334,10 @@ export const no: Dictionary = {
       failed: 'Bildet ble ikke lastet inn. Lukk postkortet og åpne det igjen.',
     },
     faq: {
-      eyebrow: 'Før du bestiller',
-      title: 'Spørsmålene alle stiller.',
-      lede: 'Alt som er verdt å vite før du bestiller. Lurer du fortsatt på noe? Bare spør.',
+      more: 'Flere spørsmål',
+      fewer: 'Færre spørsmål',
+      eyebrow: 'Før du kjører',
+      title: 'Greit å vite.',
       border: {
         q: 'Kan jeg kjøre til Albania, Bosnia, Kroatia eller Serbia?',
         a: (fee) =>
@@ -376,6 +379,10 @@ export const no: Dictionary = {
       fuel: {
         q: 'Hva med drivstoff?',
         a: 'Full tank ut, full tank inn. Fyll opp nær returstedet, så er det ingenting mer å gjøre opp.',
+      },
+      route: {
+        q: 'Kan dere hjelpe med kjøreruten?',
+        a: 'Selvfølgelig. Si hvor du bor og hvor mye tid du har, så foreslår vi en rute og steder å stoppe underveis.',
       },
     },
   },

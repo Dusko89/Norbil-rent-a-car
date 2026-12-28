@@ -67,6 +67,9 @@ export const DESTINATION_IDS = [
 
 export type DestinationId = (typeof DESTINATION_IDS)[number]
 
+// Shown before the button "Show all places": two on the coast, two inland.
+export const MAIN_DESTINATIONS: readonly DestinationId[] = ['kotor', 'budva', 'ostrog', 'zabljak']
+
 // --- Distances --------------------------------------------------------------
 // Approximate, in normal traffic. Stored as numbers; src/i18n/format.ts formats the drive time.
 // Later: a D1 table `distances` with (from, to) as the primary key.

@@ -243,6 +243,8 @@ export const pl: Dictionary = {
       lake: 'Jezioro Szkoderskie',
     },
     distances: {
+      more: 'Pokaż wszystkie miejsca',
+      fewer: 'Pokaż mniej miejsc',
       eyebrow: 'Kraj jest mały',
       title: 'Cały kraj to jednodniowa wycieczka.',
       lede: 'Czarnogóra ma 13 812 km². Z obu lotnisk przed obiadem możesz być nad Adriatykiem, w kanionie albo nad jeziorem polodowcowym. Dlatego warto tu wynająć samochód, zamiast kupować wycieczki.',
@@ -342,9 +344,10 @@ export const pl: Dictionary = {
       failed: 'Obrazek się nie wczytał. Zamknij pocztówkę i otwórz ją ponownie.',
     },
     faq: {
-      eyebrow: 'Przed rezerwacją',
-      title: 'Pytania, które zadaje każdy.',
-      lede: 'Wszystko, co warto wiedzieć przed rezerwacją. Masz jeszcze wątpliwości? Po prostu zapytaj.',
+      more: 'Więcej pytań',
+      fewer: 'Mniej pytań',
+      eyebrow: 'Zanim ruszysz',
+      title: 'Dobrze wiedzieć.',
       border: {
         q: 'Czy mogę pojechać do Albanii, Bośni, Chorwacji albo Serbii?',
         a: (fee) =>
@@ -386,6 +389,10 @@ export const pl: Dictionary = {
       fuel: {
         q: 'A paliwo?',
         a: 'Pełny bak przy odbiorze i przy zwrocie. Zatankuj w pobliżu miejsca zwrotu i nie ma już nic do rozliczenia.',
+      },
+      route: {
+        q: 'Czy pomożecie mi zaplanować trasę?',
+        a: 'Oczywiście. Napisz, gdzie się zatrzymujesz i ile masz czasu. Zaproponujemy trasę i miejsca, w których warto się zatrzymać.',
       },
     },
   },

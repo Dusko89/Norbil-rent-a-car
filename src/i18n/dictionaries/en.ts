@@ -232,6 +232,8 @@ export const en: Dictionary = {
       lake: 'Lake Skadar',
     },
     distances: {
+      more: 'Show all places',
+      fewer: 'Show fewer places',
       eyebrow: 'The country is small',
       title: 'The whole country is a day trip.',
       lede: 'Montenegro is 13 812 km². From either airport you can be on the Adriatic, inside a canyon, or above a glacial lake before lunch. That is the reason to rent a car here rather than buy tours.',
@@ -331,9 +333,10 @@ export const en: Dictionary = {
       failed: 'The picture did not load. Close the postcard and open it again.',
     },
     faq: {
-      eyebrow: 'Before you book',
-      title: 'The questions everyone asks.',
-      lede: 'Everything worth knowing before you book. Still unsure about something? Just ask.',
+      more: 'More questions',
+      fewer: 'Fewer questions',
+      eyebrow: 'Before you drive',
+      title: 'Good to know.',
       border: {
         q: 'Can I drive into Albania, Bosnia, Croatia or Serbia?',
         a: (fee) =>
@@ -375,6 +378,10 @@ export const en: Dictionary = {
       fuel: {
         q: 'What about fuel?',
         a: 'Full to full. Refuel near the return point and there is nothing left to settle.',
+      },
+      route: {
+        q: 'Can you help me plan the drive?',
+        a: 'Of course. Tell us where you’re staying and how much time you have. We’ll suggest a route, including where to stop along the way.',
       },
     },
   },

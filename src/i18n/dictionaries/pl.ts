@@ -243,17 +243,17 @@ export const pl: Dictionary = {
         'Czasy są orientacyjne, bez dużego ruchu. Prom Kamenari–Lepetane oszczędza około pół godziny w kierunku Herceg Novi.',
     },
     standard: {
-      eyebrow: 'Norsk standard',
-      title: 'Nowa firma, więc wszystko jest na piśmie.',
-      lede: 'Wolimy pokazać warunki, niż wymyślać pięć gwiazdek. Tak w praktyce ma wyglądać norweska połowa naszej nazwy.',
+      eyebrow: 'Nordyckie standardy',
+      title: 'Bez niespodzianek przy ladzie.',
+      lede: 'Znasz cenę, udział własny i zasady tankowania, zanim cokolwiek zapłacisz. Tak rozumiemy nordyckie standardy.',
       items: [
         {
           title: 'Pełna cena na piśmie',
-          text: 'Strona pokazuje cenę szacunkową. Zanim cokolwiek zapłacisz, wyślemy pełną cenę na piśmie, z podatkami.',
+          text: 'Strona pokazuje cenę szacunkową. Zanim cokolwiek zapłacisz, wyślemy Ci na piśmie pełną cenę z podatkami, udział własny i zasady tankowania.',
         },
         {
-          title: 'Na piśmie przed płatnością',
-          text: 'Udział własny, zasady tankowania i warunki płatności dostaniesz w mailu z rezerwacją, nie przy ladzie.',
+          title: 'Bez kaucji',
+          text: 'Przy żadnym samochodzie. Nie blokujemy też środków na karcie.',
         },
         {
           title: 'Serwis zgodnie z planem',

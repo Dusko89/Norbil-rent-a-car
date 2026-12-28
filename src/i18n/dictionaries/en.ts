@@ -232,17 +232,17 @@ export const en: Dictionary = {
         'Times are approximate, without heavy traffic. The Kamenari–Lepetane ferry saves roughly half an hour toward Herceg Novi.',
     },
     standard: {
-      eyebrow: 'Norsk standard',
-      title: 'A new company, so everything is written down.',
-      lede: 'We would rather show you the terms than invent five stars. Here is what the Norwegian half of the name is supposed to mean in practice.',
+      eyebrow: 'Nordic standards',
+      title: 'No surprises at the counter.',
+      lede: 'You know the price, the excess and the fuel policy before you pay anything. That is what Nordic standards mean to us.',
       items: [
         {
           title: 'The full price in writing',
-          text: 'The website shows an estimate. Before you pay anything, we send the full price in writing, taxes included.',
+          text: 'The website shows an estimate. Before you pay anything, we send you the full price, excess and fuel policy in writing, taxes included.',
         },
         {
-          title: 'In writing before you pay',
-          text: 'Excess, fuel policy and payment terms arrive in the booking email, not at the counter.',
+          title: 'No deposit',
+          text: 'Not on any car. We do not block money on your card either.',
         },
         {
           title: 'Serviced on schedule',

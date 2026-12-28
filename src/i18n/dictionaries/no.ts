@@ -233,17 +233,17 @@ export const no: Dictionary = {
         'Tidene er omtrentlige, uten tett trafikk. Fergen Kamenari–Lepetane sparer omtrent en halvtime mot Herceg Novi.',
     },
     standard: {
-      eyebrow: 'Norsk standard',
-      title: 'Et nytt selskap, så alt står skriftlig.',
-      lede: 'Vi viser deg heller vilkårene enn å finne på fem stjerner. Slik skal den norske halvdelen av navnet merkes i praksis.',
+      eyebrow: 'Nordisk standard',
+      title: 'Ingen overraskelser ved skranken.',
+      lede: 'Du kjenner prisen, egenandelen og drivstoffreglene før du betaler noe. Det er det nordisk standard betyr for oss.',
       items: [
         {
           title: 'Full pris skriftlig',
-          text: 'Nettsiden viser en anslått pris. Før du betaler noe, sender vi full pris skriftlig, med avgifter.',
+          text: 'Nettsiden viser en anslått pris. Før du betaler noe, sender vi deg full pris, egenandel og drivstoffregler skriftlig, med avgifter inkludert.',
         },
         {
-          title: 'Skriftlig før du betaler',
-          text: 'Egenandel, drivstoffregler og betalingsvilkår kommer i bestillingsmailen, ikke ved skranken.',
+          title: 'Uten depositum',
+          text: 'Gjelder alle biler. Vi reserverer heller ikke penger på kortet ditt.',
         },
         {
           title: 'Service etter plan',

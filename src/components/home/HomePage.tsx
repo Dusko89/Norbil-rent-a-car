@@ -8,6 +8,7 @@ import { Distances } from './Distances'
 import { Faq } from './Faq'
 import { Fleet } from './Fleet'
 import { HomeHero } from './HomeHero'
+import { Reviews } from './Reviews'
 import { Standard } from './Standard'
 
 export function homeMetadata(locale: Locale): Metadata {
@@ -24,6 +25,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <HomeHero locale={locale} t={t.home.hero} />
       <Fleet locale={locale} />
+      <Reviews locale={locale} />
       <Concierge t={t.home.concierge} />
       <Distances locale={locale} />
       <Standard t={t.home.standard} />

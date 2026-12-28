@@ -265,6 +265,14 @@ export const pl: Dictionary = {
         },
       ],
     },
+    reviews: {
+      title: 'Kilka słów od naszych gości.',
+      all: (count) => `Wszystkie opinie w Google (${count})`,
+      stars: '5 na 5 gwiazdek',
+      note: 'Przetłumaczone fragmenty · Mapy Google',
+      previous: 'Poprzednia opinia',
+      next: 'Następna opinia',
+    },
     concierge: {
       eyebrow: 'NORBIL Concierge · W cenie wynajmu',
       title: 'Zapytaj, dokąd my byśmy pojechali.',

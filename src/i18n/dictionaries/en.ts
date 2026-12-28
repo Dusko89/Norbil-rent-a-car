@@ -254,6 +254,14 @@ export const en: Dictionary = {
         },
       ],
     },
+    reviews: {
+      title: 'A few words from our guests.',
+      all: (count) => `All ${count} reviews on Google`,
+      stars: '5 out of 5 stars',
+      note: 'Excerpts, some translated · Google Maps',
+      previous: 'Previous review',
+      next: 'Next review',
+    },
     concierge: {
       eyebrow: 'NORBIL Concierge · Included with your rental',
       title: 'Ask us where we’d go.',

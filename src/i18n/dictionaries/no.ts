@@ -255,6 +255,14 @@ export const no: Dictionary = {
         },
       ],
     },
+    reviews: {
+      title: 'Noen ord fra gjestene våre.',
+      all: (count) => `Alle ${count} anmeldelser på Google`,
+      stars: '5 av 5 stjerner',
+      note: 'Oversatte utdrag · Google Maps',
+      previous: 'Forrige anmeldelse',
+      next: 'Neste anmeldelse',
+    },
     concierge: {
       eyebrow: 'NORBIL Concierge · Inkludert i leien',
       title: 'Spør oss hvor vi ville dratt.',

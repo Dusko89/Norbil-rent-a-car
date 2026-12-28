@@ -242,6 +242,14 @@ export type Dictionary = {
       readonly lede: string
       readonly items: readonly [TextItem, TextItem, TextItem, TextItem]
     }
+    readonly reviews: {
+      readonly title: string
+      readonly all: (count: number) => string
+      readonly stars: string
+      readonly note: string
+      readonly previous: string
+      readonly next: string
+    }
     readonly concierge: {
       readonly eyebrow: string
       readonly title: string

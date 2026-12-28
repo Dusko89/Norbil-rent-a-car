@@ -110,6 +110,7 @@ const carRecords = {
     fullCoveragePerDay: 10,
     images: {
       card: '/images/webp/card/skoda-fabia.webp',
+      cardIllustration: '/images/webp/card/skoda-fabia-illustration.webp',
       hero: '/images/webp/hero/skoda-fabia.webp',
     },
   },
@@ -147,6 +148,7 @@ const carRecords = {
     fullCoveragePerDay: 15,
     images: {
       card: '/images/webp/card/volkswagen-touran.webp',
+      cardIllustration: '/images/webp/card/volkswagen-touran-illustration.webp',
       hero: '/images/webp/hero/volkswagen-touran.webp',
     },
   },
@@ -165,6 +167,7 @@ const carRecords = {
     fullCoveragePerDay: 20,
     images: {
       card: '/images/webp/card/mercedes-vito.webp',
+      cardIllustration: '/images/webp/card/mercedes-vito-illustration.webp',
       hero: '/images/webp/hero/mercedes-vito.webp',
     },
   },

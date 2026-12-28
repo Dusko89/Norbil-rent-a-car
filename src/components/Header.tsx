@@ -2,7 +2,8 @@ import Link from 'next/link'
 
 import { Logo } from '@/components/Logo'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
-import { MobileMenu, type NavItem } from '@/components/MobileMenu'
+import { MobileMenu } from '@/components/MobileMenu'
+import { NavLink, type NavItem } from '@/components/NavLink'
 import { WhatsAppIcon } from '@/components/icons'
 import { contact } from '@/data/company'
 import { localizedPath, type Locale } from '@/i18n/locales'
@@ -16,12 +17,13 @@ export function Header({ locale }: { locale: Locale }) {
   const home = localizedPath(locale, '/')
   // Links start with the home page of the language (/#fleet, /no#fleet), so they also work from a
   // car page. The old site used bare #fleet, which went nowhere there (review finding 4).
+  // They carry the dates and the pick-up point along, so a look at a postcard does not lose them.
   // The contact details are in the footer of every page, so #contact stays on the page.
   const navItems: readonly NavItem[] = [
-    { href: `${home}#fleet`, label: t.nav.cars },
-    { href: `${home}#concierge`, label: t.nav.concierge },
-    { href: `${home}#distances`, label: t.nav.distances },
-    { href: `${home}#faq`, label: t.nav.faq },
+    { path: home, hash: '#fleet', label: t.nav.cars },
+    { path: home, hash: '#concierge', label: t.nav.concierge },
+    { path: home, hash: '#distances', label: t.nav.distances },
+    { path: home, hash: '#faq', label: t.nav.faq },
   ]
 
   return (
@@ -33,9 +35,7 @@ export function Header({ locale }: { locale: Locale }) {
 
         <nav className={styles.nav} aria-label={t.a11y.mainNav}>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
+            <NavLink key={item.hash} item={item} />
           ))}
         </nav>
 
@@ -53,7 +53,7 @@ export function Header({ locale }: { locale: Locale }) {
           </a>
 
           <MobileMenu
-            items={[...navItems, { href: '#contact', label: t.nav.contact }]}
+            items={[...navItems, { hash: '#contact', label: t.nav.contact }]}
             label={t.nav.menu}
             navLabel={t.a11y.mainNav}
           />

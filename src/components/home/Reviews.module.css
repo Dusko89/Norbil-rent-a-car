@@ -1,0 +1,210 @@
+/* A narrow dark strip between the cars and the concierge. */
+.reviews {
+  padding-block: clamp(28px, 2.75vw, 52px);
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--sp-4);
+}
+
+.title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.55rem, 2.15vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: inherit;
+  font-weight: var(--w-nav);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.all:hover {
+  text-decoration-thickness: 2px;
+}
+
+.google {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.google svg {
+  width: 17px;
+  height: 17px;
+}
+
+.reviews :focus-visible {
+  outline-color: var(--on-band);
+}
+
+.list {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(20px, 2.1vw, 36px) 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding-inline: clamp(18px, 1.9vw, 36px);
+  border-left: 1px solid color-mix(in srgb, var(--on-band) 25%, transparent);
+}
+
+.list li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.list li:last-child {
+  padding-right: 0;
+}
+
+.list figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  height: 100%;
+  margin: 0;
+}
+
+.list blockquote {
+  margin: 0;
+  font-size: clamp(1rem, 1.14vw, 1.2rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.list figcaption {
+  font-size: var(--t-small);
+  font-weight: var(--w-nav);
+}
+
+.stars {
+  margin-left: 6px;
+  color: #ffbd59;
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+}
+
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.8;
+}
+
+.nav {
+  display: none;
+}
+
+@media (min-width: 741px) and (max-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--sp-5);
+  }
+
+  .list li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .list li:nth-child(even) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 740px) {
+  .title,
+  .list {
+    grid-column: 1 / -1;
+  }
+
+  .list {
+    grid-row: 2;
+    grid-template-columns: none;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    margin-block: 17px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .list li,
+  .list li:last-child {
+    padding: 0;
+    border: 0;
+    scroll-snap-align: start;
+  }
+
+  .list figure {
+    justify-content: flex-start;
+  }
+
+  .all {
+    grid-row: 3;
+    font-size: 0.92rem;
+  }
+
+  .nav {
+    display: flex;
+    grid-row: 3;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .nav button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--on-band) 55%, transparent);
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .nav button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .nav svg {
+    width: 18px;
+    height: 18px;
+    transform: rotate(-90deg);
+  }
+
+  .nav button:first-child svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  .list {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,169 @@
+/* Every size is a share of the illustration, so the lamps stay on the lamps at any width.
+   Only opacity and transform change, so the browser never has to redraw the picture below. */
+.night {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star,
+.lamp {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.star {
+  width: 0.6%;
+  background: radial-gradient(closest-side, #fff, #ffe8b955, transparent);
+}
+
+.star:nth-child(odd) {
+  width: 0.9%;
+}
+
+/* The two thin rays of a star. */
+.star::before,
+.star::after {
+  content: '';
+  position: absolute;
+  top: 47%;
+  width: 100%;
+  height: 6%;
+  background: #fff2c9;
+  border-radius: 50%;
+}
+
+.star::after {
+  transform: rotate(90deg);
+}
+
+.lamp {
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #ffdc8c99, transparent);
+  opacity: 0.7;
+}
+
+.nearHeadlight {
+  left: 72.5%;
+  top: 65%;
+  width: 8%;
+}
+
+.farHeadlight {
+  left: 60%;
+  top: 65%;
+  width: 5%;
+}
+
+.cabin {
+  left: 57.5%;
+  top: 50%;
+  width: 6%;
+}
+
+.birds {
+  position: absolute;
+  left: 38%;
+  top: 8.5%;
+  width: 9%;
+  height: 13%;
+  color: #0b3b35;
+  pointer-events: none;
+}
+
+.birds svg {
+  position: absolute;
+  top: 26%;
+  left: 48%;
+  width: 26%;
+  overflow: visible;
+}
+
+.birds svg:nth-child(2) {
+  top: 64%;
+  left: 16%;
+  width: 17%;
+}
+
+.birds svg:last-child {
+  top: 8%;
+  left: 83%;
+  width: 15%;
+}
+
+/* Guests who asked for less motion see the same sky, standing still. */
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: glint 3.2s ease-in-out alternate infinite;
+  }
+
+  .star:nth-child(odd) {
+    animation-duration: 2.6s;
+  }
+
+  .lamp {
+    animation: glow 4s ease-in-out infinite;
+  }
+
+  .cabin {
+    animation-duration: 2.5s;
+  }
+
+  .birds {
+    animation: drift 13s ease-in-out infinite alternate;
+  }
+
+  .birds svg {
+    animation: soar 5s ease-in-out infinite;
+  }
+
+  .birds svg:nth-child(2) {
+    animation-delay: -2.4s;
+  }
+
+  .birds svg:last-child {
+    animation-delay: -3.5s;
+  }
+}
+
+@keyframes glint {
+  0%,
+  40% {
+    transform: scale(0.45);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 2vw -1vw;
+  }
+}
+
+@keyframes soar {
+  0%,
+  100% {
+    scale: 1 0.7;
+    rotate: 8deg;
+  }
+  50% {
+    scale: 1 1.12;
+    rotate: -10deg;
+    translate: 0 0.3vw;
+  }
+}

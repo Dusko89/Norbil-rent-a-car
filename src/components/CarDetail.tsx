@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
+import { CarSpecs } from '@/components/CarSpecs'
 import { JsonLd } from '@/components/JsonLd'
 import { RequestPanel } from '@/components/car/RequestPanel'
 import { TripLink } from '@/components/search/TripLink'
 import { cars, getCarById, type Car } from '@/data/cars'
-import { extras } from '@/data/extras'
 import { FULL_COVERAGE_EXCESS } from '@/data/pricing'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { formatCarName, formatEuro } from '@/i18n/format'
@@ -51,23 +51,25 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
       </div>
 
       <div className={`wrap ${styles.grid}`}>
-        <Image
-          className={styles.photo}
-          src={car.images.hero}
-          alt={formatCarName(locale, car)}
-          width={1600}
-          height={900}
-          sizes="(max-width: 1000px) 100vw, 55vw"
-          priority
-        />
+        <div className={styles.picture}>
+          <Image
+            className={styles.photo}
+            src={car.images.hero}
+            alt={formatCarName(locale, car)}
+            width={1600}
+            height={900}
+            sizes="(max-width: 1000px) 100vw, 55vw"
+            priority
+          />
+          <span className={styles.pictureNote}>{t.car.exampleVehicle}</span>
+        </div>
 
         <div className={styles.intro}>
           <p className={styles.eyebrow}>{t.carClasses[car.carClass]}</p>
-          <h1 className={styles.title}>{formatCarName(locale, car)}</h1>
-          <p className={styles.gearbox}>{t.transmissions[car.transmission]}</p>
-          <p className={styles.spec}>
-            {t.fuels[car.fuel]} · {t.car.seatsCount(car.seats)} · {t.car.bagsCount(car.bags)}
-          </p>
+          <h1 className={styles.title}>
+            {car.model} <span className={styles.similar}>{t.car.orSimilar}</span>
+          </h1>
+          <CarSpecs locale={locale} car={car} showFuel />
           <p>{t.carNotes[car.id]}</p>
           <p className={styles.price}>{t.car.fromPerDay(euro(car.pricePerDay))}</p>
           <p className={styles.muted}>{t.car.priceIsEstimate}</p>
@@ -112,25 +114,6 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
                 <dd>{page.paymentRule}</dd>
               </div>
             </dl>
-          </section>
-
-          <section className={styles.block} aria-labelledby="prices-title">
-            <h2 id="prices-title" className={styles.blockTitle}>
-              {page.pricesTitle}
-            </h2>
-            <dl className={styles.terms}>
-              <div>
-                <dt>{page.fullCoverage}</dt>
-                <dd>{page.perDay(euro(car.fullCoveragePerDay))}</dd>
-              </div>
-              {extras.map((extra) => (
-                <div key={extra.id}>
-                  <dt>{t.extras[extra.id]}</dt>
-                  <dd>{extra.perDay ? page.perDay(euro(extra.price)) : page.perRental(euro(extra.price))}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className={styles.muted}>{page.pricesNote}</p>
           </section>
         </div>
       </div>

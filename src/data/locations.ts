@@ -9,14 +9,18 @@ type PickUpPointFields = {
   readonly kind: 'airport' | 'town'
   // IATA code, only for airports (used for display and structured data).
   readonly iataCode?: string
+  // Where the point stands on public/images/map/montenegro-coast.svg, in percent of its size.
+  readonly onMap: { readonly x: number; readonly y: number }
+  // What Google Maps should look for.
+  readonly mapName: string
 }
 
 const pickUpPointRecords = {
-  podgorica: { kind: 'airport', iataCode: 'TGD' },
-  tivat: { kind: 'airport', iataCode: 'TIV' },
-  kotor: { kind: 'town' },
-  budva: { kind: 'town' },
-  hercegnovi: { kind: 'town' },
+  podgorica: { kind: 'airport', iataCode: 'TGD', onMap: { x: 74.2, y: 46.47 }, mapName: 'Podgorica Airport' },
+  tivat: { kind: 'airport', iataCode: 'TIV', onMap: { x: 33.82, y: 39.7 }, mapName: 'Tivat Airport' },
+  kotor: { kind: 'town', onMap: { x: 37.5, y: 36.76 }, mapName: 'Kotor' },
+  budva: { kind: 'town', onMap: { x: 42.75, y: 58.1 }, mapName: 'Budva' },
+  hercegnovi: { kind: 'town', onMap: { x: 19.61, y: 32.65 }, mapName: 'Herceg Novi' },
 } satisfies Record<string, PickUpPointFields>
 
 export type PickUpPointId = keyof typeof pickUpPointRecords
@@ -38,6 +42,13 @@ export function getPickUpPointById(id: string): PickUpPoint | undefined {
   return pickUpPoints.find((point) => point.id === id)
 }
 
+// The point the site suggests until the guest picks another.
+export const DEFAULT_PICK_UP_POINT: PickUpPointId = 'podgorica'
+
+export function pickUpPointMapUrl({ mapName }: PickUpPoint): string {
+  return `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: `${mapName}, Montenegro` })}`
+}
+
 // --- Destinations -----------------------------------------------------------
 // Sights shown in the distance table. Kotor and Budva appear both here and as pick-up
 // points: here they are places to drive to, so they are a separate list.
@@ -55,6 +66,9 @@ export const DESTINATION_IDS = [
 ] as const
 
 export type DestinationId = (typeof DESTINATION_IDS)[number]
+
+// Shown before the button "Show all places": two on the coast, two inland.
+export const MAIN_DESTINATIONS: readonly DestinationId[] = ['kotor', 'budva', 'ostrog', 'zabljak']
 
 // --- Distances --------------------------------------------------------------
 // Approximate, in normal traffic. Stored as numbers; src/i18n/format.ts formats the drive time.

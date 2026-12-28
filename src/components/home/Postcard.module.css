@@ -1,0 +1,238 @@
+/* --- The postcard on the page --- */
+.post {
+  min-width: 0;
+}
+
+.open {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(26px, 2.5vw, 48px);
+  width: 100%;
+  padding: 14px 0 0 5px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 94%;
+  transform: rotate(-3deg);
+}
+
+/* The second sheet behind the card. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 3% -3% -3% 3%;
+  background: #f7e8cf;
+  box-shadow: 0 3px 19px #40210a26;
+  transform: rotate(6deg);
+}
+
+/* Paper keeps its colour at night too. */
+.picture,
+.place {
+  position: relative;
+  display: block;
+  background: #fffdf2;
+}
+
+.picture {
+  padding: 2.45% 2.45% 0;
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.77;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.place {
+  padding: clamp(10px, 1vw, 20px) 3% clamp(12px, 1.3vw, 26px);
+  color: #123f39;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 5.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Longer names: the text must not run into the postmark. */
+.place:lang(pl) {
+  font-size: clamp(0.85rem, 4.4vw, 1.7rem);
+}
+
+@media (min-width: 861px) {
+  .place {
+    font-size: clamp(1.3rem, 2.25vw, 2.65rem);
+  }
+
+  .place:lang(pl) {
+    font-size: clamp(1rem, 1.8vw, 2.1rem);
+  }
+}
+
+.postmark {
+  position: absolute;
+  right: 3%;
+  bottom: 1%;
+  width: 26%;
+  overflow: visible;
+  color: #b54422;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transform: rotate(-15deg);
+}
+
+.write {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: var(--w-nav);
+  letter-spacing: -0.02em;
+}
+
+.write span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.open:hover .write {
+  color: var(--accent);
+}
+
+.write svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.42s var(--ease);
+  }
+
+  .open:hover .card {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+
+  .picture img {
+    animation: appear 0.75s var(--ease);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.18;
+  }
+}
+
+/* --- The window for writing it --- */
+.window {
+  width: min(94%, 750px);
+  max-height: 94dvh;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--r-search);
+}
+
+.window::backdrop {
+  background: rgb(4 20 38 / 0.6);
+}
+
+.stationery {
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.windowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.windowHead h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Keeps its size while the first card is drawn. */
+.preview {
+  aspect-ratio: 1900 / 1090;
+  background: var(--mist);
+  border-radius: var(--r-photo);
+  box-shadow: 0 2px 12px #43290c1f;
+}
+
+.preview img {
+  width: 100%;
+  border-radius: var(--r-photo);
+}
+
+.message {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+  font-weight: var(--w-nav);
+}
+
+.message input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-photo);
+  font-weight: var(--w-body);
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 18px;
+  background: var(--title);
+  color: var(--header);
+  border-radius: var(--r-button);
+  font-weight: var(--w-strong);
+  text-decoration: none;
+}
+
+.status {
+  color: var(--error);
+}
+
+.status:not(:empty) {
+  margin-top: var(--sp-4);
+}

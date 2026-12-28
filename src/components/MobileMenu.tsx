@@ -2,10 +2,9 @@
 
 import { useCallback, useId, useRef, useState } from 'react'
 
+import { NavLink, type NavItem } from './NavLink'
 import { useDismiss } from './useDismiss'
 import styles from './MobileMenu.module.css'
-
-export type NavItem = { readonly href: string; readonly label: string }
 
 // The phone and tablet menu. The panel is in the raw HTML but `hidden` until the button opens it;
 // the desktop <nav> carries the same links for wider screens.
@@ -33,11 +32,9 @@ export function MobileMenu({ items, label, navLabel }: { items: readonly NavItem
       <nav id={panelId} className={styles.panel} aria-label={navLabel} hidden={!open}>
         <ul>
           {items.map((item) => (
-            <li key={item.href}>
+            <li key={item.hash}>
               {/* Same-page anchors do not reload the page, so the menu closes on click. */}
-              <a href={item.href} onClick={close}>
-                {item.label}
-              </a>
+              <NavLink item={item} onClick={close} />
             </li>
           ))}
         </ul>

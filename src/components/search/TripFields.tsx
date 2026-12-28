@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 import { pickUpPoints } from '@/data/locations'
 import { MAX_RENTAL_DAYS, MIN_RENTAL_DAYS, type IsoDate, type LocalDateTime } from '@/data/pricing'
+import { CalendarIcon, PinIcon } from '@/components/icons'
 import type { Dictionary } from '@/i18n'
 import { addDays, nowInMontenegro, parseIsoDate, todayInMontenegro } from '@/lib/dates'
 import type { RentalDatesError } from '@/lib/rental'
@@ -59,10 +60,15 @@ type Props = {
   onChange: (field: TripField, value: string) => void
   // Lets the parent's grid place the wide pick-up field.
   placeClassName?: string
+  // The search shows an icon in front of each field.
+  iconClassName?: string
 }
 
-export function TripFields({ idPrefix, t, values, errors, today, onChange, placeClassName }: Props) {
+export function TripFields({ idPrefix, t, values, errors, today, onChange, placeClassName, iconClassName }: Props) {
   const s = t.search
+  // Browsers write mm/dd/yyyy in an empty date field. The search shows "Select date" over it until
+  // the guest enters the field.
+  const selectDate = iconClassName && s.datePlaceholder
   // The return date starts at the shortest rental after pick-up.
   const fromDate = parseIsoDate(values.from)
   const toMin = fromDate ? addDays(fromDate, MIN_RENTAL_DAYS) : today
@@ -78,6 +84,7 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
   return (
     <>
       <div className={`${styles.field} ${placeClassName ?? ''}`}>
+        {iconClassName && <PinIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-loc`}>{s.location}</label>
         <select
           id={`${idPrefix}-loc`}
@@ -98,6 +105,7 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
       </div>
 
       <div className={styles.field}>
+        {iconClassName && <CalendarIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-from`}>{s.from}</label>
         <input
           id={`${idPrefix}-from`}
@@ -105,14 +113,17 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
           type="date"
           min={today}
           value={values.from}
+          data-empty={(selectDate && !values.from) || undefined}
           onChange={(event) => onChange('from', event.target.value)}
           aria-invalid={errors.from ? true : undefined}
           aria-describedby={describedBy('from')}
         />
+        {selectDate && !values.from && <span className={styles.placeholder} aria-hidden="true">{selectDate}</span>}
         {error('from')}
       </div>
 
       <div className={styles.field}>
+        {iconClassName && <CalendarIcon className={iconClassName} />}
         <label htmlFor={`${idPrefix}-to`}>{s.to}</label>
         <input
           id={`${idPrefix}-to`}
@@ -120,10 +131,12 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
           type="date"
           min={toMin}
           value={values.to}
+          data-empty={(selectDate && !values.to) || undefined}
           onChange={(event) => onChange('to', event.target.value)}
           aria-invalid={errors.to ? true : undefined}
           aria-describedby={describedBy('to')}
         />
+        {selectDate && !values.to && <span className={styles.placeholder} aria-hidden="true">{selectDate}</span>}
         {error('to')}
       </div>
     </>

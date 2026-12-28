@@ -1,63 +1,112 @@
 .concierge {
-  padding-top: var(--section-y);
+  padding-block: clamp(42px, 6vw, 110px);
 }
 
-/* A postcard: a warm card with the family's signature. The illustration comes in Phase 6. */
-.card {
-  max-width: 760px;
-  padding-block: var(--sp-7);
-  padding-inline: clamp(var(--sp-5), 5vw, var(--sp-8));
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
+.grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.6;
+  border-radius: var(--r-photo);
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  transition: transform 1.6s var(--ease);
+}
+
+:global([data-theme='night']) .picture img {
+  filter: brightness(0.86);
 }
 
 .eyebrow {
-  margin: 0 0 var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--sp-3);
   color: var(--accent);
-  font-size: var(--t-label);
+  font-size: 0.87rem;
   font-weight: var(--w-strong);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.title {
-  margin: 0 0 var(--sp-4);
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 3px;
+  background: var(--spice);
+  border-radius: 90% 50% 80% 30%;
+  transform: rotate(-6deg);
 }
 
-.text {
-  max-width: 58ch;
+/* --- Topics --- */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 0.8vw, 16px);
+  margin-top: clamp(20px, 1.9vw, 35px);
+}
+
+.topics button {
+  min-height: 44px;
+  padding: 0 clamp(13px, 1.2vw, 18px);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--w-nav);
+  cursor: pointer;
+}
+
+.topics button:hover {
+  border-color: var(--text);
+}
+
+.topics button[aria-pressed='true'] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--reverse);
+}
+
+/* Every note sits in the same grid cell; only the chosen one is shown and read out. */
+.notes {
+  display: grid;
+  max-width: 36em;
+  margin: 20px 0 24px;
+  font-size: clamp(1.0625rem, 1.26vw, 1.3rem);
+}
+
+.notes p {
+  grid-area: 1 / 1;
   margin: 0;
+  text-wrap: pretty;
 }
 
-.signature {
-  margin: var(--sp-3) -4px var(--sp-5);
-  /* The browser skips this line until it is near the screen, so the handwriting font (73 kB)
-     does not compete with the first photo. The padding keeps the letters from being cut off. */
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 2.5rem;
-  padding: 4px;
-  font-family: var(--font-script);
-  font-size: 1.75rem;
-  line-height: 1.2;
-  color: var(--title);
-}
-
-.note {
-  max-width: 58ch;
-  margin: 0 0 var(--sp-5);
-  color: var(--muted);
-  font-size: var(--t-small);
+.notes p[data-chosen='false'] {
+  visibility: hidden;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-2);
-  min-height: 44px;
-  padding: 0 var(--sp-5);
-  border-radius: var(--r-button);
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
   background: var(--action);
+  border-radius: var(--r-pill);
   color: var(--reverse);
   font-weight: var(--w-nav);
   text-decoration: none;
@@ -71,4 +120,50 @@
 .button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.terms {
+  max-width: 39em;
+  margin: var(--sp-4) 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.terms + .terms {
+  margin-top: var(--sp-1);
+}
+
+.signature {
+  margin: var(--sp-3) -4px 0;
+  /* The browser skips this line until it is near the screen, so the handwriting font (73 kB)
+     does not compete with the first photo. The padding keeps the letters from being cut off. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 2.5rem;
+  padding: 4px;
+  color: var(--title);
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 761px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5.6vw, 96px);
+  }
+
+  .picture {
+    align-self: stretch;
+    min-height: min(33vw, 645px);
+    aspect-ratio: auto;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .picture:hover img {
+    transform: scale(1.035);
+  }
 }

@@ -152,3 +152,6 @@ stay the same, so nothing that is already indexed is lost.
 ## Credit
 
 The hero photograph is mine, taken at Rijeka Crnojevića and edited afterwards.
+
+The map of the pick-up points uses data from © OpenStreetMap contributors via
+geoBoundaries (ODbL) and Natural Earth.

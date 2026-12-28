@@ -5,9 +5,7 @@ export function Standard({ t }: { t: Dictionary['home']['standard'] }) {
   return (
     <section className={styles.standard} aria-labelledby="standard-title">
       <div className="wrap">
-        <p className={styles.eyebrow} lang="nb">
-          {t.eyebrow}
-        </p>
+        <p className={styles.eyebrow}>{t.eyebrow}</p>
         <h2 id="standard-title" className={styles.title}>
           {t.title}
         </h2>

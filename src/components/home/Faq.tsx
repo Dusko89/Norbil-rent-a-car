@@ -7,6 +7,7 @@ import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
 import { faqData } from '@/lib/structuredData'
 import styles from './Faq.module.css'
+import { Questions, type Question, type Shorten } from './Questions'
 
 // Amounts come from the data, so the answers stay true when a price changes.
 export function Faq({ locale }: { locale: Locale }) {
@@ -16,19 +17,20 @@ export function Faq({ locale }: { locale: Locale }) {
   const borderFee = getExtraById('border-crossing')?.price
 
   const items = [
-    borderFee === undefined ? null : { q: faq.border.q, a: faq.border.a(formatEuro(locale, borderFee)) },
     faq.deposit,
+    faq.payment,
+    borderFee === undefined ? null : { q: faq.border.q, a: faq.border.a(formatEuro(locale, borderFee)) },
     {
       q: faq.excess.q,
       a: faq.excess.a(formatEuro(locale, Math.min(...excesses)), formatEuro(locale, Math.max(...excesses))),
     },
     faq.licence,
-    faq.payment,
     faq.cancel,
     faq.night,
     faq.returnElsewhere,
     { q: faq.minimum.q, a: faq.minimum.a(MIN_RENTAL_DAYS) },
     faq.fuel,
+    faq.route,
   ].filter((item) => item !== null)
 
   return (
@@ -37,28 +39,20 @@ export function Faq({ locale }: { locale: Locale }) {
         <div>
           <p className={styles.eyebrow}>{faq.eyebrow}</p>
           <h2 id="faq-title">{faq.title}</h2>
-          <p className={styles.lede}>{faq.lede}</p>
         </div>
-        <QuestionList items={items} />
+        <QuestionList items={items} shorten={{ after: 6, more: faq.more, fewer: faq.fewer }} />
       </div>
     </section>
   )
 }
 
-// The structured data are made from the same items, so they always match the visible text.
+// The structured data are made from the same items, so they always match the text on the page.
 // Use this once per page: a page has one FAQPage.
-export function QuestionList({ items }: { items: readonly { readonly q: string; readonly a: string }[] }) {
+export function QuestionList({ items, shorten }: { items: readonly Question[]; shorten?: Shorten }) {
   return (
     <>
       <JsonLd data={faqData(items)} />
-      <dl className={styles.list}>
-        {items.map((item) => (
-          <div key={item.q} className={styles.row}>
-            <dt>{item.q}</dt>
-            <dd>{item.a}</dd>
-          </div>
-        ))}
-      </dl>
+      <Questions items={items} shorten={shorten} />
     </>
   )
 }

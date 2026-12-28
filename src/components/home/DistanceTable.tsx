@@ -1,9 +1,10 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { Suspense, useId, useState } from 'react'
 
-import { DISTANCE_ORIGINS, distanceOriginFor, type DistanceOrigin } from '@/data/locations'
+import { ShowMore } from '@/components/ShowMore'
+import { DISTANCE_ORIGINS, MAIN_DESTINATIONS, distanceOriginFor, type DistanceOrigin } from '@/data/locations'
 import { getDictionary } from '@/i18n'
 import type { Locale } from '@/i18n/locales'
 import { readTrip } from '@/lib/trip'
@@ -42,6 +43,8 @@ type BoardProps = { locale: Locale; from: DistanceOrigin; onChoose?: (from: Dist
 
 function Board({ locale, from, onChoose }: BoardProps) {
   const d = getDictionary(locale).home.distances
+  const [all, setAll] = useState(false)
+  const tableId = useId()
 
   return (
     <div className={styles.board}>
@@ -59,7 +62,9 @@ function Board({ locale, from, onChoose }: BoardProps) {
         ))}
       </div>
 
-      <DistanceList locale={locale} from={from} />
+      <DistanceList locale={locale} from={from} tableId={tableId} shorten={all ? undefined : MAIN_DESTINATIONS}>
+        <ShowMore open={all} controls={tableId} more={d.more} fewer={d.fewer} onToggle={() => setAll(!all)} />
+      </DistanceList>
     </div>
   )
 }

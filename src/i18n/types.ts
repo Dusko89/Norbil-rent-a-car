@@ -4,6 +4,7 @@
 // The maps keyed by data ids (Record<CarId, string> and so on) also fail when a car,
 // an extra or a place is added to the data without text in every language.
 
+import type { SceneId } from '@/data/scenes'
 import type { CarClass, CarId, Fuel, Transmission } from '@/data/cars'
 import type { ExtraId } from '@/data/extras'
 import type { DestinationId, DistanceOrigin, PickUpPointId } from '@/data/locations'
@@ -25,7 +26,9 @@ export type Dictionary = {
   }
   readonly nav: {
     readonly cars: string
-    readonly distances: string
+    readonly concierge: string
+    readonly trips: string
+    readonly pickUp: string
     readonly faq: string
     readonly contact: string
     readonly whatsapp: string
@@ -43,7 +46,6 @@ export type Dictionary = {
   }
   readonly footer: {
     readonly contact: string
-    readonly company: string
     readonly phoneNorwegian: string
     readonly taxId: string
     readonly registrationNumber: string
@@ -59,6 +61,14 @@ export type Dictionary = {
   }
   readonly car: {
     readonly orSimilar: string
+    readonly from: string
+    readonly perDay: string
+    readonly noDeposit: string
+    readonly view: string
+    readonly exampleVehicle: string
+    readonly illustration: string
+    // Follows a total: "€245 for 7 days".
+    readonly totalForDays: (days: number) => string
     readonly fromPerDay: (price: string) => string
     readonly priceIsEstimate: string
     readonly seats: string
@@ -75,6 +85,7 @@ export type Dictionary = {
     readonly locationPlaceholder: string
     readonly from: string
     readonly to: string
+    readonly datePlaceholder: string
     readonly submit: string
     readonly errors: {
       readonly location: string
@@ -115,6 +126,9 @@ export type Dictionary = {
     readonly flight: string
     readonly message: string
     // One sentence with two links in it.
+    // What a guest gets if the car has to change; the same rule as in section 5 of the Terms.
+    readonly beforeTitle: string
+    readonly beforeText: string
     readonly consent: {
       readonly before: string
       readonly privacy: string
@@ -165,28 +179,62 @@ export type Dictionary = {
     readonly driverRule: string
     readonly payment: string
     readonly paymentRule: string
-    readonly pricesTitle: string
-    readonly pricesNote: string
     readonly fullCoverage: string
     readonly perDay: (price: string) => string
     readonly perRental: (price: string) => string
   }
   readonly home: {
     readonly hero: {
-      readonly title: string
+      readonly eyebrow: string
       readonly lede: (price: string) => string
-      readonly airports: string
-      readonly badge: string
-      readonly imageAlt: string
+      readonly trust: Readonly<Record<'noDeposit' | 'freePickUp' | 'unlimited' | 'payAtPickUp', string>>
+      readonly reviews: (count: number) => string
+      readonly reviewsLabel: (score: string, count: number) => string
+      readonly chooseScene: string
+      readonly seeTheDrive: string
+      // `marked` is the last word of the heading, the one with the brush stroke under it.
+      readonly scenes: Readonly<
+        Record<
+          SceneId,
+          {
+            readonly label: string
+            readonly place: string
+            readonly title: { readonly start: string; readonly marked: string }
+            readonly alt: string
+          }
+        >
+      >
+      // The photo on the airport pages.
     }
     readonly fleet: {
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
-      readonly partnerLabel: string
       readonly partnerText: string
+      readonly filters: {
+        readonly gearbox: string
+        readonly all: string
+        readonly seats: string
+        readonly anySeats: string
+        readonly seatsFrom: (count: number) => string
+        readonly shown: (count: number) => string
+        readonly empty: string
+        readonly clear: string
+      }
+      readonly pick: Readonly<Record<SceneId, string>>
+      readonly askWhatsApp: string
+      readonly whatsappMessage: string
+    }
+    readonly pickUp: {
+      readonly title: string
+      readonly lede: string
+      readonly button: string
+      readonly sea: string
+      readonly lake: string
     }
     readonly distances: {
+      readonly more: string
+      readonly fewer: string
       readonly eyebrow: string
       readonly title: string
       readonly lede: string
@@ -205,19 +253,58 @@ export type Dictionary = {
       readonly lede: string
       readonly items: readonly [TextItem, TextItem, TextItem, TextItem]
     }
+    readonly reviews: {
+      readonly title: string
+      readonly all: (count: number) => string
+      readonly stars: string
+      readonly note: string
+      readonly previous: string
+      readonly next: string
+    }
     readonly concierge: {
       readonly eyebrow: string
       readonly title: string
-      readonly text: string
-      readonly signature: string
+      readonly pictureAlt: string
+      readonly chooseTopic: string
+      // What the guest can ask for. The first one is shown when the page opens.
+      readonly topics: readonly {
+        readonly label: string
+        readonly note: string
+        readonly whatsappMessage: string
+      }[]
+      readonly button: string
+      readonly terms: string
       readonly contactNote: string
+      readonly signature: string
+    }
+    readonly postcards: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly country: string
+      readonly drives: Readonly<
+        Record<SceneId, { readonly title: string; readonly text: string; readonly carReason: string }>
+      >
+      readonly openMap: string
+      readonly write: string
+      readonly message: string
+      readonly greeting: string
+      readonly save: string
+      readonly close: string
+      readonly failed: string
+    }
+    readonly hosts: {
+      readonly eyebrow: string
+      readonly title: string
+      readonly pictureAlt: string
+      readonly paragraphs: readonly string[]
       readonly button: string
       readonly whatsappMessage: string
     }
     readonly faq: {
+      readonly more: string
+      readonly fewer: string
       readonly eyebrow: string
       readonly title: string
-      readonly lede: string
       readonly border: { readonly q: string; readonly a: (fee: string) => string }
       readonly deposit: QuestionAnswer
       // The excess range comes from the car data, so the answer stays true when prices change.
@@ -229,6 +316,7 @@ export type Dictionary = {
       readonly returnElsewhere: QuestionAnswer
       readonly minimum: { readonly q: string; readonly a: (days: number) => string }
       readonly fuel: QuestionAnswer
+      readonly route: QuestionAnswer
     }
   }
   readonly notFound: {

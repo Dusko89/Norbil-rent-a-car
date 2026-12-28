@@ -14,6 +14,7 @@ type Props = {
   hash?: string
   defaultLoc?: PickUpPointId
   className?: string
+  onClick?: () => void
   children: ReactNode
 }
 
@@ -25,7 +26,7 @@ export function TripLink(props: Props) {
   return (
     <Suspense
       fallback={
-        <Link href={`${props.href}${props.hash ?? ''}`} className={props.className}>
+        <Link href={`${props.href}${props.hash ?? ''}`} className={props.className} onClick={props.onClick}>
           {props.children}
         </Link>
       }
@@ -35,11 +36,11 @@ export function TripLink(props: Props) {
   )
 }
 
-function LinkWithTrip({ href, hash, defaultLoc, className, children }: Props) {
+function LinkWithTrip({ href, hash, defaultLoc, className, onClick, children }: Props) {
   const trip = readTrip(useSearchParams())
   const query = tripQuery({ ...trip, loc: trip.loc ?? defaultLoc })
   return (
-    <Link href={`${href}${query}${hash ?? ''}`} className={className}>
+    <Link href={`${href}${query}${hash ?? ''}`} className={className} onClick={onClick}>
       {children}
     </Link>
   )

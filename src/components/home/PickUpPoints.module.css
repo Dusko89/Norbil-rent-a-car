@@ -1,0 +1,302 @@
+.pickUp {
+  padding-block: clamp(49px, 7.25vw, 122px);
+}
+
+/* The text and the list on the left, the map next to both of them. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 39fr) minmax(0, 55fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 7%;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--sp-3);
+  color: var(--accent);
+  font-size: 0.87rem;
+  font-weight: var(--w-strong);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 3px;
+  background: var(--spice);
+  border-radius: 90% 50% 80% 30%;
+  transform: rotate(-6deg);
+}
+
+.lede {
+  max-width: 31em;
+  margin: 22px 0 30px;
+  color: var(--muted);
+}
+
+.places {
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.places button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 55px;
+  padding: 8px 10px 8px 4px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.places svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: var(--w-label);
+}
+
+.places button:hover,
+.places button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.places button[aria-pressed='true'] .name {
+  font-weight: var(--w-strong);
+}
+
+.places .tick {
+  margin-left: auto;
+}
+
+.board {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The map keeps its colours at night, like a printed one, so what stands on it has fixed colours. */
+.map {
+  position: relative;
+  aspect-ratio: 780 / 540;
+  background: #b6d5d3 url('/images/map/montenegro-coast.svg') center / 100% 100% no-repeat;
+  color: #08252f;
+}
+
+.water {
+  position: absolute;
+  color: #2f646a;
+  font-size: clamp(0.7rem, 1.25vw, 1.2rem);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transform: rotate(23deg);
+  transform-origin: left bottom;
+}
+
+.sea {
+  left: 11.8%;
+  top: 71%;
+}
+
+.lake {
+  left: 71%;
+  top: 64%;
+}
+
+/* A longer name than in the other languages. */
+.lake:lang(pl) {
+  font-size: clamp(0.55rem, 0.95vw, 0.95rem);
+  letter-spacing: 0;
+}
+
+.spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.spot i {
+  width: 15px;
+  height: 15px;
+  background: #103744;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #0b38454a;
+}
+
+.spot span {
+  position: absolute;
+  bottom: 88%;
+  width: max-content;
+  padding: 4px 9px;
+  background: #fffc;
+  border-radius: 5px;
+  font-size: clamp(0.75rem, 1.17vw, 1rem);
+  font-weight: var(--w-nav);
+  line-height: 1.4;
+}
+
+/* Under the point, so the names in the bay do not cover each other. */
+.spot[data-point='tivat'] span,
+.spot[data-point='budva'] span {
+  top: 90%;
+  bottom: auto;
+}
+
+.spot[data-chosen] {
+  z-index: 1;
+}
+
+.spot[data-chosen] i {
+  background: #c73c1c;
+  box-shadow: 0 0 0 8px #cc461b25;
+}
+
+.spot[data-chosen] span,
+.spot:hover span {
+  background: #08252f;
+  color: #fff;
+}
+
+.source {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 3px 8px;
+  background: #fffef3e6;
+  border-radius: 5px 0 0;
+  color: #1a3d3d;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.source:hover {
+  text-decoration: underline;
+}
+
+.source:focus-visible {
+  outline-color: #08252f;
+  outline-offset: -3px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: var(--w-nav);
+  text-underline-offset: 4px;
+}
+
+.actions svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.choose {
+  min-height: 46px;
+  padding: 0 24px;
+  background: var(--action);
+  border: 0;
+  border-radius: var(--r-button);
+  color: var(--reverse);
+  font-size: 0.94rem;
+  font-weight: var(--w-strong);
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .lede {
+    margin: 15px 0 21px;
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 30px;
+  }
+
+  .actions {
+    padding: 12px;
+  }
+
+  .choose {
+    padding: 0 14px;
+  }
+
+  .spot span {
+    padding: 3px 5px;
+  }
+
+  .spot[data-point='hercegnovi'] span {
+    right: -12px;
+  }
+
+  .spot[data-point='kotor'] span {
+    left: 13px;
+  }
+
+  .source {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spot[data-chosen] i {
+    animation: ring 0.5s var(--ease);
+  }
+}
+
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 #cc461b60;
+  }
+}

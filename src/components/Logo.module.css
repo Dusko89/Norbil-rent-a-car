@@ -1,0 +1,18 @@
+.logo {
+  color: var(--title);
+}
+
+/* The mountains rise into place when the mouse is on the logo, as in the Scenic design. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo:hover .mark,
+  a:hover > .logo .mark {
+    animation: rise 0.5s var(--ease);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

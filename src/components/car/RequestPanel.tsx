@@ -3,7 +3,7 @@
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 
-import { ChatIcon } from '@/components/icons'
+import { WhatsAppIcon } from '@/components/icons'
 import {
   TripFields,
   dateErrors,
@@ -299,7 +299,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
       target="_blank"
       rel="noopener noreferrer"
     >
-      <ChatIcon />
+      <WhatsAppIcon />
       {r.whatsapp}
     </a>
   )
@@ -417,6 +417,11 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
       <div className={styles.guest} onFocus={() => setNeedsCheck(true)}>
         <GuestFields locale={locale} t={t} values={guest} errors={guestErrors} onChange={onGuestChange} />
       </div>
+
+      <section className={styles.before} aria-labelledby="before-title">
+        <h3 id="before-title">{r.beforeTitle}</h3>
+        <p>{r.beforeText}</p>
+      </section>
 
       <div className={styles.send}>
         {needsCheck && (

@@ -1,0 +1,29 @@
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px clamp(9px, 0.75vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.89rem;
+  font-weight: var(--w-label);
+  letter-spacing: -0.015em;
+}
+
+.specs li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.specs svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+
+.specs .gearbox {
+  color: var(--title);
+  font-weight: var(--w-strong);
+}

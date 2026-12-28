@@ -1,16 +1,13 @@
 import type { Metadata } from 'next'
 
+import { AirportHero } from '@/components/AirportHero'
 import { JsonLd } from '@/components/JsonLd'
 import { DistanceList } from '@/components/home/DistanceList'
 import { QuestionList } from '@/components/home/Faq'
 import { CarGrid } from '@/components/home/Fleet'
-import { HeroPhoto } from '@/components/home/Hero'
-import heroStyles from '@/components/home/Hero.module.css'
-import { TripSearch } from '@/components/search/TripSearch'
 import { airports, type AirportId } from '@/data/airports'
 import { getExtraById } from '@/data/extras'
 import { FULL_COVERAGE_EXCESS, MIN_NOTICE_HOURS } from '@/data/pricing'
-import { getDictionary } from '@/i18n'
 import { airportTexts } from '@/i18n/airportTexts'
 import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
@@ -46,23 +43,7 @@ export function AirportPage({ locale, airportId }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbData(locale, airport.path, t.linkText)} />
-      <section className={heroStyles.hero} aria-labelledby="airport-title">
-        <HeroPhoto alt={getDictionary(locale).home.hero.imageAlt} />
-        <div className={`wrap ${heroStyles.content}`}>
-          <h1 id="airport-title" className={styles.title}>
-            {t.title}
-          </h1>
-          <p className={heroStyles.lede}>{t.lede(lowestPrice)}</p>
-          <ul className={heroStyles.trust}>
-            {t.trust.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div className={`wrap ${heroStyles.search}`}>
-          <TripSearch locale={locale} path={airport.path} defaultLoc={airport.id} />
-        </div>
-      </section>
+      <AirportHero locale={locale} airport={airport} t={t} price={lowestPrice} />
 
       <section className={styles.section} aria-labelledby="pick-up-title">
         <div className="wrap">

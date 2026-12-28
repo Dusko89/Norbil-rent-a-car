@@ -5,10 +5,13 @@
 
   Colour roles
   - --cta, --on-cta, --cta-hover: the main booking action only.
+  - --cta-bright: the search button only. White on it is 4.1:1, so its text stays bold and 19 px or more.
   - --action, --reverse: WhatsApp only.
   - --spice, --sun: decoration only (brush stroke, sun in the logo). Never for text.
-  - The night palette applies only to the hero while the Durmitor scene is selected
-    (an element with data-theme="night"). Header, search, results and forms stay on the day palette.
+  - --band, --on-band: the one dark band on the page.
+  - --mist: the background of the postcards section.
+  - The night palette covers the whole home page while the Durmitor scene is selected
+    (HeroScene sets data-theme="night" on <html>). Every other page uses the day palette.
 */
 
 :root {
@@ -18,6 +21,7 @@
   --header: #fff2dc;
   --paper: #fff8eb;
   --surface: #fffdf6;
+  --mist: #eeeada;
   --title: #093934;
   --text: #073835;
   --muted: #415a52;
@@ -27,8 +31,11 @@
   --spice: #e95224;
   --sun: #f25c2b;
   --cta: #c43d16;
+  --cta-bright: #dd441d;
   --on-cta: #fffaf0;
   --cta-hover: #ad3111;
+  --band: #083a36;
+  --on-band: #fff8eb;
 
   /* Lines and states. Not in the handoff tokens: derived from --text and checked for contrast. */
   --line: #07383530; /* decorative dividers only */
@@ -75,8 +82,8 @@
   --sp-8: 64px;
   --sp-9: 96px;
   --section-y: clamp(64px, 9vw, 116px);
-  --wrap: 1220px;
-  --gutter: clamp(20px, 4vw, 30px);
+  --wrap: 1550px;
+  --gutter: max(20px, 5.5vw);
 
   /* Radius */
   --r-search: 14px;
@@ -104,12 +111,13 @@
   }
 }
 
-/* Night palette: only inside the hero while the Durmitor scene is selected. */
+/* Night palette: the whole home page while the Durmitor scene is selected. */
 [data-theme='night'] {
   color-scheme: dark;
   --header: #041b30;
   --paper: #071c32;
   --surface: #102e41;
+  --mist: #10283b;
   --title: #fff4d8;
   --text: #fff4d8;
   --muted: #c6d9d7;
@@ -119,14 +127,20 @@
   --spice: #ffd281;
   --sun: #f25c2b;
   --cta: #ffc254;
+  --cta-bright: #ffc254;
   --on-cta: #10263b;
   --cta-hover: #ffda8c;
   --line: #fff4d830;
   --line-strong: #fff4d88c;
   --focus: #ffc254;
+  --error: #ffb3a3;
+  --band: #041426;
+  --on-band: #fff4d8;
+  --shadow-search: none;
+  --shadow-card: 0 0 0 1px #fff4d830;
 }
 
 /*
   Breakpoints (CSS variables cannot be used in media queries, so they are listed here):
-  640px phone, 1000px tablet, 1220px full content width.
+  640px phone, 1000px tablet, content is 89% wide, at most 1550px.
 */

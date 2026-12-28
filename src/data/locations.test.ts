@@ -1,6 +1,26 @@
 import { describe, expect, it } from 'vitest'
 
-import { DESTINATION_IDS, DISTANCE_ORIGINS, distanceOriginFor, getDistancesFrom } from './locations'
+import {
+  DESTINATION_IDS,
+  DISTANCE_ORIGINS,
+  distanceOriginFor,
+  getDistancesFrom,
+  pickUpPointMapUrl,
+  pickUpPoints,
+} from './locations'
+
+describe('pick-up points', () => {
+  it('opens each one in Google Maps', () => {
+    const queries = pickUpPoints.map((point) => new URL(pickUpPointMapUrl(point)).searchParams.get('query'))
+    expect(queries).toEqual([
+      'Podgorica Airport, Montenegro',
+      'Tivat Airport, Montenegro',
+      'Kotor, Montenegro',
+      'Budva, Montenegro',
+      'Herceg Novi, Montenegro',
+    ])
+  })
+})
 
 describe('distances', () => {
   it.each(DISTANCE_ORIGINS)('lists every destination once from %s, in the same order', (origin) => {

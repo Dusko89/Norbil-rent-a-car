@@ -51,18 +51,15 @@ export function CarDetail({ locale, car }: { locale: Locale; car: Car }) {
       </div>
 
       <div className={`wrap ${styles.grid}`}>
-        <div className={styles.picture}>
-          <Image
-            className={styles.photo}
-            src={car.images.hero}
-            alt={formatCarName(locale, car)}
-            width={1600}
-            height={900}
-            sizes="(max-width: 1000px) 100vw, 55vw"
-            priority
-          />
-          <span className={styles.pictureNote}>{t.car.exampleVehicle}</span>
-        </div>
+        <Image
+          className={styles.photo}
+          src={car.images.hero}
+          alt={formatCarName(locale, car)}
+          width={1600}
+          height={900}
+          sizes="(max-width: 1000px) 100vw, 55vw"
+          priority
+        />
 
         <div className={styles.intro}>
           <p className={styles.eyebrow}>{t.carClasses[car.carClass]}</p>

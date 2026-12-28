@@ -172,15 +172,11 @@
   object-fit: cover;
 }
 
-.pick,
-.pictureNote {
+.pick {
   position: absolute;
   color: #133831;
   background: #fff7e7f2;
   border-radius: 3px;
-}
-
-.pick {
   display: none;
   top: 9px;
   left: 9px;
@@ -203,14 +199,6 @@
 :global(html[data-scene='lake']) .pick[data-pick='lake'],
 :global(html[data-scene='peaks']) .pick[data-pick='peaks'] {
   display: flex;
-}
-
-.pictureNote {
-  right: 9px;
-  bottom: 9px;
-  padding: 2px 7px;
-  font-size: 0.75rem;
-  font-weight: var(--w-label);
 }
 
 .info {

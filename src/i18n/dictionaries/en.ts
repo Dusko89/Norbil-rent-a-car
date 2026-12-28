@@ -49,8 +49,6 @@ export const en: Dictionary = {
     perDay: '/ day',
     noDeposit: 'No deposit',
     view: 'View car',
-    exampleVehicle: 'Example vehicle',
-    illustration: 'Illustration',
     totalForDays: (days) => `for ${days} days`,
     fromPerDay: (price) => `From ${price} per day`,
     priceIsEstimate: 'Estimated price. We send you the full price before you book.',

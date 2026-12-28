@@ -58,8 +58,6 @@ export const pl: Dictionary = {
     perDay: '/ dzień',
     noDeposit: 'Bez kaucji',
     view: 'Zobacz auto',
-    exampleVehicle: 'Przykładowe auto',
-    illustration: 'Ilustracja',
     totalForDays: (days) => `za ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}`,
     fromPerDay: (price) => `Od ${price} za dzień`,
     priceIsEstimate: 'Cena szacunkowa. Pełną cenę wyślemy przed rezerwacją.',

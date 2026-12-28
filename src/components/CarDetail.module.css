@@ -26,25 +26,7 @@
   align-items: start;
 }
 
-.picture {
-  position: relative;
-}
-
-/* The same label as on the cards. */
-.pictureNote {
-  position: absolute;
-  right: var(--sp-3);
-  bottom: var(--sp-3);
-  padding: 3px 9px;
-  color: #133831;
-  background: #fff7e7f2;
-  border-radius: 3px;
-  font-size: var(--t-label);
-  font-weight: var(--w-label);
-}
-
 .photo {
-  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;

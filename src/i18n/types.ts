@@ -65,8 +65,6 @@ export type Dictionary = {
     readonly perDay: string
     readonly noDeposit: string
     readonly view: string
-    readonly exampleVehicle: string
-    readonly illustration: string
     // Follows a total: "€245 for 7 days".
     readonly totalForDays: (days: number) => string
     readonly fromPerDay: (price: string) => string

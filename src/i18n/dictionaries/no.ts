@@ -50,8 +50,6 @@ export const no: Dictionary = {
     perDay: '/ dag',
     noDeposit: 'Uten depositum',
     view: 'Se bilen',
-    exampleVehicle: 'Eksempelbil',
-    illustration: 'Illustrasjon',
     totalForDays: (days) => `for ${days} dager`,
     fromPerDay: (price) => `Fra ${price} per dag`,
     priceIsEstimate: 'Anslått pris. Vi sender deg full pris før du bestiller.',

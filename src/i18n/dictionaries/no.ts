@@ -17,7 +17,7 @@ export const no: Dictionary = {
     cars: 'Bilene våre',
     concierge: 'Concierge',
     trips: 'Kjøreturer',
-    distances: 'Hentesteder',
+    pickUp: 'Hentesteder',
     faq: 'Spørsmål',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
@@ -224,6 +224,13 @@ export const no: Dictionary = {
       },
       askWhatsApp: 'Spør oss på WhatsApp',
       whatsappMessage: 'Hei! Har dere flere biler å velge mellom?',
+    },
+    pickUp: {
+      title: 'Hvor skal vi møtes?',
+      lede: 'Kommer du med fly? Send oss flynummeret. Vil du hente bilen i byen, forteller du oss hvor du bor, så avtaler vi et møtested.',
+      button: 'Hent her',
+      sea: 'Adriaterhavet',
+      lake: 'Skadarsjøen',
     },
     distances: {
       eyebrow: 'Landet er lite',

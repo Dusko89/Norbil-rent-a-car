@@ -23,7 +23,7 @@ export function Header({ locale }: { locale: Locale }) {
     { path: home, hash: '#fleet', label: t.nav.cars },
     { path: home, hash: '#concierge', label: t.nav.concierge },
     { path: home, hash: '#trips', label: t.nav.trips },
-    { path: home, hash: '#distances', label: t.nav.distances },
+    { path: home, hash: '#pickup', label: t.nav.pickUp },
     { path: home, hash: '#faq', label: t.nav.faq },
   ]
 

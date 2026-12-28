@@ -11,16 +11,30 @@
 }
 
 .eyebrow {
-  margin: 0 0 var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--sp-3);
   color: var(--accent);
-  font-size: var(--t-label);
+  font-size: 0.87rem;
   font-weight: var(--w-strong);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 3px;
+  background: var(--spice);
+  border-radius: 90% 50% 80% 30%;
+  transform: rotate(-6deg);
 }
 
 .lede {
   max-width: 48ch;
+  margin-top: 22px;
   color: var(--muted);
 }
 
@@ -55,7 +69,7 @@
   padding: var(--sp-2) var(--sp-3);
   background: transparent;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-card);
+  border-radius: var(--r-pill);
   color: var(--text);
   font: inherit;
   font-size: var(--t-small);

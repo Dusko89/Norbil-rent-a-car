@@ -16,7 +16,7 @@ export const en: Dictionary = {
     cars: 'Our cars',
     concierge: 'Concierge',
     trips: 'Road trips',
-    distances: 'Pick-up points',
+    pickUp: 'Pick-up points',
     faq: 'FAQ',
     contact: 'Contact',
     whatsapp: 'WhatsApp',
@@ -223,6 +223,13 @@ export const en: Dictionary = {
       },
       askWhatsApp: 'Ask us on WhatsApp',
       whatsappMessage: 'Hi! Do you have any other cars available?',
+    },
+    pickUp: {
+      title: 'Where shall we meet?',
+      lede: 'Flying in? Send us your flight number. For a handover in town, tell us where you’re staying and we’ll agree on a spot.',
+      button: 'Pick up here',
+      sea: 'Adriatic Sea',
+      lake: 'Lake Skadar',
     },
     distances: {
       eyebrow: 'The country is small',

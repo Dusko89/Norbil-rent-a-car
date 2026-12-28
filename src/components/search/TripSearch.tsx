@@ -19,6 +19,7 @@ import {
   type TripValues,
 } from './TripFields'
 import styles from './TripSearch.module.css'
+import { writePickUpPoint } from './writePickUpPoint'
 
 // The search in the hero: pick-up point and dates. It is a plain GET form, so it also works
 // without JavaScript (the browser opens /?from=…&to=…&loc=…). With JavaScript it checks the
@@ -40,10 +41,10 @@ export function TripSearch(props: Props) {
 
 function SearchFromUrl(props: Props) {
   const trip = readTrip(useSearchParams())
-  return <SearchForm {...props} initial={{ ...trip, loc: trip.loc ?? props.defaultLoc }} />
+  return <SearchForm {...props} initial={{ ...trip, loc: trip.loc ?? props.defaultLoc }} urlLoc={trip.loc} />
 }
 
-function SearchForm({ locale, path = '/', initial }: Props & { initial: Trip }) {
+function SearchForm({ locale, path = '/', initial, urlLoc }: Props & { initial: Trip; urlLoc?: PickUpPointId }) {
   const t = getDictionary(locale)
   const s = t.search
   const router = useRouter()
@@ -56,17 +57,21 @@ function SearchForm({ locale, path = '/', initial }: Props & { initial: Trip }) 
     from: initial.from ?? '',
     to: initial.to ?? '',
   })
+  // The guest can also pick the place on the map further down, which writes it into the URL.
+  const [lastUrlLoc, setLastUrlLoc] = useState(urlLoc)
+  if (urlLoc !== lastUrlLoc) {
+    setLastUrlLoc(urlLoc)
+    if (urlLoc) setValues((old) => ({ ...old, loc: urlLoc }))
+  }
   const [errors, setErrors] = useState<TripErrors>({})
   const [result, setResult] = useState('')
 
   function onChange(field: TripField, value: string) {
     setValues((old) => ({ ...old, [field]: value }))
     if (field !== 'loc') return
-    // The pick-up point goes into the URL at once, so the distance table follows it. The dates wait
+    // The pick-up point goes into the URL at once, so the map and the distance table follow it. The dates wait
     // for the search button, which checks them first.
-    const trip = readTrip(new URLSearchParams(window.location.search))
-    const query = tripQuery({ ...trip, loc: isPickUpPointId(value) ? value : undefined })
-    window.history.replaceState(null, '', `${pathname}${query}${window.location.hash}`)
+    writePickUpPoint(isPickUpPointId(value) ? value : undefined)
   }
 
   function validate(): { errors: TripErrors; trip?: Required<Trip>; days?: number } {

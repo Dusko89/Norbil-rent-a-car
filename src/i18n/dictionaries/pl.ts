@@ -25,7 +25,7 @@ export const pl: Dictionary = {
     cars: 'Nasze auta',
     concierge: 'Concierge',
     trips: 'Trasy',
-    distances: 'Miejsca odbioru',
+    pickUp: 'Miejsca odbioru',
     faq: 'Pytania',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
@@ -234,6 +234,13 @@ export const pl: Dictionary = {
       },
       askWhatsApp: 'Zapytaj na WhatsAppie',
       whatsappMessage: 'Dzień dobry! Czy macie dostępne inne samochody?',
+    },
+    pickUp: {
+      title: 'Gdzie się spotkamy?',
+      lede: 'Przylatujesz samolotem? Podaj nam numer lotu. Jeśli wolisz odebrać auto w mieście, napisz, gdzie się zatrzymujesz, a ustalimy miejsce.',
+      button: 'Odbierz tutaj',
+      sea: 'Adriatyk',
+      lake: 'Jezioro Szkoderskie',
     },
     distances: {
       eyebrow: 'Kraj jest mały',

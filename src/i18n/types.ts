@@ -28,7 +28,7 @@ export type Dictionary = {
     readonly cars: string
     readonly concierge: string
     readonly trips: string
-    readonly distances: string
+    readonly pickUp: string
     readonly faq: string
     readonly contact: string
     readonly whatsapp: string
@@ -225,6 +225,13 @@ export type Dictionary = {
       readonly pick: Readonly<Record<SceneId, string>>
       readonly askWhatsApp: string
       readonly whatsappMessage: string
+    }
+    readonly pickUp: {
+      readonly title: string
+      readonly lede: string
+      readonly button: string
+      readonly sea: string
+      readonly lake: string
     }
     readonly distances: {
       readonly eyebrow: string

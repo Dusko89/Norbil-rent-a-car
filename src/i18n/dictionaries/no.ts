@@ -14,8 +14,9 @@ export const no: Dictionary = {
     homeLabel: 'NORBIL forside',
   },
   nav: {
-    cars: 'Biler',
-    distances: 'Avstander',
+    cars: 'Bilene våre',
+    concierge: 'Concierge',
+    distances: 'Hentesteder',
     faq: 'Spørsmål',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
@@ -60,7 +61,8 @@ export const no: Dictionary = {
     locationPlaceholder: 'Velg hentested',
     from: 'Hentedato',
     to: 'Leveringsdato',
-    submit: 'Vis biler',
+    datePlaceholder: 'Velg dato',
+    submit: 'Finn bil',
     errors: {
       location: 'Velg hvor du henter bilen.',
       from: 'Velg en hentedato.',
@@ -159,24 +161,28 @@ export const no: Dictionary = {
       eyebrow: 'Familiedrevet leiebil i Montenegro',
       lede: (price) =>
         `Fra ${price} per dag, uten depositum. Vi møter deg med nøklene på flyplassen i Podgorica eller Tivat.`,
-      trust: ['Uten depositum', 'Uten krav om kredittkort', 'Fri kjørelengde', 'Betal ved henting'],
+      trust: {
+        noDeposit: 'Uten depositum',
+        freePickUp: 'Gratis henting på flyplassen',
+        unlimited: 'Fri kjørelengde',
+        payAtPickUp: 'Betal ved henting',
+      },
+      reviews: (count) => `${count} anmeldelser`,
+      reviewsLabel: (score, count) => `Google-vurdering ${score} av 5, ${count} anmeldelser`,
       chooseScene: 'Velg landskap',
       scenes: {
         coast: {
           label: 'Kysten',
-          place: 'Kotorbukta',
           title: { start: 'Ta den vakre', marked: 'veien' },
           alt: 'Illustrasjon av en rød Renault Clio på kystveien over Perast',
         },
         lake: {
           label: 'Innsjøen',
-          place: 'Skadarsjøen',
           title: { start: 'Ta det med ro i', marked: 'dag' },
           alt: 'Illustrasjon av en gul Volkswagen up! over elvesvingen ved Pavlova Strana',
         },
         peaks: {
           label: 'Fjellene',
-          place: 'Durmitor',
           title: { start: 'Bli til stjernene', marked: 'lyser' },
           alt: 'Illustrasjon av en sølvfarget Škoda Octavia ved en innsjø på Durmitor om natten',
         },

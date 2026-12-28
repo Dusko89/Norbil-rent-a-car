@@ -32,6 +32,15 @@ export const reviewProfiles = {
   google: 'https://g.page/r/CahcdiwT-DudEBM/review',
 } as const
 
+// Copied by hand from the public Google profile. Check the numbers before each release and
+// change the date with them.
+export const googleRating = {
+  score: 5,
+  count: 16,
+  checkedOn: '2026-12-26',
+  url: 'https://www.google.com/maps/place/NORBIL+Rent+a+Car/@42.3676936,19.2457854,17z/data=!4m8!3m7!1s0x134de98d718b4965:0x9d3bf8132c765ca8!8m2!3d42.3676936!4d19.2457854!9m1!1b1!16s%2Fg%2F11zyv25m02',
+} as const
+
 export const contact = {
   // Who answers the guests; signs the emails they get.
   person: 'Duško Drakić',

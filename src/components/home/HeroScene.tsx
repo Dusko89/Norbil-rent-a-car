@@ -24,7 +24,7 @@ type Props = {
 export function HeroScene({ eyebrow, lede, chooseScene, scenes }: Props) {
   const [{ scene, previous }, setShown] = useState<{ scene: SceneId; previous?: SceneId }>({ scene: DEFAULT_SCENE })
   const latestChoice = useRef<SceneId>(DEFAULT_SCENE)
-  const { title, alt, place } = scenes[scene]
+  const { title, alt } = scenes[scene]
 
   // At night the whole page is dark, not only the hero. Leaving the home page brings the day back.
   useLayoutEffect(() => {
@@ -85,7 +85,6 @@ export function HeroScene({ eyebrow, lede, chooseScene, scenes }: Props) {
           </div>
         ))}
         <div className={`${styles.canvas} ${styles.sky}`}>{scene === NIGHT_SCENE ? <NightSky /> : <Birds />}</div>
-        <figcaption className={styles.place}>{place}</figcaption>
       </figure>
 
       <div className={`wrap ${styles.switcher}`} role="group" aria-label={chooseScene}>

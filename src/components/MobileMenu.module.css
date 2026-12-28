@@ -83,7 +83,7 @@
   background: var(--paper);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .menu {
     display: block;
   }

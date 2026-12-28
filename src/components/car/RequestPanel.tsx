@@ -3,7 +3,7 @@
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 
-import { ChatIcon } from '@/components/icons'
+import { WhatsAppIcon } from '@/components/icons'
 import {
   TripFields,
   dateErrors,
@@ -299,7 +299,7 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
       target="_blank"
       rel="noopener noreferrer"
     >
-      <ChatIcon />
+      <WhatsAppIcon />
       {r.whatsapp}
     </a>
   )

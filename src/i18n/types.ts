@@ -26,6 +26,7 @@ export type Dictionary = {
   }
   readonly nav: {
     readonly cars: string
+    readonly concierge: string
     readonly distances: string
     readonly faq: string
     readonly contact: string
@@ -76,6 +77,7 @@ export type Dictionary = {
     readonly locationPlaceholder: string
     readonly from: string
     readonly to: string
+    readonly datePlaceholder: string
     readonly submit: string
     readonly errors: {
       readonly location: string
@@ -176,7 +178,9 @@ export type Dictionary = {
     readonly hero: {
       readonly eyebrow: string
       readonly lede: (price: string) => string
-      readonly trust: readonly string[]
+      readonly trust: Readonly<Record<'noDeposit' | 'freePickUp' | 'unlimited' | 'payAtPickUp', string>>
+      readonly reviews: (count: number) => string
+      readonly reviewsLabel: (score: string, count: number) => string
       readonly chooseScene: string
       // `marked` is the last word of the heading, the one with the brush stroke under it.
       readonly scenes: Readonly<
@@ -184,7 +188,6 @@ export type Dictionary = {
           SceneId,
           {
             readonly label: string
-            readonly place: string
             readonly title: { readonly start: string; readonly marked: string }
             readonly alt: string
           }

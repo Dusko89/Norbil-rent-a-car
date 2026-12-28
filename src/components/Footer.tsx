@@ -1,4 +1,4 @@
-import { ChatIcon, MailIcon, PhoneIcon } from '@/components/icons'
+import { WhatsAppIcon, MailIcon, PhoneIcon } from '@/components/icons'
 import { Logo } from '@/components/Logo'
 import { airports } from '@/data/airports'
 import { company, contact, reviewProfiles } from '@/data/company'
@@ -46,7 +46,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <span className={styles.note}>{t.footer.phoneNorwegian}</span>
             </li>
             <li>
-              <ChatIcon />
+              <WhatsAppIcon />
               <a
                 href={`https://wa.me/${contact.whatsapp}`}
                 rel="noopener noreferrer"

@@ -13,8 +13,9 @@ export const en: Dictionary = {
     homeLabel: 'NORBIL home page',
   },
   nav: {
-    cars: 'Cars',
-    distances: 'Distances',
+    cars: 'Our cars',
+    concierge: 'Concierge',
+    distances: 'Pick-up points',
     faq: 'FAQ',
     contact: 'Contact',
     whatsapp: 'WhatsApp',
@@ -55,11 +56,12 @@ export const en: Dictionary = {
   },
   search: {
     title: 'Find a car',
-    location: 'Pick up at',
+    location: 'Pick-up location',
     locationPlaceholder: 'Choose a pick-up point',
     from: 'Pick-up date',
     to: 'Return date',
-    submit: 'Show cars',
+    datePlaceholder: 'Select date',
+    submit: 'Find a car',
     errors: {
       location: 'Choose where you pick up the car.',
       from: 'Choose a pick-up date.',
@@ -158,24 +160,28 @@ export const en: Dictionary = {
       eyebrow: 'Family-run car rental in Montenegro',
       lede: (price) =>
         `From ${price} a day, with no deposit. We meet you at Podgorica or Tivat airport with the keys.`,
-      trust: ['No deposit', 'No credit card needed', 'Unlimited mileage', 'Pay at pick-up'],
+      trust: {
+        noDeposit: 'No deposit',
+        freePickUp: 'Free airport pick-up',
+        unlimited: 'Unlimited mileage',
+        payAtPickUp: 'Pay at pick-up',
+      },
+      reviews: (count) => `${count} reviews`,
+      reviewsLabel: (score, count) => `Google rating ${score} out of 5, ${count} reviews`,
       chooseScene: 'Choose a landscape',
       scenes: {
         coast: {
           label: 'Coast',
-          place: 'Bay of Kotor',
           title: { start: 'Take the scenic', marked: 'route' },
           alt: 'Illustration of a red Renault Clio on the coast road above Perast',
         },
         lake: {
           label: 'Lake',
-          place: 'Lake Skadar',
           title: { start: 'Take it slow', marked: 'today' },
           alt: 'Illustration of a yellow Volkswagen up! above the river bend at Pavlova Strana',
         },
         peaks: {
           label: 'Peaks',
-          place: 'Durmitor',
           title: { start: 'Stay for the', marked: 'stars' },
           alt: 'Illustration of a silver Škoda Octavia by a lake on Durmitor at night',
         },

@@ -66,6 +66,9 @@ type Props = {
 
 export function TripFields({ idPrefix, t, values, errors, today, onChange, placeClassName, iconClassName }: Props) {
   const s = t.search
+  // Browsers write mm/dd/yyyy in an empty date field. The search shows "Select date" over it until
+  // the guest enters the field.
+  const selectDate = iconClassName && s.datePlaceholder
   // The return date starts at the shortest rental after pick-up.
   const fromDate = parseIsoDate(values.from)
   const toMin = fromDate ? addDays(fromDate, MIN_RENTAL_DAYS) : today
@@ -110,10 +113,12 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
           type="date"
           min={today}
           value={values.from}
+          data-empty={(selectDate && !values.from) || undefined}
           onChange={(event) => onChange('from', event.target.value)}
           aria-invalid={errors.from ? true : undefined}
           aria-describedby={describedBy('from')}
         />
+        {selectDate && !values.from && <span className={styles.placeholder} aria-hidden="true">{selectDate}</span>}
         {error('from')}
       </div>
 
@@ -126,10 +131,12 @@ export function TripFields({ idPrefix, t, values, errors, today, onChange, place
           type="date"
           min={toMin}
           value={values.to}
+          data-empty={(selectDate && !values.to) || undefined}
           onChange={(event) => onChange('to', event.target.value)}
           aria-invalid={errors.to ? true : undefined}
           aria-describedby={describedBy('to')}
         />
+        {selectDate && !values.to && <span className={styles.placeholder} aria-hidden="true">{selectDate}</span>}
         {error('to')}
       </div>
     </>

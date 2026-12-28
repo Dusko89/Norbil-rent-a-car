@@ -69,9 +69,7 @@
   font-weight: var(--w-body);
 }
 
-/* Phones and small tablets: only on pages with a search form, and only while it is on screen. */
-@media (max-width: 860px) {
-  :global(body:has([data-trip-search])) .contact:not([data-shown]) {
-    visibility: hidden;
-  }
+/* On pages with a search form: hidden while the form and the points under it are on screen. */
+:global(body:has([data-trip-search])) .contact:not([data-shown]) {
+  visibility: hidden;
 }

@@ -3,14 +3,14 @@
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
-import { ChatIcon, HeadsetIcon, MailIcon, PhoneIcon } from '@/components/icons'
+import { WhatsAppIcon, HeadsetIcon, MailIcon, PhoneIcon } from '@/components/icons'
 import { contact } from '@/data/company'
 import type { Dictionary } from '@/i18n'
 import { useDismiss } from './useDismiss'
 import styles from './ContactButton.module.css'
 
-// True once the guest has scrolled past the search form. On a phone the round button would cover
-// the form, so the stylesheet hides it until then. WhatsApp is in the header all the time.
+// True once the guest has scrolled past the search form. The round button would cover
+// the form or the points under it, so the stylesheet hides it until then. WhatsApp is in the header all the time.
 function usePastSearch(): boolean {
   const pathname = usePathname()
   const [past, setPast] = useState(false)
@@ -64,7 +64,7 @@ export function ContactButton({ t }: { t: Dictionary['contactPanel'] }) {
         </li>
         <li>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-            <ChatIcon />
+            <WhatsAppIcon />
             <span>WhatsApp</span>
           </a>
         </li>

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Logo } from '@/components/Logo'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { MobileMenu, type NavItem } from '@/components/MobileMenu'
-import { ChatIcon } from '@/components/icons'
+import { WhatsAppIcon } from '@/components/icons'
 import { contact } from '@/data/company'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import { getDictionary } from '@/i18n'
@@ -19,9 +19,9 @@ export function Header({ locale }: { locale: Locale }) {
   // The contact details are in the footer of every page, so #contact stays on the page.
   const navItems: readonly NavItem[] = [
     { href: `${home}#fleet`, label: t.nav.cars },
+    { href: `${home}#concierge`, label: t.nav.concierge },
     { href: `${home}#distances`, label: t.nav.distances },
     { href: `${home}#faq`, label: t.nav.faq },
-    { href: '#contact', label: t.nav.contact },
   ]
 
   return (
@@ -39,21 +39,25 @@ export function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
 
-        <div className={styles.languages}>
+        <div className={styles.actions}>
           <LanguageSwitcher current={locale} label={t.a11y.language} />
+
+          <a
+            className={styles.whatsapp}
+            href={`https://wa.me/${contact.whatsapp}`}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <WhatsAppIcon />
+            <span className={styles.whatsappText}>{t.nav.whatsapp}</span>
+          </a>
+
+          <MobileMenu
+            items={[...navItems, { href: '#contact', label: t.nav.contact }]}
+            label={t.nav.menu}
+            navLabel={t.a11y.mainNav}
+          />
         </div>
-
-        <a
-          className={styles.whatsapp}
-          href={`https://wa.me/${contact.whatsapp}`}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <ChatIcon />
-          <span className={styles.whatsappText}>{t.nav.whatsapp}</span>
-        </a>
-
-        <MobileMenu items={navItems} label={t.nav.menu} navLabel={t.a11y.mainNav} />
       </div>
     </header>
   )

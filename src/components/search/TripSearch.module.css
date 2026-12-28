@@ -1,55 +1,97 @@
-/* A light card on the edge of the picture and the paper (Scenic). Day palette only.
-   Each field is an icon, a small label and a value; thin lines stand between the fields. */
+/* A ticket on the edge of the picture and the paper (Scenic): two round notches and a dashed line
+   in front of the button. The paper is a separate layer, so the notches cut only the paper. */
 .search {
+  --tear: 78%;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: var(--sp-3) var(--sp-5);
-  align-items: start;
-  padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5);
-  background: var(--surface);
+  grid-template-columns: 1.33fr 1fr 1fr 0.94fr;
+  align-items: center;
+  min-height: clamp(100px, 7.85vw, 135px);
   color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: var(--r-search);
   filter: var(--shadow-search);
+}
+
+.search::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  border-radius: var(--r-search);
+  mask:
+    radial-gradient(10px at var(--tear) 0, transparent 92%, #000) top / 100% 51% no-repeat,
+    radial-gradient(10px at var(--tear) 100%, transparent 92%, #000) bottom / 100% 51% no-repeat;
+}
+
+.search::after {
+  content: '';
+  position: absolute;
+  left: var(--tear);
+  inset-block: 11px;
+  border-left: 2px dashed var(--line);
 }
 
 .search > div {
   position: relative;
   gap: 0;
-  padding-left: 36px;
+  padding: 0 1.1vw 0 calc(2.15vw + clamp(23px, 1.9vw, 33px) + clamp(12px, 1.16vw, 22px));
+}
+
+.search > .place {
+  padding-left: calc(1.8vw + clamp(23px, 1.9vw, 33px) + clamp(12px, 1.16vw, 22px));
 }
 
 .search > div + div::before {
   content: '';
   position: absolute;
-  inset-block: var(--sp-1);
-  left: calc(-1 * var(--sp-3));
+  inset-block: 10%;
+  left: 0;
   width: 1px;
   background: var(--line);
 }
 
+.search label {
+  font-size: clamp(0.9rem, 1.07vw, 1.12rem);
+}
+
 .icon {
   position: absolute;
-  top: 20px;
-  left: 0;
-  width: 24px;
-  height: 24px;
-  color: var(--title);
+  top: 18px;
+  left: 2.15vw;
+  width: clamp(23px, 1.9vw, 33px);
+  height: auto;
+  color: var(--text);
+}
+
+.place > .icon {
+  left: 1.8vw;
+}
+
+.search > div :is(select, input, span) {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.33vw, 1.36rem);
+  font-weight: var(--w-value);
+  letter-spacing: -0.035em;
 }
 
 .search > div :is(select, input) {
   min-height: 40px;
-  padding: 0 var(--sp-1);
-  margin-left: calc(-1 * var(--sp-1));
-  width: calc(100% + var(--sp-1));
+  padding: 0;
   border-color: transparent;
-  font-size: var(--t-body);
+  background: transparent;
   cursor: pointer;
+}
+
+/* The list that opens keeps the colours of the card. */
+.search option {
+  background: var(--surface);
 }
 
 /* Browsers indent the text of a select by about 4 px; this lines it up with the label. */
 .search > div select {
-  padding-left: 0;
+  margin-left: -4px;
+  width: calc(100% + 4px);
 }
 
 /* The icon in front already says "calendar". The browser's own button is stretched, unseen, over
@@ -70,18 +112,23 @@
 .submit {
   display: inline-flex;
   align-items: center;
+  align-self: stretch;
   justify-content: center;
   gap: var(--sp-3);
-  align-self: center;
-  min-height: 60px;
-  padding: 0 var(--sp-7);
-  background: var(--cta);
+  margin: clamp(14px, 1.28vw, 20px);
+  margin-left: calc(clamp(14px, 1.28vw, 20px) + 4px);
+  background: var(--cta-bright);
   color: var(--on-cta);
   border: 0;
   border-radius: var(--r-button);
-  font: inherit;
-  font-weight: var(--w-strong);
+  font-family: var(--font-heading);
+  /* Never below 19 px: see --cta-bright in tokens.css. */
+  font-size: clamp(1.1875rem, 1.38vw, 1.4rem);
+  font-weight: var(--w-heading);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 .submit svg {
@@ -93,14 +140,33 @@
   background: var(--cta-hover);
 }
 
-/* Errors under a field make the row taller; keep the button level with the fields. */
-.search:has([aria-invalid='true']) .submit {
+/* The field has no border here, so an error is a line under the value. */
+.search > div :is(select, input)[aria-invalid='true'] {
+  border-radius: 0;
+  border-width: 0 0 2px;
+  box-shadow: none;
+}
+
+/* After a search the answer stands under the fields, and the button keeps its full height. */
+.search:has(.result:not(:empty)) .submit {
+  grid-row: 1 / span 2;
+  grid-column: 4;
+}
+
+.search:has(.result:not(:empty)) > div {
+  margin-top: var(--sp-3);
+}
+
+/* Errors under a field make the row taller; keep the fields on one line. */
+.search:has([aria-invalid='true']) > div {
   align-self: start;
+  margin-block: var(--sp-4);
 }
 
 .result {
-  grid-column: 1 / -1;
+  grid-column: 1 / 4;
   margin: 0;
+  padding: 0 1.8vw var(--sp-3);
   font-weight: var(--w-strong);
 }
 
@@ -108,35 +174,71 @@
   display: none;
 }
 
+/* Between the phone and a wide screen the words need the room of the button's icon. */
 @media (max-width: 1000px) {
+  .search {
+    --tear: 80%;
+    grid-template-columns: 1.62fr 1fr 1fr 0.9fr;
+  }
+
   .submit {
-    padding: 0 var(--sp-5);
+    margin-inline: 14px 10px;
+  }
+
+  .submit svg {
+    display: none;
   }
 }
 
+/* Phone and tablet: a plain card with the button in its own row. */
 @media (max-width: 860px) {
   .search {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-2) var(--sp-5);
+    gap: var(--sp-2) 0;
+    min-height: 0;
     padding: var(--sp-3);
   }
 
-  .search > div {
-    padding-left: 28px;
+  .search::before {
+    mask: none;
   }
 
-  .icon {
+  .search::after {
+    display: none;
+  }
+
+  .search > div,
+  .search > .place {
+    padding: 0 var(--sp-1) 0 31px;
+  }
+
+  .search > div:not(.place) + div {
+    padding-left: 41px;
+  }
+
+  .icon,
+  .place > .icon {
     top: 14px;
+    left: 0;
     width: 22px;
-    height: 22px;
+  }
+
+  .search > div:not(.place) + div .icon {
+    left: 11px;
   }
 
   /* With its label, which is part of the target, each field is over 50 px high. */
   .search > div :is(select, input) {
     min-height: 34px;
-    /* 16 px or more: a smaller size makes iPhones zoom in on the field. */
+  }
+
+  /* 16 px or more: a smaller size makes iPhones zoom in on the field. */
+  .search > div :is(select, input, span) {
     font-size: 1rem;
-    letter-spacing: -0.02em;
+  }
+
+  .search label {
+    font-size: var(--t-label);
   }
 
   .place,
@@ -144,7 +246,7 @@
     grid-column: 1 / -1;
   }
 
-  .place {
+  .search > .place {
     padding-bottom: var(--sp-1);
     border-bottom: 1px solid var(--line);
   }
@@ -156,6 +258,26 @@
 
   .submit {
     min-height: 48px;
+    margin: 0;
+  }
+
+  .submit svg {
+    display: block;
+  }
+
+  .search:has(.result:not(:empty)) > div,
+  .search:has([aria-invalid='true']) > div {
+    margin-block: 0;
+  }
+
+  .search:has(.result:not(:empty)) .submit {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .result {
+    grid-column: 1 / -1;
+    padding: 0;
   }
 }
 
@@ -163,6 +285,14 @@
 @media (max-width: 359px) {
   .search {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search > div:not(.place) + div {
+    padding-left: 31px;
+  }
+
+  .search > div:not(.place) + div .icon {
+    left: 0;
   }
 
   .search > div + div::before {

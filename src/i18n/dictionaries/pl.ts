@@ -22,8 +22,9 @@ export const pl: Dictionary = {
     homeLabel: 'Strona główna NORBIL',
   },
   nav: {
-    cars: 'Samochody',
-    distances: 'Odległości',
+    cars: 'Nasze auta',
+    concierge: 'Concierge',
+    distances: 'Miejsca odbioru',
     faq: 'Pytania',
     contact: 'Kontakt',
     whatsapp: 'WhatsApp',
@@ -68,7 +69,8 @@ export const pl: Dictionary = {
     locationPlaceholder: 'Wybierz miejsce odbioru',
     from: 'Data odbioru',
     to: 'Data zwrotu',
-    submit: 'Pokaż samochody',
+    datePlaceholder: 'Wybierz datę',
+    submit: 'Znajdź auto',
     errors: {
       location: 'Wybierz, gdzie odbierasz samochód.',
       from: 'Wybierz datę odbioru.',
@@ -169,24 +171,28 @@ export const pl: Dictionary = {
       eyebrow: 'Rodzinny wynajem aut w Czarnogórze',
       lede: (price) =>
         `Od ${price} za dzień, bez kaucji. Czekamy z kluczykami na lotnisku w Podgoricy lub Tivacie.`,
-      trust: ['Bez kaucji', 'Bez karty kredytowej', 'Bez limitu kilometrów', 'Płatność przy odbiorze'],
+      trust: {
+        noDeposit: 'Bez kaucji',
+        freePickUp: 'Bezpłatny odbiór na lotnisku',
+        unlimited: 'Bez limitu kilometrów',
+        payAtPickUp: 'Płatność przy odbiorze',
+      },
+      reviews: (count) => `${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
+      reviewsLabel: (score, count) => `Ocena w Google ${score} na 5, ${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
       chooseScene: 'Wybierz krajobraz',
       scenes: {
         coast: {
           label: 'Wybrzeże',
-          place: 'Boka Kotorska',
           title: { start: 'Wybierz malowniczą', marked: 'trasę' },
           alt: 'Ilustracja: czerwone Renault Clio na nadmorskiej drodze nad Perastem',
         },
         lake: {
           label: 'Jezioro',
-          place: 'Jezioro Szkoderskie',
           title: { start: 'Dziś bez', marked: 'pośpiechu' },
           alt: 'Ilustracja: żółty Volkswagen up! nad zakolem rzeki w Pavlova Strana',
         },
         peaks: {
           label: 'Góry',
-          place: 'Durmitor',
           title: { start: 'Zostań do pierwszych', marked: 'gwiazd' },
           alt: 'Ilustracja: srebrna Škoda Octavia nad jeziorem w Durmitorze nocą',
         },

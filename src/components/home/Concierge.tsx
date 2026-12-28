@@ -1,6 +1,6 @@
 import { contact } from '@/data/company'
 import type { Dictionary } from '@/i18n'
-import { ChatIcon } from '../icons'
+import { WhatsAppIcon } from '../icons'
 import styles from './Concierge.module.css'
 
 // NORBIL Concierge: free and included with every rental. The family suggests and can book;
@@ -20,7 +20,7 @@ export function Concierge({ t }: { t: Dictionary['home']['concierge'] }) {
         <p className={styles.signature}>{t.signature}</p>
         <p className={styles.note}>{t.contactNote}</p>
         <a className={styles.button} href={whatsapp} target="_blank" rel="noopener noreferrer">
-          <ChatIcon />
+          <WhatsAppIcon />
           {t.button}
         </a>
       </div>

@@ -99,6 +99,10 @@
   border-radius: var(--r-card);
 }
 
+.intro .blockTitle {
+  margin-bottom: var(--sp-1);
+}
+
 .blockTitle {
   margin: 0 0 var(--sp-4);
   color: var(--accent);
@@ -109,6 +113,9 @@
 }
 
 .included {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-4);
   margin: 0;
   padding: 0;
   list-style: none;

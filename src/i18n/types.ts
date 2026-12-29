@@ -98,6 +98,7 @@ export type Dictionary = {
   }
   readonly pricePanel: {
     readonly title: string
+    readonly cover: string
     readonly options: string
     readonly chooseDates: string
     readonly rental: (days: number) => string
@@ -168,15 +169,16 @@ export type Dictionary = {
     readonly included: readonly string[]
     readonly goodToKnowTitle: string
     readonly deposit: string
-    readonly depositNone: string
+    readonly depositMeaning: string
     readonly excess: string
-    readonly excessText: (basic: string, full: string) => string
+    readonly excessMeaning: string
     readonly fuel: string
     readonly fuelPolicy: string
     readonly driver: string
     readonly driverRule: string
     readonly payment: string
     readonly paymentRule: string
+    readonly basicCover: string
     readonly fullCoverage: string
     readonly perDay: (price: string) => string
     readonly perRental: (price: string) => string

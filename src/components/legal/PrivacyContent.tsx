@@ -1,5 +1,6 @@
 // Privacy Policy. Copied from the live site (src/pages/Privacy.jsx on main), except sections 6, 7,
-// 8 and 11, which describe the new form: Resend and Cloudflare Turnstile instead of Formspree.
+// 8 and 11, which describe the new form (Resend and Cloudflare Turnstile instead of Formspree),
+// the mailbox and WhatsApp, and the document details for the rental agreement (sections 2 and 8).
 // It stays in English on every language version until a native speaker has reviewed a translation.
 // Do not edit the wording here without Dusko's approval: it is a legal text.
 
@@ -9,7 +10,7 @@ export function PrivacyContent() {
   return (
     <>
       <h1 className={styles.title}>Privacy Policy</h1>
-      <p className={styles.updated}>Last updated: 26 December 2026</p>
+      <p className={styles.updated}>Last updated: 29 December 2026</p>
 
       <p className={styles.lede}>
           NORBIL DOO respects your privacy and is committed to protecting your personal
@@ -42,6 +43,13 @@ export function PrivacyContent() {
           Your full name, email address, telephone number, requested rental dates, pickup and
           return locations, selected vehicle or vehicle category, flight number where
           applicable, requested extras and any information you choose to include in your message.
+      </p>
+      <p>
+          We do not ask for your driving licence, passport or identity card through the website
+          form. Before a rental, we ask each driver only for the number and expiry date of their
+          driving licence and the number of their passport or national identity card, for the
+          rental agreement. Please do not send photos of these documents. We check the originals
+          at pick-up.
       </p>
       <p>
           Please do not include sensitive personal information in the free-text message field
@@ -131,6 +139,15 @@ export function PrivacyContent() {
           forwards the email sent to our address.
       </p>
       <p>
+          Our mailbox is provided by Google (Gmail). Google stores the emails we receive and
+          send, including the copy of your request.
+      </p>
+      <p>
+          If you contact us on WhatsApp, your messages and phone number are processed by
+          WhatsApp, a service of the Meta group, under its own terms and privacy policy. Using
+          WhatsApp is optional: you can always contact us by email or phone instead.
+      </p>
+      <p>
           The request form is protected by Cloudflare Turnstile, which checks that the
           form is sent by a person and not by an automated program. Turnstile
           processes technical information such as your IP address, browser type and
@@ -164,6 +181,10 @@ export function PrivacyContent() {
           Clauses. We keep these arrangements under review and will update this
           Privacy Policy if they change.
       </p>
+      <p>
+          Google and WhatsApp may also process information in the United States and other
+          countries.
+      </p>
 
       <h2 className={styles.h2}>8. How Long We Keep Personal Data</h2>
       <p>
@@ -176,6 +197,11 @@ export function PrivacyContent() {
           If the inquiry results in a confirmed reservation or rental agreement, relevant
           information may be retained for longer where required for contractual, accounting,
           tax, insurance, dispute-resolution or other legal purposes.
+      </p>
+      <p>
+          Your driving licence details and passport or identity card number are part of the rental
+          agreement, which we keep with the invoice for as long as accounting and tax law
+          requires. If you send us a photo of a document anyway, we delete it.
       </p>
       <p>
           Emails sent through the website form are stored by Resend for 30 days. The

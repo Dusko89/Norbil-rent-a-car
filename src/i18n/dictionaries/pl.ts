@@ -58,8 +58,6 @@ export const pl: Dictionary = {
     perDay: '/ dzień',
     noDeposit: 'Bez kaucji',
     view: 'Zobacz auto',
-    exampleVehicle: 'Przykładowe auto',
-    illustration: 'Ilustracja',
     totalForDays: (days) => `za ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}`,
     fromPerDay: (price) => `Od ${price} za dzień`,
     priceIsEstimate: 'Cena szacunkowa. Pełną cenę wyślemy przed rezerwacją.',
@@ -91,12 +89,13 @@ export const pl: Dictionary = {
   },
   pricePanel: {
     title: 'Szacunkowa cena',
-    options: 'Ubezpieczenie i dodatki',
+    cover: 'Wybierz ubezpieczenie',
+    options: 'Dodatki',
     chooseDates: 'Wybierz daty, aby zobaczyć szacunkową sumę.',
     rental: (days) => `Wynajem, ${days} ${polishPlural(days, 'dzień', 'dni', 'dni')}`,
     regularPrice: 'Cena regularna',
     total: 'Szacunkowa suma',
-    excess: 'Udział własny',
+    excess: 'Udział własny (tylko w razie szkody)',
     nothingNow: 'Teraz nic nie płacisz.',
   },
   request: {
@@ -161,16 +160,21 @@ export const pl: Dictionary = {
     included: ['Bez limitu kilometrów', 'Podstawowe ubezpieczenie (CDW)', 'Podstawienie na lotnisko', 'Pomoc telefoniczna 24/7'],
     goodToKnowTitle: 'Dobrze wiedzieć',
     deposit: 'Kaucja',
-    depositNone: 'Brak',
+    depositMeaning: 'Pieniądze blokowane na karcie do czasu zwrotu samochodu. My jej nie pobieramy.',
     excess: 'Udział własny',
-    excessText: (basic, full) => `${basic} z podstawowym ubezpieczeniem lub ${full} z pełnym ubezpieczeniem`,
+    excessMeaning:
+      'Część kosztów, którą być może trzeba będzie pokryć samodzielnie, jeśli samochód zostanie uszkodzony. Nie ma szkody, nie ma udziału własnego.',
     fuel: 'Paliwo',
     fuelPolicy: 'Pełny bak przy odbiorze i zwrocie',
     driver: 'Kierowca',
     driverRule: 'Co najmniej 21 lat, prawo jazdy od 2 lat',
     payment: 'Płatność',
     paymentRule: 'Nic teraz; kartą lub gotówką przy odbiorze',
+    basicCover: 'Podstawowe ubezpieczenie (CDW)',
     fullCoverage: 'Pełne ubezpieczenie',
+    coverageIncludes: 'Pełne ubezpieczenie obejmuje opony, felgi, szyby i podwozie.',
+    coverageExcludes: (key) =>
+      `Nie obejmuje jazdy pod wpływem alkoholu lub narkotyków, jazdy poza drogami asfaltowymi, zatankowania niewłaściwego paliwa, zgubienia lub uszkodzenia kluczyka (zgubiony kluczyk kosztuje ${key}), szkód, których nam nie zgłoszono, ani szkód bez raportu, o który prosiliśmy.`,
     perDay: (price) => `${price} za dzień`,
     perRental: (price) => `${price} za wynajem`,
   },
@@ -370,7 +374,7 @@ export const pl: Dictionary = {
       excess: {
         q: 'A udział własny?',
         a: (min, max) =>
-          `Każdy samochód ma podstawowe ubezpieczenie z udziałem własnym od ${min} do ${max}, zależnie od samochodu; strona każdego auta podaje kwotę. Pełne ubezpieczenie obniża go do 0 €.`,
+          `Każdy samochód ma podstawowe ubezpieczenie z udziałem własnym od ${min} do ${max}, zależnie od samochodu; strona każdego auta podaje kwotę. Pełne ubezpieczenie obniża go do 0 € w przypadku szkód, które obejmuje.`,
       },
       licence: {
         q: 'Jakiego prawa jazdy potrzebuję?',
@@ -383,6 +387,11 @@ export const pl: Dictionary = {
       cancel: {
         q: 'Czy mogę zrezygnować?',
         a: 'Tak, bez opłat. Nic nie płacisz z góry, więc nie ma czego zwracać. Daj nam znać jak najszybciej.',
+      },
+      damage: {
+        q: 'Co zrobić, jeśli samochód zostanie uszkodzony?',
+        a: (phone, maxFee) =>
+          `Zatrzymaj się w bezpiecznym miejscu. Jeśli ktoś jest ranny, najpierw zadzwoń pod 112. Potem zadzwoń do nas pod ${phone}, o każdej porze, zanim przestawisz samochód, chyba że pozostawienie go tam jest niebezpieczne. Zrób zdjęcia samochodu, uszkodzeń i miejsca. Powiemy Ci, czy potrzebny jest raport policyjny, czy wspólne oświadczenie o zdarzeniu drogowym. Zadzwoń też w sprawie małej rysy. Pełne ubezpieczenie obowiązuje tylko wtedy, gdy do nas zadzwonisz i uzyskasz raport, o który poprosimy. Jeśli powiemy, że nie jest potrzebny, ubezpieczenie nadal obowiązuje. Jeśli policja pobierze opłatę za raport, pokrywasz ją, maksymalnie ${maxFee}.`,
       },
       night: {
         q: 'Czy mogę odebrać samochód w nocy?',

@@ -65,8 +65,6 @@ export type Dictionary = {
     readonly perDay: string
     readonly noDeposit: string
     readonly view: string
-    readonly exampleVehicle: string
-    readonly illustration: string
     // Follows a total: "€245 for 7 days".
     readonly totalForDays: (days: number) => string
     readonly fromPerDay: (price: string) => string
@@ -100,6 +98,7 @@ export type Dictionary = {
   }
   readonly pricePanel: {
     readonly title: string
+    readonly cover: string
     readonly options: string
     readonly chooseDates: string
     readonly rental: (days: number) => string
@@ -170,16 +169,19 @@ export type Dictionary = {
     readonly included: readonly string[]
     readonly goodToKnowTitle: string
     readonly deposit: string
-    readonly depositNone: string
+    readonly depositMeaning: string
     readonly excess: string
-    readonly excessText: (basic: string, full: string) => string
+    readonly excessMeaning: string
     readonly fuel: string
     readonly fuelPolicy: string
     readonly driver: string
     readonly driverRule: string
     readonly payment: string
     readonly paymentRule: string
+    readonly basicCover: string
     readonly fullCoverage: string
+    readonly coverageIncludes: string
+    readonly coverageExcludes: (lostKeyFee: string) => string
     readonly perDay: (price: string) => string
     readonly perRental: (price: string) => string
   }
@@ -312,6 +314,7 @@ export type Dictionary = {
       readonly licence: QuestionAnswer
       readonly payment: QuestionAnswer
       readonly cancel: QuestionAnswer
+      readonly damage: { readonly q: string; readonly a: (phone: string, maxReportFee: string) => string }
       readonly night: QuestionAnswer
       readonly returnElsewhere: QuestionAnswer
       readonly minimum: { readonly q: string; readonly a: (days: number) => string }

@@ -72,16 +72,12 @@ type CardProps = { locale: Locale; car: Car; defaultLoc?: PickUpPointId; showPic
 // and the whole card can be clicked. "View car" is only its visible sign.
 function CarCard({ locale, car, defaultLoc, showPick }: CardProps) {
   const t = getDictionary(locale)
-  const picture = cardPicture(car)
 
   return (
     <article className={styles.card}>
       <div className={styles.picture}>
-        <Image src={picture.src} alt="" width={760} height={340} />
+        <Image src={cardPicture(car)} alt="" width={760} height={340} />
         {showPick && <Pick locale={locale} car={car} />}
-        <span className={styles.pictureNote}>
-          {picture.kind === 'photo' ? t.car.exampleVehicle : t.car.illustration}
-        </span>
       </div>
 
       <div className={styles.info}>

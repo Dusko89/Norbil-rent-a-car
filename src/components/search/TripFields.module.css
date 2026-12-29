@@ -36,6 +36,12 @@
   box-shadow: 0 0 0 1px var(--error);
 }
 
+/* Drawn on the field's own edge: the usual frame around it would touch the label. */
+.field :is(input, select, textarea):focus-visible {
+  outline-width: 2px;
+  outline-offset: -1px;
+}
+
 /* "Select date" stands in the same grid cell as the empty field. */
 .field input[data-empty],
 .placeholder {

@@ -68,6 +68,10 @@ function SearchForm({ locale, path = '/', initial, urlLoc }: Props & { initial: 
 
   function onChange(field: TripField, value: string) {
     setValues((old) => ({ ...old, [field]: value }))
+    // The message goes as soon as the guest corrects the field. "Return too early" also depends on
+    // the pick-up date, so a new pick-up date clears it too, unless the return date is still empty.
+    const clearsReturn = field === 'from' && values.to !== ''
+    setErrors((old) => ({ ...old, [field]: undefined, ...(clearsReturn && { to: undefined }) }))
     if (field !== 'loc') return
     // The pick-up point goes into the URL at once, so the map and the distance table follow it. The dates wait
     // for the search button, which checks them first.

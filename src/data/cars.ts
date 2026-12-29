@@ -198,10 +198,6 @@ export function getCarById(id: string): Car | undefined {
 // The pictures on all car cards. Change to 'photo' to bring the photos back; nothing else changes.
 const CARD_PICTURES = 'illustration' as 'illustration' | 'photo'
 
-export type CardPicture = { readonly src: string; readonly kind: 'illustration' | 'photo' }
-
-export function cardPicture({ images }: Pick<Car, 'images'>): CardPicture {
-  return CARD_PICTURES === 'illustration' && images.cardIllustration
-    ? { src: images.cardIllustration, kind: 'illustration' }
-    : { src: images.card, kind: 'photo' }
+export function cardPicture({ images }: Pick<Car, 'images'>): string {
+  return CARD_PICTURES === 'illustration' && images.cardIllustration ? images.cardIllustration : images.card
 }

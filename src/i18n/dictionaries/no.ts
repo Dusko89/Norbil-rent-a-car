@@ -50,8 +50,6 @@ export const no: Dictionary = {
     perDay: '/ dag',
     noDeposit: 'Uten depositum',
     view: 'Se bilen',
-    exampleVehicle: 'Eksempelbil',
-    illustration: 'Illustrasjon',
     totalForDays: (days) => `for ${days} dager`,
     fromPerDay: (price) => `Fra ${price} per dag`,
     priceIsEstimate: 'Anslått pris. Vi sender deg full pris før du bestiller.',
@@ -83,12 +81,13 @@ export const no: Dictionary = {
   },
   pricePanel: {
     title: 'Anslått pris',
-    options: 'Forsikring og tillegg',
+    cover: 'Velg forsikring',
+    options: 'Tillegg',
     chooseDates: 'Velg datoer for å se anslått totalpris.',
     rental: (days) => `Leie, ${days} dager`,
     regularPrice: 'Ordinær pris',
     total: 'Anslått totalpris',
-    excess: 'Egenandel',
+    excess: 'Egenandel (kun ved skade)',
     nothingNow: 'Ingenting belastes nå.',
   },
   request: {
@@ -151,16 +150,21 @@ export const no: Dictionary = {
     included: ['Fri kjørelengde', 'Grunnforsikring (CDW)', 'Levering på flyplassen', 'Telefonhjelp døgnet rundt'],
     goodToKnowTitle: 'Greit å vite',
     deposit: 'Depositum',
-    depositNone: 'Ingen',
+    depositMeaning: 'Penger som reserveres på kortet til du leverer bilen. Det krever vi ikke.',
     excess: 'Egenandel',
-    excessText: (basic, full) => `${basic} med grunnforsikring, eller ${full} med full dekning`,
+    excessMeaning:
+      'Den delen av kostnaden du kan måtte betale selv hvis bilen blir skadet. Ingen skade, ingen egenandel.',
     fuel: 'Drivstoff',
     fuelPolicy: 'Full tank ut, full tank inn',
     driver: 'Sjåfør',
     driverRule: 'Minst 21 år, førerkort i minst 2 år',
     payment: 'Betaling',
     paymentRule: 'Ingenting nå; kort eller kontant ved henting',
+    basicCover: 'Grunnforsikring (CDW)',
     fullCoverage: 'Full dekning',
+    coverageIncludes: 'Full dekning omfatter dekk, felger, glass og understell.',
+    coverageExcludes: (key) =>
+      `Den dekker ikke kjøring i ruspåvirket tilstand, kjøring utenfor asfaltert vei, feil drivstoff, mistet eller skadet nøkkel (en mistet nøkkel koster ${key}), skader du ikke har meldt til oss, eller skader uten rapporten vi ba om.`,
     perDay: (price) => `${price} per dag`,
     perRental: (price) => `${price} per leieforhold`,
   },
@@ -360,7 +364,7 @@ export const no: Dictionary = {
       excess: {
         q: 'Hva med egenandel?',
         a: (min, max) =>
-          `Alle biler har grunnforsikring med egenandel fra ${min} til ${max}, avhengig av bilen; hver bilside viser beløpet. Full dekning reduserer den til 0 €.`,
+          `Alle biler har grunnforsikring med egenandel fra ${min} til ${max}, avhengig av bilen; hver bilside viser beløpet. Full dekning reduserer den til 0 € for skadene den dekker.`,
       },
       licence: {
         q: 'Hvilket førerkort trenger jeg?',
@@ -373,6 +377,11 @@ export const no: Dictionary = {
       cancel: {
         q: 'Kan jeg avbestille?',
         a: 'Ja, kostnadsfritt. Du betaler ingenting på forhånd, så det er ingenting å refundere. Gi oss beskjed så snart du kan.',
+      },
+      damage: {
+        q: 'Hva gjør jeg hvis bilen blir skadet?',
+        a: (phone, maxFee) =>
+          `Stans på et trygt sted. Er noen skadet, ring 112 først. Ring oss deretter på ${phone}, uansett tid på døgnet, før du flytter bilen, med mindre det er utrygt å la den stå. Ta bilder av bilen, skaden og stedet. Vi sier fra om du trenger politirapport eller europeisk skademeldingsskjema. Ring oss også om en liten ripe. Full dekning gjelder bare hvis du ringer oss og skaffer rapporten vi ber om. Sier vi at du ikke trenger en, gjelder dekningen fortsatt. Hvis politiet tar betalt for rapporten, betaler du gebyret, høyst ${maxFee}.`,
       },
       night: {
         q: 'Kan jeg hente bilen om natten?',

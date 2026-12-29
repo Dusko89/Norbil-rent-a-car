@@ -147,6 +147,14 @@
   box-shadow: none;
 }
 
+/* The usual frame would cover the label and the error, so focus is a thick line under the value.
+   The transparent outline shows up when the system uses its own high-contrast colours. */
+.search > div :is(select, input):focus-visible {
+  border-radius: 0;
+  outline: 2px solid transparent;
+  box-shadow: 0 3px 0 var(--focus);
+}
+
 /* After a search the answer stands under the fields, and the button keeps its full height. */
 .search:has(.result:not(:empty)) .submit {
   grid-row: 1 / span 2;

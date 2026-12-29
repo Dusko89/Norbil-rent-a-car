@@ -1,7 +1,8 @@
 import { JsonLd } from '@/components/JsonLd'
 import { cars } from '@/data/cars'
+import { contact } from '@/data/company'
 import { getExtraById } from '@/data/extras'
-import { MIN_RENTAL_DAYS } from '@/data/pricing'
+import { MAX_POLICE_REPORT_FEE, MIN_RENTAL_DAYS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
@@ -26,6 +27,7 @@ export function Faq({ locale }: { locale: Locale }) {
     },
     faq.licence,
     faq.cancel,
+    { q: faq.damage.q, a: faq.damage.a(contact.phone.display, formatEuro(locale, MAX_POLICE_REPORT_FEE)) },
     faq.night,
     faq.returnElsewhere,
     { q: faq.minimum.q, a: faq.minimum.a(MIN_RENTAL_DAYS) },

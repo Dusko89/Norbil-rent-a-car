@@ -17,7 +17,7 @@ import { getCarById, type Car, type CarId } from '@/data/cars'
 import { contact } from '@/data/company'
 import { extras, type ExtraId } from '@/data/extras'
 import { isPickUpPointId } from '@/data/locations'
-import { MIN_NOTICE_HOURS } from '@/data/pricing'
+import { FULL_COVERAGE_EXCESS, LOST_KEY_FEE, MIN_NOTICE_HOURS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatCarName, formatDateRange, formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
@@ -281,6 +281,16 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
     return codes[field] && r.errors[field]
   }
 
+  const covers = [
+    { full: false, name: t.carPage.basicCover, excess: car.excess, price: t.carPage.includedTitle },
+    {
+      full: true,
+      name: t.carPage.fullCoverage,
+      excess: FULL_COVERAGE_EXCESS,
+      price: t.carPage.perDay(euro(car.fullCoveragePerDay)),
+    },
+  ]
+
   const place = isPickUpPointId(trip.loc) ? t.pickUpPoints[trip.loc] : undefined
   const tripText = dates?.ok
     ? [
@@ -374,13 +384,52 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
         </div>
       </div>
 
+      {/* Guests mix these two up, so they stand together, right above the choice that changes the
+          excess and before anything is sent. */}
+      <dl className={styles.costs}>
+        <div>
+          <dt>{t.carPage.deposit}</dt>
+          <dd className={styles.amount}>{euro(0)}</dd>
+          <dd>{t.carPage.depositMeaning}</dd>
+        </div>
+        <div>
+          <dt>{t.carPage.excess}</dt>
+          <dd className={styles.amount}>{euro(fullCoverage ? FULL_COVERAGE_EXCESS : car.excess)}</dd>
+          <dd>{t.carPage.excessMeaning}</dd>
+        </div>
+      </dl>
+
+      {/* The included cover is the starting choice: a paid option is never chosen for the guest. */}
+      <fieldset className={styles.options}>
+        <legend>{t.pricePanel.cover}</legend>
+        {covers.map((cover) => (
+          <label key={cover.name} className={styles.cover}>
+            <input
+              type="radio"
+              name="cover"
+              checked={fullCoverage === cover.full}
+              onChange={() => setFullCoverage(cover.full)}
+            />
+            <span>
+              <strong>{cover.name}</strong>
+              <span className={styles.coverExcess}>
+                {t.carPage.excess} {euro(cover.excess)}
+              </span>
+            </span>
+            <span className={styles.optionPrice}>{cover.price}</span>
+          </label>
+        ))}
+        {/* Always visible: the guest must see the limits next to the €0, before choosing. */}
+        <div className={styles.coverNotes}>
+          <p>
+            <strong>{t.carPage.coverageIncludes}</strong>
+          </p>
+          <p>{t.carPage.coverageExcludes(euro(LOST_KEY_FEE))}</p>
+        </div>
+      </fieldset>
+
       <fieldset className={styles.options}>
         <legend>{t.pricePanel.options}</legend>
-        <label className={styles.option}>
-          <input type="checkbox" checked={fullCoverage} onChange={(event) => setFullCoverage(event.target.checked)} />
-          <span>{t.carPage.fullCoverage}</span>
-          <span className={styles.optionPrice}>{t.carPage.perDay(euro(car.fullCoveragePerDay))}</span>
-        </label>
         {extras.map((extra) => (
           <label key={extra.id} className={styles.option}>
             <input

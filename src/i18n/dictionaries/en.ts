@@ -49,8 +49,6 @@ export const en: Dictionary = {
     perDay: '/ day',
     noDeposit: 'No deposit',
     view: 'View car',
-    exampleVehicle: 'Example vehicle',
-    illustration: 'Illustration',
     totalForDays: (days) => `for ${days} days`,
     fromPerDay: (price) => `From ${price} per day`,
     priceIsEstimate: 'Estimated price. We send you the full price before you book.',
@@ -82,12 +80,13 @@ export const en: Dictionary = {
   },
   pricePanel: {
     title: 'Your estimated price',
-    options: 'Cover and extras',
+    cover: 'Choose your cover',
+    options: 'Extras',
     chooseDates: 'Choose your dates to see the estimated total.',
     rental: (days) => `Rental, ${days} days`,
     regularPrice: 'Regular price',
     total: 'Estimated total',
-    excess: 'Excess',
+    excess: 'Excess (only if the car is damaged)',
     nothingNow: 'Nothing is charged now.',
   },
   request: {
@@ -150,16 +149,21 @@ export const en: Dictionary = {
     included: ['Unlimited mileage', 'Basic cover (CDW)', 'Airport delivery', '24/7 phone support'],
     goodToKnowTitle: 'Good to know',
     deposit: 'Deposit',
-    depositNone: 'None',
+    depositMeaning: 'Money blocked on your card until you return the car. We do not ask for one.',
     excess: 'Excess',
-    excessText: (basic, full) => `${basic} with basic cover, or ${full} with full coverage`,
+    excessMeaning:
+      'The part of the cost you may have to pay yourself if the car is damaged. No damage, no excess.',
     fuel: 'Fuel',
     fuelPolicy: 'Full to full',
     driver: 'Driver',
     driverRule: '21 or over, licence held for 2 years',
     payment: 'Payment',
     paymentRule: 'Nothing now; card or cash at pick-up',
+    basicCover: 'Basic cover (CDW)',
     fullCoverage: 'Full coverage',
+    coverageIncludes: 'Full coverage includes tyres, rims, glass and the underbody.',
+    coverageExcludes: (key) =>
+      `It does not cover driving under the influence of alcohol or drugs, driving off paved roads, the wrong fuel, a lost or damaged key (a lost key costs ${key}), damage you did not report to us, or damage without the report we asked for.`,
     perDay: (price) => `${price} per day`,
     perRental: (price) => `${price} per rental`,
   },
@@ -359,7 +363,7 @@ export const en: Dictionary = {
       excess: {
         q: 'What about excess?',
         a: (min, max) =>
-          `Every car has basic cover with an excess of ${min} to ${max}, depending on the car; each car page shows its amount. Full coverage reduces it to €0.`,
+          `Every car has basic cover with an excess of ${min} to ${max}, depending on the car; each car page shows its amount. Full coverage reduces it to €0 for the damage it covers.`,
       },
       licence: {
         q: 'What licence do I need?',
@@ -372,6 +376,11 @@ export const en: Dictionary = {
       cancel: {
         q: 'Can I cancel?',
         a: 'Yes, free of charge. You pay nothing in advance, so there is nothing to refund. Just let us know as soon as you can.',
+      },
+      damage: {
+        q: 'What do I do if the car is damaged?',
+        a: (phone, maxFee) =>
+          `Stop somewhere safe. If anyone is hurt, call 112 first. Then call us on ${phone}, at any hour, before you move the car, unless it is unsafe to leave it there. Take photos of the car, the damage and the place. We tell you whether you need a police report or a European Accident Statement. Call us about a small scratch too. Full coverage applies only if you call us and get the report we ask for; if we say you do not need one, your cover stays valid. If the police charge for the report, you pay that fee, up to ${maxFee}.`,
       },
       night: {
         q: 'Can I pick up the car at night?',

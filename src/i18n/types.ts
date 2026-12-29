@@ -314,7 +314,7 @@ export type Dictionary = {
       readonly licence: QuestionAnswer
       readonly payment: QuestionAnswer
       readonly cancel: QuestionAnswer
-      readonly damage: { readonly q: string; readonly a: (phone: string) => string }
+      readonly damage: { readonly q: string; readonly a: (phone: string, maxReportFee: string) => string }
       readonly night: QuestionAnswer
       readonly returnElsewhere: QuestionAnswer
       readonly minimum: { readonly q: string; readonly a: (days: number) => string }

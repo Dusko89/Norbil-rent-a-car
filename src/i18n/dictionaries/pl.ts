@@ -174,7 +174,7 @@ export const pl: Dictionary = {
     fullCoverage: 'Pełne ubezpieczenie',
     coverageIncludes: 'Pełne ubezpieczenie obejmuje opony, felgi, szyby i podwozie.',
     coverageExcludes: (key) =>
-      `Nie obejmuje jazdy pod wpływem alkoholu lub narkotyków, jazdy poza drogami asfaltowymi, zatankowania niewłaściwego paliwa, zgubienia lub uszkodzenia kluczyka (zgubiony kluczyk kosztuje ${key}) ani szkód, których nam nie zgłoszono.`,
+      `Nie obejmuje jazdy pod wpływem alkoholu lub narkotyków, jazdy poza drogami asfaltowymi, zatankowania niewłaściwego paliwa, zgubienia lub uszkodzenia kluczyka (zgubiony kluczyk kosztuje ${key}), szkód, których nam nie zgłoszono, ani szkód bez raportu, o który prosiliśmy.`,
     perDay: (price) => `${price} za dzień`,
     perRental: (price) => `${price} za wynajem`,
   },
@@ -390,8 +390,8 @@ export const pl: Dictionary = {
       },
       damage: {
         q: 'Co zrobić, jeśli samochód zostanie uszkodzony?',
-        a: (phone) =>
-          `Zatrzymaj się w bezpiecznym miejscu. Jeśli ktoś jest ranny, najpierw zadzwoń pod 112. Potem zadzwoń do nas pod ${phone}, o każdej porze, zanim przestawisz samochód, chyba że pozostawienie go tam jest niebezpieczne. Zrób zdjęcia samochodu, uszkodzeń i miejsca. Powiemy Ci, czy potrzebny jest raport policyjny, czy wspólne oświadczenie o zdarzeniu drogowym. Zadzwoń też w sprawie małej rysy.`,
+        a: (phone, maxFee) =>
+          `Zatrzymaj się w bezpiecznym miejscu. Jeśli ktoś jest ranny, najpierw zadzwoń pod 112. Potem zadzwoń do nas pod ${phone}, o każdej porze, zanim przestawisz samochód, chyba że pozostawienie go tam jest niebezpieczne. Zrób zdjęcia samochodu, uszkodzeń i miejsca. Powiemy Ci, czy potrzebny jest raport policyjny, czy wspólne oświadczenie o zdarzeniu drogowym. Zadzwoń też w sprawie małej rysy. Pełne ubezpieczenie obowiązuje tylko wtedy, gdy do nas zadzwonisz i uzyskasz raport, o który poprosimy. Jeśli powiemy, że nie jest potrzebny, ubezpieczenie nadal obowiązuje. Jeśli policja pobierze opłatę za raport, pokrywasz ją, maksymalnie ${maxFee}.`,
       },
       night: {
         q: 'Czy mogę odebrać samochód w nocy?',

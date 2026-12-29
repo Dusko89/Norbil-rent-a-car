@@ -163,7 +163,7 @@ export const en: Dictionary = {
     fullCoverage: 'Full coverage',
     coverageIncludes: 'Full coverage includes tyres, rims, glass and the underbody.',
     coverageExcludes: (key) =>
-      `It does not cover driving under the influence of alcohol or drugs, driving off paved roads, the wrong fuel, a lost or damaged key (a lost key costs ${key}), or damage you did not report to us.`,
+      `It does not cover driving under the influence of alcohol or drugs, driving off paved roads, the wrong fuel, a lost or damaged key (a lost key costs ${key}), damage you did not report to us, or damage without the report we asked for.`,
     perDay: (price) => `${price} per day`,
     perRental: (price) => `${price} per rental`,
   },
@@ -379,8 +379,8 @@ export const en: Dictionary = {
       },
       damage: {
         q: 'What do I do if the car is damaged?',
-        a: (phone) =>
-          `Stop somewhere safe. If anyone is hurt, call 112 first. Then call us on ${phone}, at any hour, before you move the car, unless it is unsafe to leave it there. Take photos of the car, the damage and the place. We tell you whether you need a police report or a European Accident Statement. Call us about a small scratch too.`,
+        a: (phone, maxFee) =>
+          `Stop somewhere safe. If anyone is hurt, call 112 first. Then call us on ${phone}, at any hour, before you move the car, unless it is unsafe to leave it there. Take photos of the car, the damage and the place. We tell you whether you need a police report or a European Accident Statement. Call us about a small scratch too. Full coverage applies only if you call us and get the report we ask for; if we say you do not need one, your cover stays valid. If the police charge for the report, you pay that fee, up to ${maxFee}.`,
       },
       night: {
         q: 'Can I pick up the car at night?',

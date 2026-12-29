@@ -164,7 +164,7 @@ export const no: Dictionary = {
     fullCoverage: 'Full dekning',
     coverageIncludes: 'Full dekning omfatter dekk, felger, glass og understell.',
     coverageExcludes: (key) =>
-      `Den dekker ikke kjøring i ruspåvirket tilstand, kjøring utenfor asfaltert vei, feil drivstoff, mistet eller skadet nøkkel (en mistet nøkkel koster ${key}) eller skader du ikke har meldt til oss.`,
+      `Den dekker ikke kjøring i ruspåvirket tilstand, kjøring utenfor asfaltert vei, feil drivstoff, mistet eller skadet nøkkel (en mistet nøkkel koster ${key}), skader du ikke har meldt til oss, eller skader uten rapporten vi ba om.`,
     perDay: (price) => `${price} per dag`,
     perRental: (price) => `${price} per leieforhold`,
   },
@@ -380,8 +380,8 @@ export const no: Dictionary = {
       },
       damage: {
         q: 'Hva gjør jeg hvis bilen blir skadet?',
-        a: (phone) =>
-          `Stans på et trygt sted. Er noen skadet, ring 112 først. Ring oss deretter på ${phone}, uansett tid på døgnet, før du flytter bilen, med mindre det er utrygt å la den stå. Ta bilder av bilen, skaden og stedet. Vi sier fra om du trenger politirapport eller europeisk skademeldingsskjema. Ring oss også om en liten ripe.`,
+        a: (phone, maxFee) =>
+          `Stans på et trygt sted. Er noen skadet, ring 112 først. Ring oss deretter på ${phone}, uansett tid på døgnet, før du flytter bilen, med mindre det er utrygt å la den stå. Ta bilder av bilen, skaden og stedet. Vi sier fra om du trenger politirapport eller europeisk skademeldingsskjema. Ring oss også om en liten ripe. Full dekning gjelder bare hvis du ringer oss og skaffer rapporten vi ber om. Sier vi at du ikke trenger en, gjelder dekningen fortsatt. Hvis politiet tar betalt for rapporten, betaler du gebyret, høyst ${maxFee}.`,
       },
       night: {
         q: 'Kan jeg hente bilen om natten?',

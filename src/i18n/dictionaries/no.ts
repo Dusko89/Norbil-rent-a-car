@@ -162,6 +162,9 @@ export const no: Dictionary = {
     paymentRule: 'Ingenting nå; kort eller kontant ved henting',
     basicCover: 'Grunnforsikring (CDW)',
     fullCoverage: 'Full dekning',
+    coverageIncludes: 'Full dekning omfatter dekk, felger, glass og understell.',
+    coverageExcludes: (key) =>
+      `Den dekker ikke kjøring i ruspåvirket tilstand, kjøring utenfor asfaltert vei, feil drivstoff, mistet eller skadet nøkkel (en mistet nøkkel koster ${key}) eller skader du ikke har meldt til oss.`,
     perDay: (price) => `${price} per dag`,
     perRental: (price) => `${price} per leieforhold`,
   },
@@ -361,7 +364,7 @@ export const no: Dictionary = {
       excess: {
         q: 'Hva med egenandel?',
         a: (min, max) =>
-          `Alle biler har grunnforsikring med egenandel fra ${min} til ${max}, avhengig av bilen; hver bilside viser beløpet. Full dekning reduserer den til 0 €.`,
+          `Alle biler har grunnforsikring med egenandel fra ${min} til ${max}, avhengig av bilen; hver bilside viser beløpet. Full dekning reduserer den til 0 € for skadene den dekker.`,
       },
       licence: {
         q: 'Hvilket førerkort trenger jeg?',
@@ -374,6 +377,11 @@ export const no: Dictionary = {
       cancel: {
         q: 'Kan jeg avbestille?',
         a: 'Ja, kostnadsfritt. Du betaler ingenting på forhånd, så det er ingenting å refundere. Gi oss beskjed så snart du kan.',
+      },
+      damage: {
+        q: 'Hva gjør jeg hvis bilen blir skadet?',
+        a: (phone) =>
+          `Stans på et trygt sted. Er noen skadet, ring 112 først. Ring oss deretter på ${phone}, uansett tid på døgnet, før du flytter bilen, med mindre det er utrygt å la den stå. Ta bilder av bilen, skaden og stedet. Vi sier fra om du trenger politirapport eller europeisk skademeldingsskjema. Ring oss også om en liten ripe.`,
       },
       night: {
         q: 'Kan jeg hente bilen om natten?',

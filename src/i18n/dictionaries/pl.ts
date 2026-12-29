@@ -172,6 +172,9 @@ export const pl: Dictionary = {
     paymentRule: 'Nic teraz; kartą lub gotówką przy odbiorze',
     basicCover: 'Podstawowe ubezpieczenie (CDW)',
     fullCoverage: 'Pełne ubezpieczenie',
+    coverageIncludes: 'Pełne ubezpieczenie obejmuje opony, felgi, szyby i podwozie.',
+    coverageExcludes: (key) =>
+      `Nie obejmuje jazdy pod wpływem alkoholu lub narkotyków, jazdy poza drogami asfaltowymi, zatankowania niewłaściwego paliwa, zgubienia lub uszkodzenia kluczyka (zgubiony kluczyk kosztuje ${key}) ani szkód, których nam nie zgłoszono.`,
     perDay: (price) => `${price} za dzień`,
     perRental: (price) => `${price} za wynajem`,
   },
@@ -371,7 +374,7 @@ export const pl: Dictionary = {
       excess: {
         q: 'A udział własny?',
         a: (min, max) =>
-          `Każdy samochód ma podstawowe ubezpieczenie z udziałem własnym od ${min} do ${max}, zależnie od samochodu; strona każdego auta podaje kwotę. Pełne ubezpieczenie obniża go do 0 €.`,
+          `Każdy samochód ma podstawowe ubezpieczenie z udziałem własnym od ${min} do ${max}, zależnie od samochodu; strona każdego auta podaje kwotę. Pełne ubezpieczenie obniża go do 0 € w przypadku szkód, które obejmuje.`,
       },
       licence: {
         q: 'Jakiego prawa jazdy potrzebuję?',
@@ -384,6 +387,11 @@ export const pl: Dictionary = {
       cancel: {
         q: 'Czy mogę zrezygnować?',
         a: 'Tak, bez opłat. Nic nie płacisz z góry, więc nie ma czego zwracać. Daj nam znać jak najszybciej.',
+      },
+      damage: {
+        q: 'Co zrobić, jeśli samochód zostanie uszkodzony?',
+        a: (phone) =>
+          `Zatrzymaj się w bezpiecznym miejscu. Jeśli ktoś jest ranny, najpierw zadzwoń pod 112. Potem zadzwoń do nas pod ${phone}, o każdej porze, zanim przestawisz samochód, chyba że pozostawienie go tam jest niebezpieczne. Zrób zdjęcia samochodu, uszkodzeń i miejsca. Powiemy Ci, czy potrzebny jest raport policyjny, czy wspólne oświadczenie o zdarzeniu drogowym. Zadzwoń też w sprawie małej rysy.`,
       },
       night: {
         q: 'Czy mogę odebrać samochód w nocy?',

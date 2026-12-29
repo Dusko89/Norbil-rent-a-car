@@ -180,6 +180,8 @@ export type Dictionary = {
     readonly paymentRule: string
     readonly basicCover: string
     readonly fullCoverage: string
+    readonly coverageIncludes: string
+    readonly coverageExcludes: (lostKeyFee: string) => string
     readonly perDay: (price: string) => string
     readonly perRental: (price: string) => string
   }
@@ -312,6 +314,7 @@ export type Dictionary = {
       readonly licence: QuestionAnswer
       readonly payment: QuestionAnswer
       readonly cancel: QuestionAnswer
+      readonly damage: { readonly q: string; readonly a: (phone: string) => string }
       readonly night: QuestionAnswer
       readonly returnElsewhere: QuestionAnswer
       readonly minimum: { readonly q: string; readonly a: (days: number) => string }

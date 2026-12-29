@@ -126,6 +126,17 @@
   display: block;
 }
 
+.coverNotes {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  font-size: var(--t-small);
+}
+
+.coverNotes p {
+  margin: 0;
+}
+
 .optionPrice {
   color: var(--muted);
   font-size: var(--t-small);

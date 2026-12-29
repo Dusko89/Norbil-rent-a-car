@@ -161,6 +161,9 @@ export const en: Dictionary = {
     paymentRule: 'Nothing now; card or cash at pick-up',
     basicCover: 'Basic cover (CDW)',
     fullCoverage: 'Full coverage',
+    coverageIncludes: 'Full coverage includes tyres, rims, glass and the underbody.',
+    coverageExcludes: (key) =>
+      `It does not cover driving under the influence of alcohol or drugs, driving off paved roads, the wrong fuel, a lost or damaged key (a lost key costs ${key}), or damage you did not report to us.`,
     perDay: (price) => `${price} per day`,
     perRental: (price) => `${price} per rental`,
   },
@@ -360,7 +363,7 @@ export const en: Dictionary = {
       excess: {
         q: 'What about excess?',
         a: (min, max) =>
-          `Every car has basic cover with an excess of ${min} to ${max}, depending on the car; each car page shows its amount. Full coverage reduces it to €0.`,
+          `Every car has basic cover with an excess of ${min} to ${max}, depending on the car; each car page shows its amount. Full coverage reduces it to €0 for the damage it covers.`,
       },
       licence: {
         q: 'What licence do I need?',
@@ -373,6 +376,11 @@ export const en: Dictionary = {
       cancel: {
         q: 'Can I cancel?',
         a: 'Yes, free of charge. You pay nothing in advance, so there is nothing to refund. Just let us know as soon as you can.',
+      },
+      damage: {
+        q: 'What do I do if the car is damaged?',
+        a: (phone) =>
+          `Stop somewhere safe. If anyone is hurt, call 112 first. Then call us on ${phone}, at any hour, before you move the car, unless it is unsafe to leave it there. Take photos of the car, the damage and the place. We tell you whether you need a police report or a European Accident Statement. Call us about a small scratch too.`,
       },
       night: {
         q: 'Can I pick up the car at night?',

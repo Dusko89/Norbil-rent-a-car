@@ -17,7 +17,7 @@ import { getCarById, type Car, type CarId } from '@/data/cars'
 import { contact } from '@/data/company'
 import { extras, type ExtraId } from '@/data/extras'
 import { isPickUpPointId } from '@/data/locations'
-import { FULL_COVERAGE_EXCESS, MIN_NOTICE_HOURS } from '@/data/pricing'
+import { FULL_COVERAGE_EXCESS, LOST_KEY_FEE, MIN_NOTICE_HOURS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
 import { formatCarName, formatDateRange, formatEuro } from '@/i18n/format'
 import type { Locale } from '@/i18n/locales'
@@ -419,6 +419,13 @@ function Panel({ locale, car, initial }: { locale: Locale; car: Car; initial: Tr
             <span className={styles.optionPrice}>{cover.price}</span>
           </label>
         ))}
+        {/* Always visible: the guest must see the limits next to the €0, before choosing. */}
+        <div className={styles.coverNotes}>
+          <p>
+            <strong>{t.carPage.coverageIncludes}</strong>
+          </p>
+          <p>{t.carPage.coverageExcludes(euro(LOST_KEY_FEE))}</p>
+        </div>
       </fieldset>
 
       <fieldset className={styles.options}>

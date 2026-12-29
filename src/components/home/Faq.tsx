@@ -1,5 +1,6 @@
 import { JsonLd } from '@/components/JsonLd'
 import { cars } from '@/data/cars'
+import { contact } from '@/data/company'
 import { getExtraById } from '@/data/extras'
 import { MIN_RENTAL_DAYS } from '@/data/pricing'
 import { getDictionary } from '@/i18n'
@@ -26,6 +27,7 @@ export function Faq({ locale }: { locale: Locale }) {
     },
     faq.licence,
     faq.cancel,
+    { q: faq.damage.q, a: faq.damage.a(contact.phone.display) },
     faq.night,
     faq.returnElsewhere,
     { q: faq.minimum.q, a: faq.minimum.a(MIN_RENTAL_DAYS) },

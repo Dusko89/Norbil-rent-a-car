@@ -32,6 +32,9 @@ export const DEPOSIT = 0
 // Paid full coverage reduces the excess of every car to €0.
 export const FULL_COVERAGE_EXCESS = 0
 
+// What a guest pays for a lost key, in EUR. No cover includes it (decided 29 December 2026).
+export const LOST_KEY_FEE = 100
+
 // A calendar date as written in the data, YYYY-MM-DD. The template type catches
 // values like "1 June" but not impossible dates, so the server still validates them.
 export type IsoDate = `${number}-${number}-${number}`

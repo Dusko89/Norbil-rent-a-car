@@ -7,17 +7,18 @@ import { Caveat, DM_Sans, Manrope } from 'next/font/google'
 
   Subsets: latin covers English and Norwegian (æ ø å); latin-ext adds Polish and
   Montenegrin Latin (ą ę ł ś ź ż č ć š ž đ). Add cyrillic when the Russian version starts.
-  Only latin is preloaded; latin-ext loads on demand through unicode-range.
+  `subsets` lists what is preloaded. The other alphabets are still in the CSS, and the browser
+  fetches one only when a page has such a letter (Š in Škoda, ł in Polish).
 */
 
 export const manrope = Manrope({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-manrope',
   display: 'swap',
 })
 
 export const dmSans = DM_Sans({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-dm-sans',
   display: 'swap',
 })

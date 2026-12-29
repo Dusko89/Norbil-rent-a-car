@@ -32,13 +32,17 @@ export function HomeHero({ locale, t }: { locale: Locale; t: Dictionary['home'][
               href={googleRating.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={t.reviewsLabel(score, googleRating.count)}
             >
               <span className={styles.google}>
                 <GoogleIcon />
               </span>
+              {/* A screen reader hears "Google rating 5.0 out of 5, 16 reviews". */}
+              <span className="visually-hidden">{t.ratingBefore} </span>
               <b>{score}</b>
-              <span className={styles.star}>★</span>
+              <span className="visually-hidden"> {t.ratingAfter} </span>
+              <span className={styles.star} aria-hidden="true">
+                ★
+              </span>
               <span className={styles.count}>{t.reviews(googleRating.count)}</span>
             </a>
           </li>

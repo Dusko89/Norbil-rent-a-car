@@ -179,7 +179,8 @@ export const en: Dictionary = {
         payAtPickUp: 'Pay at pick-up',
       },
       reviews: (count) => `${count} reviews`,
-      reviewsLabel: (score, count) => `Google rating ${score} out of 5, ${count} reviews`,
+      ratingBefore: 'Google rating',
+      ratingAfter: 'out of 5,',
       chooseScene: 'Choose a landscape',
       seeTheDrive: 'See the drive',
       scenes: {

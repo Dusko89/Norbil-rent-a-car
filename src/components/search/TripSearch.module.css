@@ -149,7 +149,8 @@
 
 /* The usual frame would cover the label and the error, so focus is a thick line under the value.
    The transparent outline shows up when the system uses its own high-contrast colours. */
-.search > div :is(select, input):focus-visible {
+.search > div :is(select, input):focus-visible,
+.search > div input[type='date']:focus-within {
   border-radius: 0;
   outline: 2px solid transparent;
   box-shadow: 0 3px 0 var(--focus);

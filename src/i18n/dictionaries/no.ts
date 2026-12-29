@@ -180,7 +180,8 @@ export const no: Dictionary = {
         payAtPickUp: 'Betal ved henting',
       },
       reviews: (count) => `${count} anmeldelser`,
-      reviewsLabel: (score, count) => `Google-vurdering ${score} av 5, ${count} anmeldelser`,
+      ratingBefore: 'Google-vurdering',
+      ratingAfter: 'av 5,',
       chooseScene: 'Velg landskap',
       seeTheDrive: 'Se turen',
       scenes: {

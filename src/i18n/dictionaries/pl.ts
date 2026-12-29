@@ -190,7 +190,8 @@ export const pl: Dictionary = {
         payAtPickUp: 'Płatność przy odbiorze',
       },
       reviews: (count) => `${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
-      reviewsLabel: (score, count) => `Ocena w Google ${score} na 5, ${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
+      ratingBefore: 'Ocena w Google',
+      ratingAfter: 'na 5,',
       chooseScene: 'Wybierz krajobraz',
       seeTheDrive: 'Zobacz trasę',
       scenes: {

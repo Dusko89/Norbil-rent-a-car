@@ -3,15 +3,22 @@
 // Do not edit the wording here without Dusko's approval: it is a legal text.
 // Amended with his approval on 26 December 2026: no deposit, free cancellation, free night pick-up,
 // return elsewhere by arrangement, two-day minimum and the replacement rule.
+// Section 12 (cover, excess and damage) added with his approval on 29 December 2026. Its amounts come
+// from the pricing data, so they always match the car pages and the FAQ.
 
+import { FULL_COVERAGE_EXCESS, LOST_KEY_FEE, MAX_POLICE_REPORT_FEE } from '@/data/pricing'
+import { formatEuro } from '@/i18n/format'
 import { localizedPath, type Locale } from '@/i18n/locales'
 import styles from './Legal.module.css'
 
 export function TermsContent({ locale }: { locale: Locale }) {
+  // The text is English on every version, so the amounts are too.
+  const euro = (amount: number) => formatEuro('en', amount)
+
   return (
     <>
       <h1 className={styles.title}>Website &amp; Reservation Terms</h1>
-      <p className={styles.updated}>Last updated: 26 December 2026</p>
+      <p className={styles.updated}>Last updated: 29 December 2026</p>
 
       <p className={styles.lede}>
           These Website &amp; Reservation Terms govern the use of the NORBIL website and the
@@ -205,7 +212,37 @@ export function TermsContent({ locale }: { locale: Locale }) {
           excluded under mandatory law.
       </p>
 
-      <h2 className={styles.h2}>12. Accuracy of Information Provided by the Customer</h2>
+      <h2 className={styles.h2}>12. Cover, Excess and Damage</h2>
+      <p>
+          Every rental includes basic cover with an excess. The excess is the part of the cost of
+          damage that the customer may have to pay. The amount for each car is shown on its page
+          and in the rental agreement.
+      </p>
+      <p>
+          Optional full coverage reduces the excess to {euro(FULL_COVERAGE_EXCESS)} for the damage
+          it covers, including damage to tyres, rims, glass and the underbody.
+      </p>
+      <p>Full coverage does not apply to:</p>
+      <ul>
+        <li>damage caused while driving under the influence of alcohol or drugs;</li>
+        <li>damage caused while driving off paved roads;</li>
+        <li>the consequences of using the wrong fuel;</li>
+        <li>a lost or damaged key; the charge for a lost key is {euro(LOST_KEY_FEE)};</li>
+        <li>damage that was not reported to NORBIL;</li>
+        <li>damage for which the customer did not obtain the report NORBIL asked for.</li>
+      </ul>
+      <p>
+          If the vehicle is damaged, the customer must contact NORBIL as soon as it is safe to do
+          so and before moving the vehicle, unless leaving it there would be unsafe. NORBIL will
+          say whether a police report or a European Accident Statement is needed. If NORBIL says
+          that no report is needed, full coverage continues to apply.
+      </p>
+      <p>
+          If the police charge a fee for the report, the customer pays that fee, up to{' '}
+          {euro(MAX_POLICE_REPORT_FEE)}.
+      </p>
+
+      <h2 className={styles.h2}>13. Accuracy of Information Provided by the Customer</h2>
       <p>
           The customer is responsible for providing information that is accurate and reasonably
           complete.
@@ -219,7 +256,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           supplied by the customer, except to the extent that applicable law provides otherwise.
       </p>
 
-      <h2 className={styles.h2}>13. Website Information</h2>
+      <h2 className={styles.h2}>14. Website Information</h2>
       <p>NORBIL makes reasonable efforts to keep website information accurate and up to date.</p>
       <p>However, vehicle availability, prices and operational circumstances can change.</p>
       <p>
@@ -231,7 +268,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           would reasonably have been apparent, subject to applicable consumer law.
       </p>
 
-      <h2 className={styles.h2}>14. Acceptable Use of the Website</h2>
+      <h2 className={styles.h2}>15. Acceptable Use of the Website</h2>
       <p>
           You may use the website for legitimate personal or business inquiries relating to
           NORBIL&apos;s services.
@@ -242,7 +279,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           tools in a manner that materially disrupts the service.
       </p>
 
-      <h2 className={styles.h2}>15. Intellectual Property</h2>
+      <h2 className={styles.h2}>16. Intellectual Property</h2>
       <p>
           Unless otherwise stated, the website design, branding, text, graphics and original
           content belonging to NORBIL are protected by applicable intellectual property laws.
@@ -252,7 +289,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           permitted by law.
       </p>
 
-      <h2 className={styles.h2}>16. Personal Data</h2>
+      <h2 className={styles.h2}>17. Personal Data</h2>
       <p>
           Personal data submitted through this website is processed in accordance with the NORBIL{" "}
           <a href={localizedPath(locale, '/privacy')}>Privacy Policy</a>.
@@ -262,7 +299,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           processing, service providers, retention periods and applicable data protection rights.
       </p>
 
-      <h2 className={styles.h2}>17. Liability</h2>
+      <h2 className={styles.h2}>18. Liability</h2>
       <p>
           Nothing in these Terms excludes or limits liability where such exclusion or limitation
           is prohibited by mandatory law.
@@ -276,7 +313,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           determined under the confirmed rental agreement and applicable law.
       </p>
 
-      <h2 className={styles.h2}>18. Governing Law and Consumer Rights</h2>
+      <h2 className={styles.h2}>19. Governing Law and Consumer Rights</h2>
       <p>
           These Terms and NORBIL&apos;s rental services are governed by the laws of Montenegro, except
           where mandatory law applicable to a consumer provides protections that cannot validly
@@ -291,7 +328,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           to the competent courts of Montenegro.
       </p>
 
-      <h2 className={styles.h2}>19. Changes to These Terms</h2>
+      <h2 className={styles.h2}>20. Changes to These Terms</h2>
       <p>NORBIL may update these Terms from time to time.</p>
       <p>
           The version applicable to a rental request will be the version published when the
@@ -299,7 +336,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           and the customer.
       </p>
 
-      <h2 className={styles.h2}>20. Contact</h2>
+      <h2 className={styles.h2}>21. Contact</h2>
       <p>Questions relating to these Terms or a reservation may be sent to:</p>
       <address className={styles.address}>
           NORBIL DOO<br />

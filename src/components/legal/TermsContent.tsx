@@ -5,6 +5,8 @@
 // return elsewhere by arrangement, two-day minimum and the replacement rule.
 // Section 12 (cover, excess and damage) added with his approval on 29 December 2026. Its amounts come
 // from the pricing data, so they always match the car pages and the FAQ.
+// Section 13 (fuel, late return, breakdown, fines and use) added with his approval on 30 December 2026.
+// Its two hours are RETURN_GRACE_MINUTES in the pricing data: change both together.
 
 import { FULL_COVERAGE_EXCESS, LOST_KEY_FEE, MAX_POLICE_REPORT_FEE } from '@/data/pricing'
 import { formatEuro } from '@/i18n/format'
@@ -18,7 +20,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
   return (
     <>
       <h1 className={styles.title}>Website &amp; Reservation Terms</h1>
-      <p className={styles.updated}>Last updated: 29 December 2026</p>
+      <p className={styles.updated}>Last updated: 30 December 2026</p>
 
       <p className={styles.lede}>
           These Website &amp; Reservation Terms govern the use of the NORBIL website and the
@@ -242,7 +244,33 @@ export function TermsContent({ locale }: { locale: Locale }) {
           {euro(MAX_POLICE_REPORT_FEE)}.
       </p>
 
-      <h2 className={styles.h2}>13. Accuracy of Information Provided by the Customer</h2>
+      <h2 className={styles.h2}>13. Using and Returning the Vehicle</h2>
+      <p>
+          <strong>Fuel.</strong> The vehicle is collected and returned with a full tank. If the
+          tank is not full at return, the customer pays for the missing fuel at the pump price.
+      </p>
+      <p>
+          <strong>Late return.</strong> A return up to two hours later than the pick-up time does
+          not count as a new day. After that, one more day is charged at the daily price in the
+          confirmed booking, unless that day has already been charged. The customer must tell
+          NORBIL about a delay as soon as they know of it.
+      </p>
+      <p>
+          <strong>Breakdown.</strong> If the vehicle breaks down or shows a warning, the customer
+          must stop in a safe place and contact NORBIL, and must not order a repair without
+          NORBIL&apos;s agreement. NORBIL pays for a breakdown that the customer did not cause.
+      </p>
+      <p>
+          <strong>Fines, tolls and parking.</strong> The customer pays traffic fines, tolls and
+          parking charges from the rental period. NORBIL adds no fee of its own.
+      </p>
+      <p>
+          <strong>Use of the vehicle.</strong> Smoking in the vehicle is not allowed. The vehicle
+          may not be sublet or used for racing, driving lessons, paid passenger transport or
+          anything prohibited by law.
+      </p>
+
+      <h2 className={styles.h2}>14. Accuracy of Information Provided by the Customer</h2>
       <p>
           The customer is responsible for providing information that is accurate and reasonably
           complete.
@@ -256,7 +284,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           supplied by the customer, except to the extent that applicable law provides otherwise.
       </p>
 
-      <h2 className={styles.h2}>14. Website Information</h2>
+      <h2 className={styles.h2}>15. Website Information</h2>
       <p>NORBIL makes reasonable efforts to keep website information accurate and up to date.</p>
       <p>However, vehicle availability, prices and operational circumstances can change.</p>
       <p>
@@ -268,7 +296,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           would reasonably have been apparent, subject to applicable consumer law.
       </p>
 
-      <h2 className={styles.h2}>15. Acceptable Use of the Website</h2>
+      <h2 className={styles.h2}>16. Acceptable Use of the Website</h2>
       <p>
           You may use the website for legitimate personal or business inquiries relating to
           NORBIL&apos;s services.
@@ -279,7 +307,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           tools in a manner that materially disrupts the service.
       </p>
 
-      <h2 className={styles.h2}>16. Intellectual Property</h2>
+      <h2 className={styles.h2}>17. Intellectual Property</h2>
       <p>
           Unless otherwise stated, the website design, branding, text, graphics and original
           content belonging to NORBIL are protected by applicable intellectual property laws.
@@ -289,7 +317,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           permitted by law.
       </p>
 
-      <h2 className={styles.h2}>17. Personal Data</h2>
+      <h2 className={styles.h2}>18. Personal Data</h2>
       <p>
           Personal data submitted through this website is processed in accordance with the NORBIL{" "}
           <a href={localizedPath(locale, '/privacy')}>Privacy Policy</a>.
@@ -299,7 +327,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           processing, service providers, retention periods and applicable data protection rights.
       </p>
 
-      <h2 className={styles.h2}>18. Liability</h2>
+      <h2 className={styles.h2}>19. Liability</h2>
       <p>
           Nothing in these Terms excludes or limits liability where such exclusion or limitation
           is prohibited by mandatory law.
@@ -313,7 +341,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           determined under the confirmed rental agreement and applicable law.
       </p>
 
-      <h2 className={styles.h2}>19. Governing Law and Consumer Rights</h2>
+      <h2 className={styles.h2}>20. Governing Law and Consumer Rights</h2>
       <p>
           These Terms and NORBIL&apos;s rental services are governed by the laws of Montenegro, except
           where mandatory law applicable to a consumer provides protections that cannot validly
@@ -328,7 +356,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           to the competent courts of Montenegro.
       </p>
 
-      <h2 className={styles.h2}>20. Changes to These Terms</h2>
+      <h2 className={styles.h2}>21. Changes to These Terms</h2>
       <p>NORBIL may update these Terms from time to time.</p>
       <p>
           The version applicable to a rental request will be the version published when the
@@ -336,7 +364,7 @@ export function TermsContent({ locale }: { locale: Locale }) {
           and the customer.
       </p>
 
-      <h2 className={styles.h2}>21. Contact</h2>
+      <h2 className={styles.h2}>22. Contact</h2>
       <p>Questions relating to these Terms or a reservation may be sent to:</p>
       <address className={styles.address}>
           NORBIL DOO<br />

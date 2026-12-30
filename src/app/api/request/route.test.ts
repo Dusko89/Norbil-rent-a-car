@@ -3,6 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { addDays, todayInMontenegro } from '@/lib/dates'
 import { POST } from './route'
 
+const cloudflare = vi.hoisted(() => ({ env: {} as Record<string, unknown> }))
+vi.mock('@opennextjs/cloudflare', () => ({ getCloudflareContext: async () => cloudflare }))
+const limit = vi.fn<(options: { key: string }) => Promise<{ success: boolean }>>()
+
 // Nothing leaves the computer: fetch is replaced, and the key is invented.
 const resend = vi.fn<typeof fetch>()
 const turnstile = vi.fn<typeof fetch>()
@@ -60,6 +64,8 @@ beforeEach(() => {
   turnstile.mockReset().mockImplementation(async () => Response.json({ success: true }))
   resend.mockReset().mockImplementation(async () => Response.json({ id: 'test' }))
   log.mockReset()
+  limit.mockReset().mockImplementation(async () => ({ success: true }))
+  cloudflare.env = { REQUEST_LIMITER: { limit } }
 })
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -133,6 +139,31 @@ describe('POST /api/request', () => {
   it('does not use up the token when a field is wrong', async () => {
     await send({ ...valid, email: 'guest' })
     expect(turnstile).not.toHaveBeenCalled()
+  })
+
+  it('makes a visitor over the limit wait, before the token is used or anything is sent', async () => {
+    limit.mockResolvedValueOnce({ success: false })
+    const response = await send(valid, { 'cf-connecting-ip': '203.0.113.7' })
+    expect(response.status).toBe(429)
+    expect(await response.json()).toEqual({ ok: false })
+    expect(limit).toHaveBeenCalledWith({ key: '203.0.113.7' })
+    expect(turnstile).not.toHaveBeenCalled()
+    expect(resend).not.toHaveBeenCalled()
+  })
+
+  it('does not count a request with a wrong field', async () => {
+    await send({ ...valid, email: 'guest' }, { 'cf-connecting-ip': '203.0.113.7' })
+    expect(limit).not.toHaveBeenCalled()
+  })
+
+  it('still accepts requests when the limit cannot be checked, and never logs the address', async () => {
+    const headers = { 'cf-connecting-ip': '203.0.113.7' }
+    limit.mockRejectedValueOnce(new Error('failed for 203.0.113.7'))
+    expect((await send(valid, headers)).status).toBe(200)
+    cloudflare.env = {}
+    expect((await send(valid, headers)).status).toBe(200)
+    expect(log).toHaveBeenCalledTimes(2)
+    expect(JSON.stringify(log.mock.calls)).not.toContain('203.0.113.7')
   })
 
   it('refuses a filled trap field, broken JSON, other content types and large bodies', async () => {

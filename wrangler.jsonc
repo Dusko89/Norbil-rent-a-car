@@ -18,6 +18,15 @@
       "service": "norbil-next"
     }
   ],
+  // The request form: at most 3 complete requests a minute from one visitor (src/lib/rateLimit.ts).
+  // "period" can only be 10 or 60 seconds. "namespace_id" is any number unique in the account.
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
   // Logs in the Cloudflare dashboard, without personal data (CLAUDE.md: no personal data in logs).
   "observability": {
     "enabled": true

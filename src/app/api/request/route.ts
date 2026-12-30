@@ -5,6 +5,7 @@ import { contact } from '@/data/company'
 import { guestEmail, ownerEmail } from '@/emails/requestEmails'
 import { nowInMontenegro } from '@/lib/dates'
 import { sha256 } from '@/lib/hash'
+import { isOverLimit } from '@/lib/rateLimit'
 import { parseRentalRequest } from '@/lib/request'
 import { sendEmail } from '@/lib/resend'
 import { isHuman } from '@/lib/turnstile'
@@ -29,6 +30,9 @@ export async function POST(httpRequest: Request): Promise<Response> {
 
   const result = parseRentalRequest(body, nowInMontenegro())
   if (!result.ok) return Response.json({ ok: false, errors: result.errors }, { status: 422 })
+
+  // After the fields, so typing mistakes do not count.
+  if (await isOverLimit(httpRequest.headers)) return fail(429)
 
   // After the fields, because a token works only once: a typing mistake must not use it up.
   if (!(await isHuman('turnstileToken' in body ? body.turnstileToken : undefined))) return fail(403)

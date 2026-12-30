@@ -368,7 +368,7 @@ export const en: Dictionary = {
       },
       licence: {
         q: 'What licence do I need?',
-        a: 'Held for at least two years, and the driver must be 21 or over. Non-EU licences: bring an international permit alongside your own.',
+        a: 'Held for at least two years, and the driver must be 21 or over. A valid licence from your own country is enough in Montenegro. If it uses another alphabet, write to us before you book.',
       },
       payment: {
         q: 'How and when do I pay?',

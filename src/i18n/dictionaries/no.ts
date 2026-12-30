@@ -369,7 +369,7 @@ export const no: Dictionary = {
       },
       licence: {
         q: 'Hvilket førerkort trenger jeg?',
-        a: 'Førerkortet må ha vært gyldig i minst to år, og sjåføren må være minst 21 år. Førerkort fra land utenfor EU: ta med internasjonalt førerkort i tillegg til ditt eget.',
+        a: 'Førerkortet må ha vært gyldig i minst to år, og sjåføren må være minst 21 år. Et gyldig førerkort fra hjemlandet ditt er nok i Montenegro. Hvis det er skrevet med et annet alfabet, skriv til oss før du bestiller.',
       },
       payment: {
         q: 'Hvordan og når betaler jeg?',

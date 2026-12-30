@@ -1,27 +1,23 @@
-
-
 # Norbil — car rental website
 
 Live at **[norbil.me](https://norbil.me)**
 
-A booking-request site for Norbil DOO, a small car rental company in Montenegro.
-This is a real project for a real company, and it is also my first one.
+The website of NORBIL DOO, a small family car rental company in Montenegro. Guests see the cars,
+get an estimated price for their dates and send a rental request, in English, Norwegian or Polish.
 
-I am learning React, so I wrote all of the JSX and the logic myself. Where I got
-stuck I asked for direction, not for finished code.
+This is a real project for a real company, and it is also my first one. The first version was a
+React single-page app built with Vite. This is the second version, moved to Next.js.
 
 ---
 
 ## Stack
 
-React 19, Vite, React Router, CSS Modules. Plain JavaScript.
-
-No UI library. The design system lives in CSS custom properties, and I wanted to
-keep it visible.
-
-I am following a React course that uses Create React App and TypeScript. I kept
-this project on Vite and plain JS on purpose — I did not want to learn two new
-things at the same time. TypeScript comes after React is solid.
+- **Next.js** (App Router), **React** and **TypeScript** in strict mode
+- **CSS Modules** with design tokens in CSS custom properties, no UI library
+- **zod** to check requests on the server
+- **Resend** for email, **Cloudflare Turnstile** against bots
+- **Cloudflare Workers** for hosting, through the OpenNext adapter
+- **Vitest** for unit tests
 
 ---
 
@@ -32,69 +28,85 @@ npm install
 npm run dev
 ```
 
+The pages work without any keys. Sending a request needs the two in `.dev.vars.example`.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, without output files |
+| `npm test` | Unit tests |
+| `npm run cf:preview` | Builds for Cloudflare Workers and runs it locally |
+
 ---
 
 ## Structure
 
 ```
 src/
+  app/          routes: (en), (no) and (pl), plus the request API
   components/   one component, one .module.css
-  pages/        Home, CarPage, Privacy, Terms
-  data/         cars.json, extras.json, distances.json
-  styles/       tokens.css, global.css
-public/
-  images/       WebP with JPG fallback
-  _redirects    SPA fallback for Cloudflare Pages
-  robots.txt
-  sitemap.xml
+  data/         cars, prices, extras, pick-up points, reviews
+  emails/       the emails to the guest and to us
+  i18n/         texts, formats and addresses for each language
+  lib/          dates, prices, validation, SEO: plain functions with tests
+  styles/       tokens.css, global.css, fonts
+workers/
+  booking-mail/ a separate Worker for an automatic reply to incoming email
 ```
+
+---
+
+## Why I moved from Vite to Next.js
+
+The first version sent every page as an almost empty HTML file that JavaScript filled in. A
+shared link to any car showed the title and preview of the home page, because Facebook and WhatsApp
+do not run JavaScript. An unknown address answered with 200 instead of 404.
+
+Now every page is built in advance as complete HTML, with its own title, description and language
+links. A server also made three other things possible: secret keys that never reach the browser,
+validation that a visitor cannot skip, and real 404 pages.
 
 ---
 
 ## Decisions
 
-**CSS in three layers.** `tokens.css` holds only variables. `global.css` holds
-classes that repeat everywhere. Each component gets its own module. I did not
-use Tailwind because the design system already exists in the variables and
-Tailwind would hide it.
+**A request is not a booking.** The price on the page is an estimate, and the site, the email and
+the Terms all say so. We confirm the reservation, not the form.
 
-**Data separate from code.** Cars, extras and distances live in JSON. One place
-to change a price.
+**The server does not trust the browser.** The same functions check the dates and calculate the
+price in both places. The browser uses them to show the result at once. The server runs them again
+and ignores any price it was sent.
 
-**Keys, not display strings.** `"wagon"` in the data, "Station wagon" in the
-component. Translations are coming, and I did not want to rewrite the data when
-they do.
+**Client components only where the visitor does something.** The search, the request form, the
+distance table and the scene switcher are client components. The rest of a page needs no JavaScript
+of its own in the browser.
 
-**Slug as id.** `/vozila/skoda-octavia` instead of `/vozila/3`. Better for
-search, and a person can read it.
+**Three root layouts.** Each language has its own, so `<html lang>` is right in the HTML itself.
+The addresses are translated too: `/cars/renault-clio`, `/no/leiebil/renault-clio`,
+`/pl/samochody/renault-clio`.
 
-**URL as state.** Dates and pick-up location go into query parameters, so a link
-can be shared and refreshed without losing the search.
+**Keys, not display strings.** The data says `estate`, the dictionary says "Estate",
+"Stasjonsvogn" or its Polish name. TypeScript reports a missing translation before the build does.
 
-**`:focus-visible` with `:where()`.** Keyboard users see the focus ring, mouse
-users do not get an outline on click. `:where()` has zero specificity, so a
-component can override it without a fight.
+**URL as state.** Dates and pick-up point live in the address, so a link can be shared and a
+refresh loses nothing. Personal details never go there.
 
-**A request is not a booking.** The price in the browser is an estimate. Anyone
-can change it in DevTools, so the site, the email and the Terms all say the same
-thing: the reservation is confirmed by us, not by the form.
+**Old links still work.** The first version used `/vozila/<id>`. Those addresses redirect
+permanently to `/cars/<id>` and keep the dates.
 
-**Formspree, not Resend.** Resend needs an API key. Vite puts every `VITE_*`
-variable straight into the bundle, so there is no way to keep a key secret in a
-front-end app — it would sit in the JS file for anyone to read. Formspree's
-endpoint is public by design, so there is nothing to steal. Resend would need a
-serverless function, which is a reason to migrate, not a reason to rush.
+**Our email first, the guest's second.** If the email to us fails, the guest is told that the
+request was not sent. If only their confirmation fails, the request still counts. Sending the same
+request twice does not send the emails twice.
 
-**Uncontrolled honeypot.** The trap field has no `value` and no `onChange`. A bot
-that sets `input.value` through the DOM does not trigger React's `onChange`, so a
-controlled honeypot would always read as empty and catch nothing. The field is
-read from the form's `elements` collection on submit instead.
+**Nothing personal in the logs.** A log line holds a status and an error name, never a name, an
+address or a message.
 
-**Form validation.** Errors are kept in their own state object, keyed by field
-name, and recomputed from scratch on every submit — no spreading the previous
-errors in, or a fixed message would never disappear. `aria-invalid` and
-`aria-describedby` connect each input to its message, and the first invalid field
-gets focus when validation fails.
+**CSS in layers.** `tokens.css` holds the variables, `global.css` what repeats everywhere, and each
+component has its own module. The design system stays visible in one place.
+
+**Accessible errors.** `aria-invalid` and `aria-describedby` connect each field to its message, and
+the first wrong field gets the focus. Animations stop when the visitor asks for reduced motion.
 
 ---
 
@@ -117,41 +129,32 @@ making a decision now while keeping in mind what comes after it.
 
 I know about these. They are not oversights.
 
-**One set of meta tags for the whole site.** This is a SPA, so `/vozila/renault-clio`
-serves the same `<title>` and Open Graph image as the home page. Google runs
-JavaScript and will eventually see the right content, but Facebook and WhatsApp
-do not, so every shared link looks identical. React 19 can set metadata per page
-in the browser, which fixes search but not social previews. The real fix is
-server rendering.
+**Requests are not stored.** They arrive by email. A database comes with the admin.
 
-**Formspree free tier is 50 submissions a month.** Enough now, not enough for a
-season. The recipient address is also locked to the account owner on the free
-plan, so requests arrive in a personal inbox rather than `booking@norbil.me`.
-Both are solved by upgrading, and that has to happen before spring 2027.
+**Prices live in the code.** Changing one means a new deploy, until the admin exists.
 
-**The sitemap is written by hand.** Fine for six cars. It should be generated
-from `cars.json` at build time once the fleet grows.
+**Unit tests only.** The logic and the request API are tested. The pages are checked by hand, on
+phone and desktop widths.
 
-**No tests.** I have not learned testing yet.
+**Translations need a second pair of eyes.** Native speakers have not reviewed the Norwegian and
+Polish texts yet. Terms and Privacy stay in English until then.
 
 ---
 
 ## Next
 
-- Translations — ME, EN, NO
-- Google Search Console and Google Business Profile
-- Per-page metadata
-- Migration to Next.js
-
-The migration is the one that matters. It fixes the metadata, puts the content in
-the HTML for every crawler, and it is what employers are asking for. The URLs
-stay the same, so nothing that is already indexed is lost.
+- An admin for prices, seasons and requests
+- Montenegrin and Russian
+- Real photos of every car
 
 ---
 
 ## Credit
 
-The hero photograph is mine, taken at Rijeka Crnojevića and edited afterwards.
+The photograph of the river is mine, taken at Rijeka Crnojevića and edited afterwards.
 
 The map of the pick-up points uses data from © OpenStreetMap contributors via
 geoBoundaries (ODbL) and Natural Earth.
+
+The typefaces are Manrope, DM Sans and Caveat. Their licences are in
+[src/styles/fonts/LICENSES.md](src/styles/fonts/LICENSES.md).

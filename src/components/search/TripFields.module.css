@@ -42,6 +42,12 @@
   outline-offset: -1px;
 }
 
+/* The calendar button inside a date field has its own focus, which the field sees only as :focus-within. */
+.field input[type='date']:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
 /* "Select date" stands in the same grid cell as the empty field. */
 .field input[data-empty],
 .placeholder {

@@ -1,0 +1,13 @@
+# Cloudflare: headers for the files in public/ and _next/static. Pages get theirs in next.config.ts.
+
+/*
+  X-Content-Type-Options: nosniff
+
+# The name of these files changes with their content, so browsers may keep them for good.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# These names stay the same: a replaced picture can take up to a week to reach everyone.
+# Give a new picture a new name when it must show at once.
+/images/*
+  Cache-Control: public, max-age=604800

@@ -190,7 +190,8 @@ export const pl: Dictionary = {
         payAtPickUp: 'Płatność przy odbiorze',
       },
       reviews: (count) => `${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
-      reviewsLabel: (score, count) => `Ocena w Google ${score} na 5, ${count} ${polishPlural(count, 'opinia', 'opinie', 'opinii')}`,
+      ratingBefore: 'Ocena w Google',
+      ratingAfter: 'na 5,',
       chooseScene: 'Wybierz krajobraz',
       seeTheDrive: 'Zobacz trasę',
       scenes: {
@@ -378,7 +379,7 @@ export const pl: Dictionary = {
       },
       licence: {
         q: 'Jakiego prawa jazdy potrzebuję?',
-        a: 'Prawo jazdy musi mieć co najmniej dwa lata, a kierowca co najmniej 21 lat. Prawo jazdy spoza UE: zabierz międzynarodowe prawo jazdy razem ze swoim.',
+        a: 'Prawo jazdy musi mieć co najmniej dwa lata, a kierowca co najmniej 21 lat. W Czarnogórze wystarczy ważne prawo jazdy z Twojego kraju. Jeśli jest w innym alfabecie, napisz do nas przed rezerwacją.',
       },
       payment: {
         q: 'Jak i kiedy płacę?',

@@ -191,7 +191,9 @@ export type Dictionary = {
       readonly lede: (price: string) => string
       readonly trust: Readonly<Record<'noDeposit' | 'freePickUp' | 'unlimited' | 'payAtPickUp', string>>
       readonly reviews: (count: number) => string
-      readonly reviewsLabel: (score: string, count: number) => string
+      // Read around the score, for screen readers only.
+      readonly ratingBefore: string
+      readonly ratingAfter: string
       readonly chooseScene: string
       readonly seeTheDrive: string
       // `marked` is the last word of the heading, the one with the brush stroke under it.

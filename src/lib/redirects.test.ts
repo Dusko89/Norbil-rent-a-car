@@ -13,6 +13,15 @@ const OLD_CAR_PAGES = [
   'mercedes-vito',
 ]
 
+describe('www', () => {
+  it('moves permanently to norbil.me in one step', async () => {
+    const [car, page] = (await nextConfig.redirects?.()) ?? []
+    const has = [{ type: 'host', value: 'www\\.norbil\\.me' }]
+    expect(car).toEqual({ source: '/vozila/:id', has, destination: 'https://norbil.me/cars/:id', statusCode: 301 })
+    expect(page).toEqual({ source: '/:path*', has, destination: 'https://norbil.me/:path*', statusCode: 301 })
+  })
+})
+
 describe('the old /vozila addresses', () => {
   it('move permanently to /cars', async () => {
     expect(await nextConfig.redirects?.()).toContainEqual({
